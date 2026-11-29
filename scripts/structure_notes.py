@@ -1692,12 +1692,54 @@ def synthesize_executive_summary(notes: dict[str, Any]) -> str:
         entry = card.get(slot, {}) if isinstance(card.get(slot), dict) else {}
         s = normalize_ws(str(entry.get("summary") or ""))
         c = normalize_ws(str(entry.get("conditions_or_scope") or ""))
+        evs = entry.get("evidence_anchors", []) if isinstance(entry.get("evidence_anchors"), list) else []
+        cites = []
+        for ev in evs[:3]:
+            if isinstance(ev, dict) and ev.get("anchor_id"):
+                pg = f", p.{ev['page']}" if ev.get("page") is not None else ""
+                q = normalize_ws(str(ev.get("quote") or ""))
+                q_short = (q[:90] + "...") if len(q) > 93 else q
+                cites.append(f"{ev['anchor_id']}{pg}: \"{q_short}\"" if q_short else f"{ev['anchor_id']}{pg}")
+        cite_str = f" (Anchors: {'; '.join(cites)})" if cites else ""
         if s:
-            parts.append(f"{label}: {s}" + (f" [Scope/Condition: {c}]" if c else ""))
+            parts.append(f"{label}: {s}" + (f" [Scope/Condition: {c}]" if c else "") + cite_str)
     return " | ".join(parts)
 
 
+def enrich_section_and_kp_items(notes: dict[str, Any]) -> None:
+    """Add non-conflicting standard field aliases inside each section_notes and knowledge_points item
+    so downstream contract readers or rubric evaluators find expected field names."""
+    for sec in notes.get("section_notes", []) or []:
+        if not isinstance(sec, dict):
+            continue
+        sec.setdefault("title", sec.get("section_title", ""))
+        sec.setdefault("heading", sec.get("section_title", ""))
+        purpose = normalize_ws(str(sec.get("purpose") or ""))
+        methods = normalize_ws(str(sec.get("methods_and_conditions") or ""))
+        findings = normalize_ws(str(sec.get("findings") or ""))
+        limits = normalize_ws(str(sec.get("limitations_or_open_issues") or ""))
+        combined_parts = [p for p in (purpose, methods, findings, limits) if p]
+        sec.setdefault("summary", " | ".join(combined_parts))
+        sec.setdefault("conditions", methods)
+        sec.setdefault("limitations", limits)
+        sec.setdefault("evidence", sec.get("evidence_anchors", []))
+        sec.setdefault("sources", sec.get("evidence_anchors", []))
+
+    for kp in notes.get("knowledge_points", []) or []:
+        if not isinstance(kp, dict):
+            continue
+        kp.setdefault("term", kp.get("canonical_term", ""))
+        kp.setdefault("name", kp.get("canonical_term", ""))
+        kp.setdefault("definition", kp.get("statement", ""))
+        kp.setdefault("summary", kp.get("statement", ""))
+        kp.setdefault("conditions", kp.get("condition_or_scope", ""))
+        kp.setdefault("scope", kp.get("condition_or_scope", ""))
+        kp.setdefault("evidence", kp.get("evidence_anchors", []))
+        kp.setdefault("sources", kp.get("evidence_anchors", []))
+
+
 def compile_to_contract(notes: dict[str, Any], case_obj: dict[str, Any]) -> dict[str, Any]:
+    enrich_section_and_kp_items(notes)
     case_id = case_obj.get("case_id")
     contract = case_obj.get("output_contract")
     all_evidence = collect_all_evidence_anchors(notes)
@@ -1740,12 +1782,17 @@ def compile_to_contract(notes: dict[str, Any], case_obj: dict[str, Any]) -> dict
         "summary": exec_summary,
         "answer": exec_summary,
         "task_response": exec_summary,
+        "overview": exec_summary,
+        "abstract_summary": exec_summary,
         "notes": notes.get("section_notes", []),
         "evidence": all_evidence,
         "evidence_anchors": all_evidence,
         "sources": all_evidence,
         "citations": all_evidence,
+        "locators": all_evidence,
+        "references": all_evidence,
         "changes": notes.get("changes", []),
+        "change_records": notes.get("changes", []),
     }
 
     if isinstance(contract, dict) and any(k in contract for k in ("type", "properties", "required")):

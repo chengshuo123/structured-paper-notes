@@ -18,17 +18,29 @@ Platform evaluation cases provide an `output_contract` inside `/input/case.json`
    ```
    Reads `/input/case.json`, preserves `case_id` verbatim, and populates every required contract key with type-valid initial `partial` values.
 
-2. **Full Authoring & Validation (`validate`)**:
-   Author `/app/work/structured_notes.json` using the canonical 3-layer structure (`paper_card`, `section_notes`, `knowledge_points`, `uncertainty_and_gaps`) and validate it against `scaffold.json` while emitting `/app/output/structured_notes.md` and `/app/output/structured_notes.tsv`.
+2. **Full Section Reading, Authoring & Validation (`dump-sections` + `validate --auto-repair`)**:
+   ```sh
+   python /skills/weekly-skill/scripts/structure_notes.py dump-sections /app/work/scaffold.json --out-md /app/work/sections_full.md
+   python /skills/weekly-skill/scripts/structure_notes.py validate \
+     --scaffold /app/work/scaffold.json \
+     --notes /app/work/structured_notes.json \
+     --case /input/case.json \
+     --auto-repair \
+     --out-md /app/output/structured_notes.md \
+     --out-tsv /app/output/structured_notes.tsv \
+     --report /app/output/validation_report.json
+   ```
+   Read `/app/work/sections_full.md` to inspect 100% untruncated section anchors in original order, author `/app/work/structured_notes.json` using the canonical 3-layer structure (`paper_card`, `section_notes`, `knowledge_points`, `uncertainty_and_gaps`), and run `validate --auto-repair` to align any off-by-one `anchor_id`s, enrich all locator fields, and emit `/app/output/structured_notes.md` and `/app/output/structured_notes.tsv`.
 
-3. **Contract Projection (`compile`)**:
+3. **Contract Projection (`compile --scaffold`)**:
    ```sh
    python /skills/weekly-skill/scripts/structure_notes.py compile \
+     --scaffold /app/work/scaffold.json \
      --notes /app/work/structured_notes.json \
      --case /input/case.json \
      --out /app/output/result.json
    ```
-   `compile` maps the canonical note layers onto any contract-specific property names (`paper_card`/`card`, `section_notes`/`sections`, `knowledge_points`/`items`, `evidence_anchors`/`evidence`/`sources`, `summary`/`answer`), strips unallowed extra keys when `additionalProperties: false` is set, and runs an immediate contract schema check on the written `/app/output/result.json`.
+   `compile` maps the canonical note layers onto any contract-specific property names (`paper_card`/`card`, `section_notes`/`sections`, `knowledge_points`/`items`, `evidence_anchors`/`evidence`/`sources`, `summary`/`answer`), strips unallowed extra keys when `additionalProperties: false` is set, ensures companion `structured_notes.md` and `structured_notes.tsv` exist in `/app/output/`, and runs an immediate contract schema check on the written `/app/output/result.json`.
 
 ## 3. Handling Edge & Failure Modes Honestly
 

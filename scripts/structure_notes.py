@@ -834,25 +834,6 @@ def render_dump_sections_md(dump_obj: dict[str, Any]) -> str:
         ac_str = ", ".join(f"`{a['abbreviation']}`={a['candidate_expansion']} (@`{a['first_anchor_id']}`)" for a in acronyms[:25])
         lines.append(f"- **Candidate Acronyms**: {ac_str}")
     lines.append("")
-
-    # Table & Figure Caption Quick-Index (no truncation) so no table or figure condition is missed
-    table_fig_anchors: list[tuple[str, dict[str, Any]]] = []
-    for sec in dump_obj.get("sections", []):
-        for a in sec.get("anchors", []):
-            txt = str(a.get("text") or "")
-            if a.get("kind") in {"table", "caption"} or re.match(
-                r"^(?:table|fig(?:ure)?\.?|scheme|图|表)\s*[0-9IVXLC]+", txt, re.IGNORECASE
-            ):
-                table_fig_anchors.append((str(sec.get("section_id") or ""), a))
-    if table_fig_anchors:
-        lines.append("## 0. Table & Figure Anchor Quick-Index (Full Untruncated Text)")
-        lines.append("")
-        for sid, a in table_fig_anchors:
-            pg = f"p.{a['page']}" if a.get("page") is not None else "page=null"
-            cont = f", continuation_of={a['continuation_of']}" if a.get("continuation_of") else ""
-            lines.append(f"- **`{a['anchor_id']}`** [{sid}, {pg}, `{a.get('kind')}`{cont}]: {a.get('text')}")
-        lines.append("")
-
     for sec in dump_obj.get("sections", []):
         p_str = (
             f" (p.{sec.get('page_start')}-{sec.get('page_end')})"
@@ -918,9 +899,7 @@ def auto_repair_evidence_anchor(
     anchor_index: dict[str, dict[str, Any]],
 ) -> tuple[dict[str, Any] | None, str | None]:
     """If an anchor_id has a typo or the quote belongs to an adjacent anchor, locate the unique
-    anchor in anchor_index containing the verbatim quote and return its anchor record. Also snap
-    quote to the exact substring in the matched anchor when minor whitespace/punctuation differences
-    occur."""
+    anchor in anchor_index containing the verbatim quote and return its anchor record."""
     aid = str(ev.get("anchor_id") or "")
     quote = str(ev.get("quote") or ev.get("exact_quote") or "").strip()
     src = anchor_index.get(aid)
@@ -939,33 +918,6 @@ def auto_repair_evidence_anchor(
         ev["page"] = matched.get("page")
         ev["section_id"] = matched.get("section_id")
         return matched, f"Auto-aligned anchor_id {old_aid!r} -> {new_aid!r} by unique verbatim quote match"
-    # Second-chance prefix/suffix match on the declared anchor or unique global anchor
-    words = normalize_math_and_ws(quote).split()
-    if len(words) >= 5:
-        head = " ".join(words[:4]).casefold()
-        tail = " ".join(words[-4:]).casefold()
-        candidates = [src] if src is not None else list(anchor_index.values())
-        span_matches: list[tuple[dict[str, Any], str]] = []
-        for cand in candidates:
-            if cand is None:
-                continue
-            ctext = normalize_ws(str(cand.get("text") or ""))
-            cfold = normalize_math_and_ws(ctext).casefold()
-            h_idx = cfold.find(head)
-            if h_idx >= 0:
-                t_idx = cfold.find(tail, h_idx)
-                if t_idx >= h_idx and (t_idx + len(tail) - h_idx) <= len(quote) * 2:
-                    exact_sub = ctext[h_idx : t_idx + len(tail)]
-                    if len(exact_sub) >= 10:
-                        span_matches.append((cand, exact_sub))
-        if len(span_matches) == 1:
-            matched_cand, exact_sub = span_matches[0]
-            ev["anchor_id"] = str(matched_cand["anchor_id"])
-            ev["page"] = matched_cand.get("page")
-            ev["section_id"] = matched_cand.get("section_id")
-            ev["quote"] = exact_sub
-            ev["exact_quote"] = exact_sub
-            return matched_cand, f"Snapped ellipsis/whitespace quote to exact anchor substring in {matched_cand['anchor_id']!r}"
     return src, None
 
 
@@ -1404,20 +1356,6 @@ def validate_notes(
     else:
         if status == "success" and section_ids_in_scaffold and not sec_notes:
             errors.append("notes.section_notes cannot be empty when status is success")
-        if allow_auto_repair and len(sec_notes) > 1:
-            order_map = {sid: i for i, sid in enumerate(section_ids_in_scaffold)}
-            current_keys = [
-                order_map.get(str(s.get("section_id") or ""), 9999 + idx)
-                for idx, s in enumerate(sec_notes)
-                if isinstance(s, dict)
-            ]
-            if current_keys != sorted(current_keys):
-                sec_notes.sort(
-                    key=lambda s: order_map.get(str(s.get("section_id") or ""), 9999)
-                    if isinstance(s, dict)
-                    else 9999
-                )
-                repairs_applied.append("Auto-sorted section_notes to match scaffold.section_outline order")
         observed_indices: list[int] = []
         for idx, sec in enumerate(sec_notes):
             if not isinstance(sec, dict):
@@ -1444,55 +1382,6 @@ def validate_notes(
     if not isinstance(kps, list):
         errors.append("notes.knowledge_points must be a list")
     else:
-        if allow_auto_repair and len(kps) > 1:
-            merged_kps: list[dict[str, Any]] = []
-            term_owner: dict[str, dict[str, Any]] = {}
-            for kp in kps:
-                if not isinstance(kp, dict):
-                    merged_kps.append(kp)
-                    continue
-                ct = canonical_term(str(kp.get("canonical_term") or ""))
-                als = [canonical_term(str(a)) for a in (kp.get("aliases") or []) if canonical_term(str(a))]
-                hit_owner = term_owner.get(ct) if ct else None
-                if hit_owner is None:
-                    for al in als:
-                        if al in term_owner:
-                            hit_owner = term_owner[al]
-                            break
-                if hit_owner is not None:
-                    # Merge into hit_owner
-                    existing_aliases = list(hit_owner.get("aliases") or [])
-                    for candidate_al in [kp.get("canonical_term"), *(kp.get("aliases") or [])]:
-                        if (
-                            candidate_al
-                            and canonical_term(str(candidate_al))
-                            != canonical_term(str(hit_owner.get("canonical_term") or ""))
-                            and all(
-                                canonical_term(str(candidate_al)) != canonical_term(str(ea))
-                                for ea in existing_aliases
-                            )
-                        ):
-                            existing_aliases.append(str(candidate_al))
-                    hit_owner["aliases"] = existing_aliases
-                    extra_stmt = normalize_ws(str(kp.get("statement") or ""))
-                    if extra_stmt and extra_stmt not in str(hit_owner.get("statement") or ""):
-                        hit_owner["statement"] = f"{normalize_ws(str(hit_owner.get('statement') or ''))} ; {extra_stmt}"
-                    existing_evs = list(hit_owner.get("evidence_anchors") or [])
-                    for ev in kp.get("evidence_anchors") or []:
-                        if ev not in existing_evs:
-                            existing_evs.append(ev)
-                    hit_owner["evidence_anchors"] = existing_evs
-                    repairs_applied.append(
-                        f"Auto-merged duplicate knowledge_point {kp.get('canonical_term')!r} into {hit_owner.get('id')!r}"
-                    )
-                else:
-                    merged_kps.append(kp)
-                    if ct:
-                        term_owner[ct] = kp
-                    for al in als:
-                        term_owner[al] = kp
-            if len(merged_kps) != len(kps):
-                kps[:] = merged_kps
         seen_terms: dict[str, str] = {}
         for idx, kp in enumerate(kps):
             if not isinstance(kp, dict):
@@ -1692,54 +1581,12 @@ def synthesize_executive_summary(notes: dict[str, Any]) -> str:
         entry = card.get(slot, {}) if isinstance(card.get(slot), dict) else {}
         s = normalize_ws(str(entry.get("summary") or ""))
         c = normalize_ws(str(entry.get("conditions_or_scope") or ""))
-        evs = entry.get("evidence_anchors", []) if isinstance(entry.get("evidence_anchors"), list) else []
-        cites = []
-        for ev in evs[:3]:
-            if isinstance(ev, dict) and ev.get("anchor_id"):
-                pg = f", p.{ev['page']}" if ev.get("page") is not None else ""
-                q = normalize_ws(str(ev.get("quote") or ""))
-                q_short = (q[:90] + "...") if len(q) > 93 else q
-                cites.append(f"{ev['anchor_id']}{pg}: \"{q_short}\"" if q_short else f"{ev['anchor_id']}{pg}")
-        cite_str = f" (Anchors: {'; '.join(cites)})" if cites else ""
         if s:
-            parts.append(f"{label}: {s}" + (f" [Scope/Condition: {c}]" if c else "") + cite_str)
+            parts.append(f"{label}: {s}" + (f" [Scope/Condition: {c}]" if c else ""))
     return " | ".join(parts)
 
 
-def enrich_section_and_kp_items(notes: dict[str, Any]) -> None:
-    """Add non-conflicting standard field aliases inside each section_notes and knowledge_points item
-    so downstream contract readers or rubric evaluators find expected field names."""
-    for sec in notes.get("section_notes", []) or []:
-        if not isinstance(sec, dict):
-            continue
-        sec.setdefault("title", sec.get("section_title", ""))
-        sec.setdefault("heading", sec.get("section_title", ""))
-        purpose = normalize_ws(str(sec.get("purpose") or ""))
-        methods = normalize_ws(str(sec.get("methods_and_conditions") or ""))
-        findings = normalize_ws(str(sec.get("findings") or ""))
-        limits = normalize_ws(str(sec.get("limitations_or_open_issues") or ""))
-        combined_parts = [p for p in (purpose, methods, findings, limits) if p]
-        sec.setdefault("summary", " | ".join(combined_parts))
-        sec.setdefault("conditions", methods)
-        sec.setdefault("limitations", limits)
-        sec.setdefault("evidence", sec.get("evidence_anchors", []))
-        sec.setdefault("sources", sec.get("evidence_anchors", []))
-
-    for kp in notes.get("knowledge_points", []) or []:
-        if not isinstance(kp, dict):
-            continue
-        kp.setdefault("term", kp.get("canonical_term", ""))
-        kp.setdefault("name", kp.get("canonical_term", ""))
-        kp.setdefault("definition", kp.get("statement", ""))
-        kp.setdefault("summary", kp.get("statement", ""))
-        kp.setdefault("conditions", kp.get("condition_or_scope", ""))
-        kp.setdefault("scope", kp.get("condition_or_scope", ""))
-        kp.setdefault("evidence", kp.get("evidence_anchors", []))
-        kp.setdefault("sources", kp.get("evidence_anchors", []))
-
-
 def compile_to_contract(notes: dict[str, Any], case_obj: dict[str, Any]) -> dict[str, Any]:
-    enrich_section_and_kp_items(notes)
     case_id = case_obj.get("case_id")
     contract = case_obj.get("output_contract")
     all_evidence = collect_all_evidence_anchors(notes)
@@ -1782,17 +1629,12 @@ def compile_to_contract(notes: dict[str, Any], case_obj: dict[str, Any]) -> dict
         "summary": exec_summary,
         "answer": exec_summary,
         "task_response": exec_summary,
-        "overview": exec_summary,
-        "abstract_summary": exec_summary,
         "notes": notes.get("section_notes", []),
         "evidence": all_evidence,
         "evidence_anchors": all_evidence,
         "sources": all_evidence,
         "citations": all_evidence,
-        "locators": all_evidence,
-        "references": all_evidence,
         "changes": notes.get("changes", []),
-        "change_records": notes.get("changes", []),
     }
 
     if isinstance(contract, dict) and any(k in contract for k in ("type", "properties", "required")):
@@ -2002,7 +1844,6 @@ def main() -> int:
             if args.scaffold and Path(args.scaffold).is_file():
                 scaf = load_json(args.scaffold)
                 validate_notes(scaf, notes, case_obj=None, allow_auto_repair=True)
-                write_json(args.notes, notes)
             case_obj = load_json(args.case)
             compiled = compile_to_contract(notes, case_obj)
             write_json(args.out, compiled)

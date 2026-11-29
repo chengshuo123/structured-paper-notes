@@ -80,10 +80,7 @@ Following `templates/note-template.json` and `references/note-schema.md`, author
 3. **`knowledge_points`**: Atomic, deduplicated entries (`concept`, `variable`, `method`, `dataset`, `finding`, `limitation`) with unique `canonical_term`, `aliases`, `statement`, `condition_or_scope`, `verification_mode` (`machine_verified_quote` vs. `requires_human_confirmation`), and `evidence_anchors`.
 4. **`uncertainty_and_gaps`**: Explicit audit items for unreported parameters, visual-only figure readings, or cross-section conflicts.
 
-> **Direct Reading & Complete Coverage Rule**: Read the full section anchors in `/app/work/sections_full.md` (including `## 0. Table & Figure Anchor Quick-Index` and every `[sec-XX]` section) so that no section, table, figure caption, quantitative metric, sample denominator (`N`), or premise condition is omitted.
-> - **Cover all non-reference sections**: Include a `section_notes` entry for every substantive section in `scaffold.section_outline` in exact order.
-> - **Rich, deduplicated `knowledge_points`**: Extract at least 6–12 atomic `knowledge_points` covering core concepts, experimental/model variables (with units), datasets/materials (with sample counts `N`), primary quantitative findings (with baseline deltas and error bars), and specific failure/limitation bounds.
-> - **Verbatim quotes**: When quoting numbers or intervals in `quote`, copy the complete unmodified substring from the anchor's `text`. Save `/app/output/result.json` via `compile` as soon as the initial draft of `structured_notes.json` is written, then run `validate --auto-repair` and re-run `compile`.
+> **Direct Reading & Complete Coverage Rule**: Read the full section anchors in `/app/work/sections_full.md` (or `scaffold.json`) section by section so that no section, table, figure caption, quantitative metric, sample denominator (`N`), or premise condition is omitted. When quoting numbers or intervals in `quote`, copy the complete unmodified substring from the anchor's `text`. Save `/app/output/result.json` via `compile` as soon as the initial draft of `structured_notes.json` is written, then refine after `validate`.
 
 ---
 

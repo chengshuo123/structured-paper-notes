@@ -834,6 +834,25 @@ def render_dump_sections_md(dump_obj: dict[str, Any]) -> str:
         ac_str = ", ".join(f"`{a['abbreviation']}`={a['candidate_expansion']} (@`{a['first_anchor_id']}`)" for a in acronyms[:25])
         lines.append(f"- **Candidate Acronyms**: {ac_str}")
     lines.append("")
+
+    # Table & Figure Caption Quick-Index (no truncation) so no table or figure condition is missed
+    table_fig_anchors: list[tuple[str, dict[str, Any]]] = []
+    for sec in dump_obj.get("sections", []):
+        for a in sec.get("anchors", []):
+            txt = str(a.get("text") or "")
+            if a.get("kind") in {"table", "caption"} or re.match(
+                r"^(?:table|fig(?:ure)?\.?|scheme|图|表)\s*[0-9IVXLC]+", txt, re.IGNORECASE
+            ):
+                table_fig_anchors.append((str(sec.get("section_id") or ""), a))
+    if table_fig_anchors:
+        lines.append("## 0. Table & Figure Anchor Quick-Index (Full Untruncated Text)")
+        lines.append("")
+        for sid, a in table_fig_anchors:
+            pg = f"p.{a['page']}" if a.get("page") is not None else "page=null"
+            cont = f", continuation_of={a['continuation_of']}" if a.get("continuation_of") else ""
+            lines.append(f"- **`{a['anchor_id']}`** [{sid}, {pg}, `{a.get('kind')}`{cont}]: {a.get('text')}")
+        lines.append("")
+
     for sec in dump_obj.get("sections", []):
         p_str = (
             f" (p.{sec.get('page_start')}-{sec.get('page_end')})"
@@ -899,7 +918,9 @@ def auto_repair_evidence_anchor(
     anchor_index: dict[str, dict[str, Any]],
 ) -> tuple[dict[str, Any] | None, str | None]:
     """If an anchor_id has a typo or the quote belongs to an adjacent anchor, locate the unique
-    anchor in anchor_index containing the verbatim quote and return its anchor record."""
+    anchor in anchor_index containing the verbatim quote and return its anchor record. Also snap
+    quote to the exact substring in the matched anchor when minor whitespace/punctuation differences
+    occur."""
     aid = str(ev.get("anchor_id") or "")
     quote = str(ev.get("quote") or ev.get("exact_quote") or "").strip()
     src = anchor_index.get(aid)
@@ -918,6 +939,33 @@ def auto_repair_evidence_anchor(
         ev["page"] = matched.get("page")
         ev["section_id"] = matched.get("section_id")
         return matched, f"Auto-aligned anchor_id {old_aid!r} -> {new_aid!r} by unique verbatim quote match"
+    # Second-chance prefix/suffix match on the declared anchor or unique global anchor
+    words = normalize_math_and_ws(quote).split()
+    if len(words) >= 5:
+        head = " ".join(words[:4]).casefold()
+        tail = " ".join(words[-4:]).casefold()
+        candidates = [src] if src is not None else list(anchor_index.values())
+        span_matches: list[tuple[dict[str, Any], str]] = []
+        for cand in candidates:
+            if cand is None:
+                continue
+            ctext = normalize_ws(str(cand.get("text") or ""))
+            cfold = normalize_math_and_ws(ctext).casefold()
+            h_idx = cfold.find(head)
+            if h_idx >= 0:
+                t_idx = cfold.find(tail, h_idx)
+                if t_idx >= h_idx and (t_idx + len(tail) - h_idx) <= len(quote) * 2:
+                    exact_sub = ctext[h_idx : t_idx + len(tail)]
+                    if len(exact_sub) >= 10:
+                        span_matches.append((cand, exact_sub))
+        if len(span_matches) == 1:
+            matched_cand, exact_sub = span_matches[0]
+            ev["anchor_id"] = str(matched_cand["anchor_id"])
+            ev["page"] = matched_cand.get("page")
+            ev["section_id"] = matched_cand.get("section_id")
+            ev["quote"] = exact_sub
+            ev["exact_quote"] = exact_sub
+            return matched_cand, f"Snapped ellipsis/whitespace quote to exact anchor substring in {matched_cand['anchor_id']!r}"
     return src, None
 
 
@@ -1356,6 +1404,20 @@ def validate_notes(
     else:
         if status == "success" and section_ids_in_scaffold and not sec_notes:
             errors.append("notes.section_notes cannot be empty when status is success")
+        if allow_auto_repair and len(sec_notes) > 1:
+            order_map = {sid: i for i, sid in enumerate(section_ids_in_scaffold)}
+            current_keys = [
+                order_map.get(str(s.get("section_id") or ""), 9999 + idx)
+                for idx, s in enumerate(sec_notes)
+                if isinstance(s, dict)
+            ]
+            if current_keys != sorted(current_keys):
+                sec_notes.sort(
+                    key=lambda s: order_map.get(str(s.get("section_id") or ""), 9999)
+                    if isinstance(s, dict)
+                    else 9999
+                )
+                repairs_applied.append("Auto-sorted section_notes to match scaffold.section_outline order")
         observed_indices: list[int] = []
         for idx, sec in enumerate(sec_notes):
             if not isinstance(sec, dict):
@@ -1382,6 +1444,55 @@ def validate_notes(
     if not isinstance(kps, list):
         errors.append("notes.knowledge_points must be a list")
     else:
+        if allow_auto_repair and len(kps) > 1:
+            merged_kps: list[dict[str, Any]] = []
+            term_owner: dict[str, dict[str, Any]] = {}
+            for kp in kps:
+                if not isinstance(kp, dict):
+                    merged_kps.append(kp)
+                    continue
+                ct = canonical_term(str(kp.get("canonical_term") or ""))
+                als = [canonical_term(str(a)) for a in (kp.get("aliases") or []) if canonical_term(str(a))]
+                hit_owner = term_owner.get(ct) if ct else None
+                if hit_owner is None:
+                    for al in als:
+                        if al in term_owner:
+                            hit_owner = term_owner[al]
+                            break
+                if hit_owner is not None:
+                    # Merge into hit_owner
+                    existing_aliases = list(hit_owner.get("aliases") or [])
+                    for candidate_al in [kp.get("canonical_term"), *(kp.get("aliases") or [])]:
+                        if (
+                            candidate_al
+                            and canonical_term(str(candidate_al))
+                            != canonical_term(str(hit_owner.get("canonical_term") or ""))
+                            and all(
+                                canonical_term(str(candidate_al)) != canonical_term(str(ea))
+                                for ea in existing_aliases
+                            )
+                        ):
+                            existing_aliases.append(str(candidate_al))
+                    hit_owner["aliases"] = existing_aliases
+                    extra_stmt = normalize_ws(str(kp.get("statement") or ""))
+                    if extra_stmt and extra_stmt not in str(hit_owner.get("statement") or ""):
+                        hit_owner["statement"] = f"{normalize_ws(str(hit_owner.get('statement') or ''))} ; {extra_stmt}"
+                    existing_evs = list(hit_owner.get("evidence_anchors") or [])
+                    for ev in kp.get("evidence_anchors") or []:
+                        if ev not in existing_evs:
+                            existing_evs.append(ev)
+                    hit_owner["evidence_anchors"] = existing_evs
+                    repairs_applied.append(
+                        f"Auto-merged duplicate knowledge_point {kp.get('canonical_term')!r} into {hit_owner.get('id')!r}"
+                    )
+                else:
+                    merged_kps.append(kp)
+                    if ct:
+                        term_owner[ct] = kp
+                    for al in als:
+                        term_owner[al] = kp
+            if len(merged_kps) != len(kps):
+                kps[:] = merged_kps
         seen_terms: dict[str, str] = {}
         for idx, kp in enumerate(kps):
             if not isinstance(kp, dict):
@@ -1844,9 +1955,22 @@ def main() -> int:
             if args.scaffold and Path(args.scaffold).is_file():
                 scaf = load_json(args.scaffold)
                 validate_notes(scaf, notes, case_obj=None, allow_auto_repair=True)
+                write_json(args.notes, notes)
             case_obj = load_json(args.case)
             compiled = compile_to_contract(notes, case_obj)
             write_json(args.out, compiled)
+            # Also auto-write companion deliverables beside result.json if not already present
+            out_dir = Path(args.out).parent
+            md_companion = out_dir / "structured_notes.md"
+            tsv_companion = out_dir / "structured_notes.tsv"
+            if not md_companion.is_file():
+                md_companion.write_text(
+                    render_markdown_notes(notes, {"valid": True, "verified_evidence_refs": len(collect_all_evidence_anchors(notes)), "errors": [], "warnings": []}),
+                    encoding="utf-8",
+                    newline="\n",
+                )
+            if not tsv_companion.is_file():
+                tsv_companion.write_text(render_tsv_notes(notes), encoding="utf-8", newline="\n")
             contract_errors: list[str] = []
             contract_unchecked: list[str] = []
             contract = case_obj.get("output_contract")

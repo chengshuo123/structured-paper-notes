@@ -1,0 +1,250 @@
+{
+  "synthetic_example_only": true,
+  "official_case": false,
+  "official_score": null,
+  "note": "Actual validated structured notes output produced by running scripts/parse_pdf.py, scripts/structure_notes.py scaffold, and scripts/structure_notes.py validate --auto-repair on the synthetic 2-page dual-column catalysis fixture.",
+  "validation_summary": {
+    "valid": true,
+    "verified_evidence_refs": 14,
+    "total_scaffold_sections": 5,
+    "total_scaffold_anchors": 16,
+    "errors": []
+  },
+  "result": {
+    "case_id": "synthetic-notes-example-01",
+    "status": "success",
+    "paper_metadata": {
+      "source_path": "C:\\Users\\sure1\\AppData\\Roaming\\CherryStudio\\Data\\Agents\\system\\2026-11-28\\3b183e36-04b4-47c6-a8bb-e95532511957\\tests_work\\fixtures\\synthetic_catalysis_paper.pdf",
+      "source_sha256": "e6ece838d7ef4b3d255fe2f3ce7b61c75dda9022a063749a9f8da4d3b82d619c",
+      "source_format": "pdf_parsed_json",
+      "page_basis": "physical_pdf_page_1_based",
+      "title": "Low-Temperature CO2 Hydrogenation over Dual-Site Pt-In/CeO2 Catalysts",
+      "doi": null,
+      "year": null,
+      "authors": []
+    },
+    "paper_card": {
+      "research_question": {
+        "state": "reported",
+        "summary": "Evaluate whether atomic Pt promotion on In/CeO2 lowers the H2 activation barrier for CO2-to-methanol hydrogenation below 300 C without accelerating RWGS.",
+        "conditions_or_scope": "Fixed-bed CO2 hydrogenation at 220-300 C, 3.0 MPa.",
+        "evidence_anchors": [
+          {
+            "anchor_id": "p0001-b0005",
+            "page": 1,
+            "section_id": "sec-02",
+            "quote": "whether atomic Pt promotion on In/CeO2 can lower the H2 activation barrier without accelerating CO formation via reverse water-gas shift (RWGS)"
+          }
+        ]
+      },
+      "data_and_materials": {
+        "state": "reported",
+        "summary": "CeO2 nanorod support (BET surface area 84 m2/g) loaded with 2.0 wt% In and 0.25 wt% Pt across N = 3 independent catalyst batches.",
+        "conditions_or_scope": "Sequential wet impregnation synthesis, N = 3 batches.",
+        "evidence_anchors": [
+          {
+            "anchor_id": "p0001-b0007",
+            "page": 1,
+            "section_id": "sec-03",
+            "quote": "CeO2 nanorods (BET surface area 84 m2/g) with 2.0 wt% In and 0.25 wt% Pt"
+          }
+        ]
+      },
+      "methodology_and_conditions": {
+        "state": "reported",
+        "summary": "Steady-state kinetic evaluation in a stainless-steel fixed-bed reactor comparing dual-site Pt-In/CeO2 against monometallic In/CeO2.",
+        "conditions_or_scope": "220-300 C, 3.0 MPa, H2/CO2 molar ratio = 3:1, GHSV = 24,000 mL/(g*h).",
+        "evidence_anchors": [
+          {
+            "anchor_id": "p0001-b0007",
+            "page": 1,
+            "section_id": "sec-03",
+            "quote": "220-300 C, 3.0 MPa total pressure, H2/CO2 molar ratio = 3:1"
+          },
+          {
+            "anchor_id": "p0001-b0008",
+            "page": 1,
+            "section_id": "sec-03",
+            "quote": "velocity (GHSV) = 24,000 mL/(g*h) across N = 3"
+          }
+        ]
+      },
+      "key_findings": {
+        "state": "reported",
+        "summary": "Dual-site Pt-In/CeO2 reaches 18.4 +/- 0.6% CO2 conversion, 81.2% methanol selectivity, and STY = 0.68 g_MeOH/(g_cat*h) at 260 C, outperforming baseline In/CeO2 (9.1% conversion, 64.5% selectivity, STY = 0.27 g_MeOH/(g_cat*h)).",
+        "conditions_or_scope": "260 C, 3.0 MPa, H2/CO2 = 3:1, GHSV = 24,000 mL/(g*h).",
+        "evidence_anchors": [
+          {
+            "anchor_id": "p0001-b0011",
+            "page": 1,
+            "section_id": "sec-04",
+            "quote": "CO2 conversion of 18.4 +/- 0.6% and methanol selectivity of 81.2%, corresponding to a methanol space-time yield (STY) of 0.68 g_MeOH/(g_cat*h)"
+          }
+        ]
+      },
+      "premises_and_assumptions": {
+        "state": "reported",
+        "summary": "Catalyst must undergo pre-reduction at 300 C in pure H2 for 2 h prior to reaction; omitting pre-reduction causes methanol selectivity to fall below 50%.",
+        "conditions_or_scope": "Pre-reduction at 300 C in pure H2 for 2 h; clean feed without sulfur impurities.",
+        "evidence_anchors": [
+          {
+            "anchor_id": "p0001-b0015",
+            "page": 1,
+            "section_id": "sec-04",
+            "quote": "These benefits require pre-reduction at 300 C in pure H2 for 2 h; omitting pre-reduction drops methanol selectivity below 50%"
+          }
+        ]
+      },
+      "limitations_and_scope": {
+        "state": "reported",
+        "summary": "Rapid sintering occurs above 320 C due to InOx migration encapsulating Pt sites (reducing STY by 42%), and tolerance to H2S/SO2 flue-gas impurities was not evaluated.",
+        "conditions_or_scope": "Upper thermal stability bound 320 C; sulfur impurity tolerance untested.",
+        "evidence_anchors": [
+          {
+            "anchor_id": "p0002-b0003",
+            "page": 2,
+            "section_id": "sec-05",
+            "quote": "rapid sintering occurs above 320 C where InOx migration encapsulates Pt sites and reduces STY by 42%"
+          }
+        ]
+      }
+    },
+    "section_notes": [
+      {
+        "section_id": "sec-02",
+        "section_title": "1. Introduction",
+        "argument_role": "Defines the low-temperature conversion bottleneck and formulates the dual-site Pt-In hypothesis.",
+        "purpose": "Motivate atomic Pt promotion on In/CeO2 to suppress RWGS while activating H2.",
+        "methods_and_conditions": "Literature gap analysis below 300 C.",
+        "findings": "Identifies the trade-off between H2 activation and CO selectivity.",
+        "limitations_or_open_issues": "Requires experimental verification across controlled batches.",
+        "evidence_anchors": [
+          {
+            "anchor_id": "p0001-b0005",
+            "page": 1,
+            "section_id": "sec-02",
+            "quote": "conventional oxide catalysts suffer from low conversion below 300 C"
+          }
+        ]
+      },
+      {
+        "section_id": "sec-03",
+        "section_title": "2. Materials and Experimental Methods",
+        "argument_role": "Specifies the synthesis and reactor protocol used to test the Section 1 hypothesis.",
+        "purpose": "Establish reproducible catalyst composition and kinetic test parameters.",
+        "methods_and_conditions": "2.0 wt% In, 0.25 wt% Pt on CeO2 nanorods (84 m2/g); 220-300 C, 3.0 MPa, H2/CO2 = 3:1, GHSV = 24,000 mL/(g*h), N = 3 batches.",
+        "findings": "Provides controlled baseline against monometallic In/CeO2.",
+        "limitations_or_open_issues": "Feed impurity S > 5 ppm was not included in the test matrix.",
+        "evidence_anchors": [
+          {
+            "anchor_id": "p0001-b0007",
+            "page": 1,
+            "section_id": "sec-03",
+            "quote": "2.0 wt% In and 0.25 wt% Pt"
+          }
+        ]
+      },
+      {
+        "section_id": "sec-04",
+        "section_title": "3. Results and Discussion",
+        "argument_role": "Quantifies the conversion and selectivity gain of Pt-In/CeO2 over In/CeO2 and identifies the pre-reduction prerequisite.",
+        "purpose": "Compare steady-state conversion, selectivity, and STY at 260 C and 3.0 MPa.",
+        "methods_and_conditions": "260 C, 3.0 MPa after 300 C H2 pre-reduction for 2 h.",
+        "findings": "18.4 +/- 0.6% conversion, 81.2% MeOH selectivity, STY = 0.68 vs. 0.27 g_MeOH/(g_cat*h).",
+        "limitations_or_open_issues": "Omitting pre-reduction drops methanol selectivity below 50%.",
+        "evidence_anchors": [
+          {
+            "anchor_id": "p0001-b0011",
+            "page": 1,
+            "section_id": "sec-04",
+            "quote": "methanol space-time yield (STY) of 0.68 g_MeOH/(g_cat*h)"
+          }
+        ]
+      },
+      {
+        "section_id": "sec-05",
+        "section_title": "4. Limitations and Conclusions",
+        "argument_role": "Bounds the operational envelope (<=320 C) and identifies untested flue-gas impurity tolerance.",
+        "purpose": "Summarize 100 h stability and high-temperature deactivation mechanism.",
+        "methods_and_conditions": "100 h time-on-stream at 260 C and thermal excursion above 320 C.",
+        "findings": "Stable for 100 h at 260 C, but loses 42% STY above 320 C due to InOx encapsulation.",
+        "limitations_or_open_issues": "H2S and SO2 impurity tolerance was not evaluated.",
+        "evidence_anchors": [
+          {
+            "anchor_id": "p0002-b0003",
+            "page": 2,
+            "section_id": "sec-05",
+            "quote": "tolerance to H2S or SO2 flue-gas impurities was not evaluated in this study"
+          }
+        ]
+      }
+    ],
+    "knowledge_points": [
+      {
+        "id": "kp-01",
+        "category": "concept",
+        "canonical_term": "Reverse Water-Gas Shift",
+        "aliases": [
+          "RWGS"
+        ],
+        "statement": "Competing side reaction producing CO that is suppressed by dual-site Pt-In/CeO2 relative to monometallic In/CeO2.",
+        "condition_or_scope": "CO2 hydrogenation at 220-300 C, 3.0 MPa",
+        "verification_mode": "machine_verified_quote",
+        "evidence_anchors": [
+          {
+            "anchor_id": "p0001-b0005",
+            "page": 1,
+            "section_id": "sec-02",
+            "quote": "without accelerating CO formation via reverse water-gas shift (RWGS)"
+          }
+        ]
+      },
+      {
+        "id": "kp-02",
+        "category": "variable",
+        "canonical_term": "Gas Hourly Space Velocity",
+        "aliases": [
+          "GHSV"
+        ],
+        "statement": "Fixed at 24,000 mL/(g*h) across all steady-state kinetic evaluations.",
+        "condition_or_scope": "Stainless-steel fixed-bed reactor, H2/CO2 = 3:1",
+        "verification_mode": "machine_verified_quote",
+        "evidence_anchors": [
+          {
+            "anchor_id": "p0001-b0008",
+            "page": 1,
+            "section_id": "sec-03",
+            "quote": "velocity (GHSV) = 24,000 mL/(g*h) across N = 3"
+          }
+        ]
+      },
+      {
+        "id": "kp-03",
+        "category": "finding",
+        "canonical_term": "Space-Time Yield",
+        "aliases": [
+          "STY"
+        ],
+        "statement": "Reached 0.68 g_MeOH/(g_cat*h) on Pt-In/CeO2 versus 0.27 g_MeOH/(g_cat*h) on baseline In/CeO2 (2.52x improvement).",
+        "condition_or_scope": "260 C, 3.0 MPa, after 300 C H2 pre-reduction for 2 h",
+        "verification_mode": "machine_verified_quote",
+        "evidence_anchors": [
+          {
+            "anchor_id": "p0001-b0011",
+            "page": 1,
+            "section_id": "sec-04",
+            "quote": "space-time yield (STY) of 0.68 g_MeOH/(g_cat*h)"
+          }
+        ]
+      }
+    ],
+    "uncertainty_and_gaps": [
+      {
+        "kind": "not_reported",
+        "target": "flue_gas_sulfur_tolerance",
+        "detail": "Tolerance to H2S or SO2 impurities (>5 ppm) was explicitly not evaluated.",
+        "human_action": "Do not extrapolate catalyst lifetime to raw unpurified flue-gas feeds without sulfur-poisoning tests."
+      }
+    ]
+  }
+}

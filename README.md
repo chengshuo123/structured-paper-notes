@@ -3,11 +3,11 @@
 Target challenge: **阅读10｜文献总结与结构化笔记** (`product-arena-06-6d8cf72b`).
 Public GitHub Repository: `https://github.com/chengshuo123/structured-paper-notes` (License: MIT).
 
-This directory contains a reusable Agent Skill (`SKILL.md`), a reusable JSON template (`templates/note-template.json`), and deterministic local Python utilities (`scripts/parse_pdf.py`, `scripts/structure_notes.py`) for converting scientific papers (**PDF, JATS XML/JSON, DOCX, Markdown, or LaTeX/plain text**) into section-aligned, premise-preserving, and source-verifiable structured notes (**JSON, Markdown, and TSV**).
+This directory contains a reusable Agent Skill (`SKILL.md`), a reusable JSON template (`templates/note-template.json`), deterministic local Python utilities (`scripts/parse_pdf.py`, `scripts/structure_notes.py`), a 12-item self-inspection rubric (`references/evaluation-rubric.md`), and complete illustrative sample outputs (`examples/sample-output.json`, `examples/sample-notes.md`, `examples/sample-notes.tsv`) for converting scientific papers (**PDF, JATS XML/JSON, DOCX, Markdown, or LaTeX/plain text**) into section-aligned, premise-preserving, and source-verifiable structured notes (**JSON, Markdown, and TSV**).
 
 > **Notice**: This package is a Skill-authoring deliverable. It contains no precomputed answers to official platform evaluation cases, no hidden test cases, and no fabricated benchmark scores. All formal cases are supplied by the evaluation platform at runtime.
 
-## 1. Directory Layout (10 UTF-8 Text Files)
+## 1. Directory Layout (14 UTF-8 Text Files)
 
 - `SKILL.md` — Primary Agent Skill instructions with valid YAML frontmatter (`name`, `description`, `compatibility`).
 - `README.md` — Installation, CLI usage, architecture overview, maintenance, and limitations.
@@ -17,8 +17,12 @@ This directory contains a reusable Agent Skill (`SKILL.md`), a reusable JSON tem
 - `scripts/structure_notes.py` — Deterministic partial-result initializer (`init-partial`), multi-format scaffold builder (`scaffold`), untruncated section-pack exporter (`dump-sections --out-md`), lexical & context anchor search (`search`, `anchor --context N`), structural/verbatim-quote/numeric/deduplication validator with off-by-one anchor alignment and locator enrichment (`validate --auto-repair --out-md --out-tsv`), and contract compiler (`compile --scaffold`).
 - `references/note-schema.md` — Field dictionary for `paper_card`, `section_notes`, `knowledge_points`, and `evidence_anchors`.
 - `references/runtime.md` — Runtime contract adaptation (`case_id`, `output_contract`, `init-partial`, `compile`) and failure/degradation handling.
+- `references/evaluation-rubric.md` — 12-item self-inspection scoring table (`评分表与自查清单`), baseline-vs-Skill value boundary comparison, and 21/21 local regression verification summary.
 - `templates/note-template.json` — Reusable skeleton template for authoring `structured_notes.json`.
-- `examples/minimal-case.json` — Explicitly labeled synthetic interface example showing the input/output contract and validated note structure.
+- `examples/minimal-case.json` — Explicitly labeled synthetic interface example showing the input/output contract.
+- `examples/sample-output.json` — Complete validated structured JSON note output on the synthetic catalysis fixture (labeled `synthetic_example_only: true`).
+- `examples/sample-notes.md` — Complete rendered Markdown structured notes on the synthetic catalysis fixture.
+- `examples/sample-notes.tsv` — Complete tabular TSV structured notes on the synthetic catalysis fixture.
 
 ## 2. Quick Start & Local Verification
 
@@ -62,4 +66,5 @@ python scripts/structure_notes.py compile \
 - **Known Limitations**:
   - Scanned PDFs without a native text layer require system Tesseract 5.x or visual page inspection (`--render-pages`); unreadable regions are reported as `state: "unreadable"` rather than guessed.
   - Complex chemical structure images or dense multi-line equations without text layers are flagged with `verification_mode: "requires_human_confirmation"`.
+- **Self-Check & Rubric**: See `references/evaluation-rubric.md` for the 12-item quality checklist and value-boundary analysis.
 - **License & Maintenance**: Released under the MIT License at `https://github.com/chengshuo123/structured-paper-notes`.

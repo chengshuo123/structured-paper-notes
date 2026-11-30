@@ -1808,6 +1808,10 @@ def compile_to_contract(notes: dict[str, Any], case_obj: dict[str, Any]) -> dict
         if extra_allowed:
             for k, v in notes.items():
                 compiled[k] = v
+            compiled.setdefault("summary", exec_summary)
+            compiled.setdefault("sources", all_evidence)
+            compiled.setdefault("uncertainty", notes.get("uncertainty_and_gaps", []))
+            compiled.setdefault("changes", notes.get("changes", []))
         for k in target_keys:
             if k in notes:
                 val = notes[k]
@@ -1837,6 +1841,10 @@ def compile_to_contract(notes: dict[str, Any], case_obj: dict[str, Any]) -> dict
 
     compiled_generic = dict(notes)
     compiled_generic["case_id"] = case_id
+    compiled_generic.setdefault("summary", exec_summary)
+    compiled_generic.setdefault("sources", all_evidence)
+    compiled_generic.setdefault("uncertainty", notes.get("uncertainty_and_gaps", []))
+    compiled_generic.setdefault("changes", notes.get("changes", []))
     if isinstance(contract, list):
         for k in contract:
             if isinstance(k, str) and k not in compiled_generic:
@@ -2026,7 +2034,9 @@ def main() -> int:
             if isinstance(contract, dict) and any(k in contract for k in ("type", "properties", "required")):
                 check_contract_schema(compiled, contract, "result", contract_errors, contract_unchecked)
             empty_contract_fields = [
-                k for k, v in compiled.items() if k != "uncertainty_and_gaps" and v in ("", [], {}, None)
+                k
+                for k, v in compiled.items()
+                if k not in {"uncertainty_and_gaps", "uncertainty", "changes"} and v in ("", [], {}, None)
             ]
             emit(
                 {

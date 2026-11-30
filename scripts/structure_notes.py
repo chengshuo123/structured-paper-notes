@@ -1294,17 +1294,18 @@ def validate_notes(
                 f"notes.case_id ({notes.get('case_id')!r}) does not match input case.json case_id ({case_obj['case_id']!r})."
             )
         contract = case_obj.get("output_contract")
+        contract_target = compile_to_contract(notes, case_obj) if allow_auto_repair else notes
         if isinstance(contract, dict) and any(
             k in contract for k in ("type", "properties", "required")
         ):
-            check_contract_schema(notes, contract, "result", errors, unchecked)
+            check_contract_schema(contract_target, contract, "result", errors, unchecked)
         elif isinstance(contract, list) and all(isinstance(x, str) for x in contract):
             for req in contract:
-                if req not in notes:
+                if req not in contract_target:
                     errors.append(f"result.{req}: required field missing from output_contract list")
         elif isinstance(contract, dict) and isinstance(contract.get("required_fields"), list):
             for req in contract["required_fields"]:
-                if isinstance(req, str) and req not in notes:
+                if isinstance(req, str) and req not in contract_target:
                     errors.append(f"result.{req}: required field missing from required_fields")
 
     status = notes.get("status")
@@ -2024,12 +2025,16 @@ def main() -> int:
             contract = case_obj.get("output_contract")
             if isinstance(contract, dict) and any(k in contract for k in ("type", "properties", "required")):
                 check_contract_schema(compiled, contract, "result", contract_errors, contract_unchecked)
+            empty_contract_fields = [
+                k for k, v in compiled.items() if k != "uncertainty_and_gaps" and v in ("", [], {}, None)
+            ]
             emit(
                 {
                     "status": "ok" if not contract_errors else "contract_error",
                     "case_id": compiled.get("case_id"),
                     "out": str(args.out),
                     "keys_written": list(compiled.keys()),
+                    "empty_contract_fields": empty_contract_fields,
                     "contract_errors": contract_errors,
                 }
             )

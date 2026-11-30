@@ -1,0 +1,66 @@
+{
+  "case_id": "synthetic-kg-example-01",
+  "synthetic_example_only": true,
+  "note": "Illustrative multi-paper interface example only; not an official platform evaluation case or paper result.",
+  "task_summary": "Build a verifiable multi-paper Literature Knowledge Graph from two independent catalysis papers (primary-material.json + secondary-material.json + corpus-manifest.json), preserving distinct paper DOIs/authors, resolving alias merges vs. non-merged physical sample instances, binding every node and directed edge to source_id + paragraph_id + verbatim quote, and executing 3 structured graph queries.",
+  "output_contract": {
+    "type": "object",
+    "required": [
+      "case_id",
+      "status",
+      "question_or_focus",
+      "direct_answer",
+      "sources",
+      "entities",
+      "relations",
+      "entity_alignments",
+      "queries",
+      "incremental_update_log",
+      "uncertainty_and_gaps"
+    ],
+    "properties": {
+      "case_id": {
+        "type": "string",
+        "const": "synthetic-kg-example-01"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "success",
+          "partial",
+          "unreadable",
+          "missing_material",
+          "conflicting",
+          "error"
+        ]
+      },
+      "question_or_focus": {
+        "type": "string"
+      },
+      "direct_answer": {
+        "type": "string"
+      },
+      "sources": {
+        "type": "array"
+      },
+      "entities": {
+        "type": "array"
+      },
+      "relations": {
+        "type": "array"
+      },
+      "entity_alignments": {
+        "type": "array"
+      },
+      "queries": {
+        "type": "array"
+      },
+      "incremental_update_log": {
+        "type": "object"
+      },
+      "uncertainty_and_gaps": {
+        "type": "array"
+      }
+    }
+  }
+}

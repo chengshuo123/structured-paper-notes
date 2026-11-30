@@ -1,0 +1,161 @@
+{
+  "case_id": "<copy_exact_case_id_from_input_case_json>",
+  "status": "success",
+  "question_or_focus": "<research focus, graph construction scope, and query requirements from /input/task.md or case.json>",
+  "direct_answer": "<concise synthesis answering the task and summarizing the >=3 executed graph queries with [entity_id / relation_id / source_id:paragraph_id] citations>",
+  "sources": [
+    {
+      "source_id": "paper-1",
+      "role": "primary",
+      "source_path": "primary-material.json",
+      "source_sha256": "<64_hex_sha256_from_scaffold>",
+      "source_format": "jats_paragraph_json",
+      "page_basis": "unpaginated",
+      "title": "<exact_title_of_paper_1>",
+      "doi": "<exact_doi_of_paper_1>",
+      "year": 2025,
+      "authors": [],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "source_id": "paper-2",
+      "role": "secondary",
+      "source_path": "secondary-material.json",
+      "source_sha256": "<64_hex_sha256_from_scaffold>",
+      "source_format": "jats_paragraph_json",
+      "page_basis": "unpaginated",
+      "title": "<exact_title_of_paper_2_never_copy_from_paper_1>",
+      "doi": "<exact_doi_of_paper_2_never_copy_from_paper_1>",
+      "year": 2026,
+      "authors": [],
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "entities": [
+    {
+      "entity_id": "ent-01",
+      "canonical_name": "<normalized scientific entity name>",
+      "category": "researcher | material | method | task | metric | dataset | condition | finding_or_conclusion",
+      "aliases": [
+        "<abbreviation_or_surface_variant>"
+      ],
+      "source_ids": [
+        "paper-1"
+      ],
+      "instance_scope": "<paper-specific physical sample, dataset split, or shared theoretical concept>",
+      "discourse_role": "author_claim | literature_citation | background_fact",
+      "definition_or_role": "<concise scientific role in the source paper(s)>",
+      "evidence_anchors": [
+        {
+          "source_id": "paper-1",
+          "paragraph_id": "<exact_paragraph_id_from_scaffold>",
+          "anchor_id": "<exact_paragraph_id_from_scaffold>",
+          "page": null,
+          "section_id": "paper-1:sec-01",
+          "quote": "<minimal_verbatim_substring_copied_from_anchor_text>"
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "rel-01",
+      "head_entity_id": "ent-01",
+      "predicate": "uses | evaluates_on | achieves_value | outperforms | improves | decreases | causes | requires_condition | compared_with | supports | contradicts | limited_by | not_reported_for | co_occurs_without_direct_relation",
+      "tail_entity_id": "ent-02",
+      "direction": "directed",
+      "polarity": "positive | negative | neutral | refuted | uncertain",
+      "state": "reported | not_reported | conflicting | unreadable | missing_material",
+      "conditions_or_scope": "<exact experimental condition, sample denominator N, temperature/pressure, or cohort constraint>",
+      "source_ids": [
+        "paper-1"
+      ],
+      "discourse_role": "author_claim | literature_citation | background_fact",
+      "evidence_strength": "strong_direct | moderate_contextual | weak_or_cited | conflicting",
+      "evidence_anchors": [
+        {
+          "source_id": "paper-1",
+          "paragraph_id": "<exact_paragraph_id_from_scaffold>",
+          "anchor_id": "<exact_paragraph_id_from_scaffold>",
+          "page": null,
+          "section_id": "paper-1:sec-02",
+          "quote": "<minimal_verbatim_substring_copied_from_anchor_text>"
+        }
+      ]
+    }
+  ],
+  "entity_alignments": [
+    {
+      "alignment_id": "align-01",
+      "candidate_surface_forms": [
+        "<full_name>",
+        "<abbreviation_or_cross_paper_term>"
+      ],
+      "decision": "merged_alias | distinct_homonym_or_instance | conflicting_across_papers | incremental_new_entity",
+      "target_entity_ids": [
+        "ent-01"
+      ],
+      "source_ids": [
+        "paper-1",
+        "paper-2"
+      ],
+      "rationale": "<why these surface forms were merged as the same concept OR kept distinct due to different physical samples/conditions/cohorts>",
+      "conflict_or_boundary_note": "<explicit prohibition against combining numerical results across incompatible experimental conditions>",
+      "evidence_anchors": [
+        {
+          "source_id": "paper-1",
+          "paragraph_id": "<exact_paragraph_id_from_scaffold>",
+          "anchor_id": "<exact_paragraph_id_from_scaffold>",
+          "page": null,
+          "quote": "<verbatim_quote_supporting_alignment_or_non_merge>"
+        }
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "query_id": "q-01",
+      "query_type": "entity_centered | cross_paper_comparison | condition_and_gap_audit",
+      "question": "<concrete scientific question executed against the graph>",
+      "subgraph_entity_ids": [
+        "ent-01",
+        "ent-02"
+      ],
+      "subgraph_relation_ids": [
+        "rel-01"
+      ],
+      "answer_summary": "<evidence-backed answer citing the matched subgraph nodes, directed edges, conditions, and source_id:paragraph_id>",
+      "supporting_evidence": [
+        {
+          "source_id": "paper-1",
+          "paragraph_id": "<exact_paragraph_id_from_scaffold>",
+          "anchor_id": "<exact_paragraph_id_from_scaffold>",
+          "page": null,
+          "quote": "<verbatim_quote>"
+        }
+      ],
+      "undetermined_or_not_reported": "<relations, cross-paper comparisons, or missing parameters that cannot be determined from the supplied papers>"
+    }
+  ],
+  "incremental_update_log": {
+    "base_source_id": "paper-1",
+    "added_source_id": "paper-2",
+    "retained_entity_ids": [
+      "ent-01"
+    ],
+    "newly_added_entity_ids": [
+      "ent-02"
+    ],
+    "cross_paper_merged_concept_ids": [],
+    "non_merged_instance_pairs": [],
+    "conflict_disposition": "Preserved primary paper node IDs without renumbering; kept distinct physical samples and experimental conditions separate."
+  },
+  "uncertainty_and_gaps": [
+    {
+      "kind": "not_reported | conflicting | linearized_formula_note | unpaginated_jats_source",
+      "target": "<entity_or_relation_or_parameter>",
+      "detail": "<explanation of unreported data, intra/inter-paper conflict, or linearized formula checked against secondary-publisher.xml>",
+      "human_action": "<recommended verification action>"
+    }
+  ]
+}

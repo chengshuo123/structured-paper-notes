@@ -1,0 +1,1061 @@
+{
+  "synthetic_example_only": true,
+  "official_case": false,
+  "official_score": null,
+  "note": "Actual validated multi-paper Literature Knowledge Graph output produced by running scripts/kg_builder.py scaffold and validate --auto-repair on the synthetic two-paper JATS catalysis corpus.",
+  "validation_summary": {
+    "valid": true,
+    "total_sources": 2,
+    "total_entities": 9,
+    "total_relations": 8,
+    "total_alignments": 3,
+    "total_queries": 3,
+    "verified_evidence_refs": 35,
+    "errors": []
+  },
+  "result": {
+    "case_id": "synthetic-kg-example-01",
+    "status": "success",
+    "question_or_focus": "Construct a multi-paper Literature Knowledge Graph across Paper 1 (Pt-In/CeO2 & In/CeO2 nanorods at 260 C, 3.0 MPa) and Paper 2 (In/CeO2 nanocubes at 300 C, 2.0 MPa), resolving shared concept aliases vs. non-merged physical catalyst instances and executing 3 graph queries.",
+    "direct_answer": "The multi-paper Literature Knowledge Graph links 9 entities and 8 directed relations across Paper 1 (DOI 10.1000/catal.2025.101) and Paper 2 (DOI 10.1000/catal.2026.208). While metric/reaction concepts (STY, RWGS, CO2 hydrogenation) align across both papers [align-01, align-02], the two In/CeO2 catalysts are explicitly kept as distinct physical instances (ent-02 nanorod In/CeO2 at 260 C/3.0 MPa vs. ent-03 nanocube 5.0 wt% In/CeO2 at 300 C/2.0 MPa) [align-03]. Queries q-01..q-03 confirm Pt-In/CeO2 outperforms nanorod In/CeO2 (STY 0.68 vs. 0.27 g_MeOH/(g_cat*h)) [p1-jats-03], nanocube In/CeO2 reaches STY 0.41 g_MeOH/(g_cat*h) at 300 C [p2-jats-02], and H2S tolerance remains untested in both papers.",
+    "sources": [
+      {
+        "source_id": "paper-1",
+        "role": "primary",
+        "source_path": "primary-material.json",
+        "source_sha256": "f161e2a055aa77bc5d8d484212f9e1cdb6b8d6d62700c33099ef905b83b124b4",
+        "source_format": "jats_paragraph_json",
+        "page_basis": "unpaginated",
+        "title": "Low-Temperature CO2 Hydrogenation over Dual-Site Pt-In/CeO2 Nanorods",
+        "doi": "10.1000/catal.2025.101",
+        "year": 2025,
+        "authors": [
+          "Lin Chen",
+          "Mei Zhao"
+        ],
+        "license": "CC-BY-4.0"
+      },
+      {
+        "source_id": "paper-2",
+        "role": "secondary",
+        "source_path": "secondary-material.json",
+        "source_sha256": "94acc865c77588228f0b1f14d4d7e84193e7db83ab4593d502b7f21cef63f287",
+        "source_format": "jats_paragraph_json",
+        "page_basis": "unpaginated",
+        "title": "High-Temperature CO2 Conversion on Monometallic In/CeO2 Nanocubes Under Sulfur-Free Feed",
+        "doi": "10.1000/catal.2026.208",
+        "year": 2026,
+        "authors": [
+          "Victor Gomez",
+          "Hannah Park"
+        ],
+        "license": "CC-BY-4.0",
+        "xml_companion_path": "secondary-publisher.xml"
+      }
+    ],
+    "entities": [
+      {
+        "entity_id": "ent-01",
+        "canonical_name": "Dual-Site Pt-In/CeO2 Nanorod Catalyst",
+        "category": "material",
+        "aliases": [
+          "dual-site Pt-In/CeO2",
+          "Pt-In/CeO2"
+        ],
+        "source_ids": [
+          "paper-1"
+        ],
+        "instance_scope": "Paper 1 bimetallic catalyst on CeO2 nanorods (BET 84 m2/g), pre-reduced at 300 C in H2 for 2 h (N=3).",
+        "discourse_role": "author_claim",
+        "definition_or_role": "Primary promoted bimetallic catalyst evaluated in Paper 1 at 260 C and 3.0 MPa.",
+        "evidence_anchors": [
+          {
+            "source_id": "paper-1",
+            "paragraph_id": "p1-jats-02",
+            "anchor_id": "p1-jats-02",
+            "page": null,
+            "quote": "Dual-site Pt-In/CeO2 and reference In/CeO2 catalysts were synthesized on CeO2 nanorods (BET surface area 84 m2/g)",
+            "block_id": "p1-jats-02",
+            "section_id": "paper-1:sec-02",
+            "section_title": "Materials and Methods",
+            "source_path": "primary-material.json",
+            "input_id": "paper-1",
+            "method": "jats_paragraph_json",
+            "exact_quote": "Dual-site Pt-In/CeO2 and reference In/CeO2 catalysts were synthesized on CeO2 nanorods (BET surface area 84 m2/g)",
+            "source_layer": "entities[0](ent-01).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "entity_id": "ent-02",
+        "canonical_name": "Monometallic In/CeO2 Nanorod Baseline (Paper 1)",
+        "category": "material",
+        "aliases": [
+          "reference In/CeO2",
+          "In/CeO2 on nanorods"
+        ],
+        "source_ids": [
+          "paper-1"
+        ],
+        "instance_scope": "Paper 1 unpromoted reference In/CeO2 on CeO2 nanorods (BET 84 m2/g) tested at 260 C, 3.0 MPa, GHSV 24,000 mL/(g*h).",
+        "discourse_role": "author_claim",
+        "definition_or_role": "Monometallic baseline in Paper 1; distinct physical sample and support morphology from Paper 2 nanocube In/CeO2.",
+        "evidence_anchors": [
+          {
+            "source_id": "paper-1",
+            "paragraph_id": "p1-jats-03",
+            "anchor_id": "p1-jats-03",
+            "page": null,
+            "quote": "outperforming reference In/CeO2 on nanorods (CO2 conversion 9.1%, STY = 0.27 g_MeOH/(g_cat*h)).",
+            "block_id": "p1-jats-03",
+            "section_id": "paper-1:sec-03",
+            "section_title": "Results and Discussion",
+            "source_path": "primary-material.json",
+            "input_id": "paper-1",
+            "method": "jats_paragraph_json",
+            "exact_quote": "outperforming reference In/CeO2 on nanorods (CO2 conversion 9.1%, STY = 0.27 g_MeOH/(g_cat*h)).",
+            "source_layer": "entities[1](ent-02).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "entity_id": "ent-03",
+        "canonical_name": "Monometallic In/CeO2 Nanocube Catalyst (Paper 2)",
+        "category": "material",
+        "aliases": [
+          "nanocube In/CeO2",
+          "5.0 wt% In/CeO2 nanocubes"
+        ],
+        "source_ids": [
+          "paper-2"
+        ],
+        "instance_scope": "Paper 2 monometallic 5.0 wt% In/CeO2 on hydrothermal CeO2 nanocubes (BET 52 m2/g) tested at 300 C, 2.0 MPa, GHSV 12,000 mL/(g*h) (N=4).",
+        "discourse_role": "author_claim",
+        "definition_or_role": "Primary catalyst evaluated in Paper 2; distinct physical support and operating regime from Paper 1 In/CeO2.",
+        "evidence_anchors": [
+          {
+            "source_id": "paper-2",
+            "paragraph_id": "p2-jats-01",
+            "anchor_id": "p2-jats-01",
+            "page": null,
+            "quote": "Monometallic In/CeO2 catalysts were prepared on hydrothermal CeO2 nanocubes (BET surface area 52 m2/g, 5.0 wt% In)",
+            "block_id": "p2-jats-01",
+            "section_id": "paper-2:sec-01",
+            "section_title": "Experimental Setup",
+            "source_path": "secondary-material.json",
+            "input_id": "paper-2",
+            "method": "jats_paragraph_json",
+            "exact_quote": "Monometallic In/CeO2 catalysts were prepared on hydrothermal CeO2 nanocubes (BET surface area 52 m2/g, 5.0 wt% In)",
+            "source_layer": "entities[2](ent-03).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "entity_id": "ent-04",
+        "canonical_name": "Commercial Cu-ZnO-Al2O3 Catalyst (Cited Baseline)",
+        "category": "material",
+        "aliases": [
+          "Cu-ZnO-Al2O3"
+        ],
+        "source_ids": [
+          "paper-1"
+        ],
+        "instance_scope": "Literature-cited commercial reference mentioned via Smith et al. (2022), not experimentally tested by Paper 1 authors.",
+        "discourse_role": "literature_citation",
+        "definition_or_role": "External prior-art catalyst cited in Paper 1 Introduction.",
+        "evidence_anchors": [
+          {
+            "source_id": "paper-1",
+            "paragraph_id": "p1-jats-01",
+            "anchor_id": "p1-jats-01",
+            "page": null,
+            "quote": "Prior review by Smith et al. (2022) noted that commercial Cu-ZnO-Al2O3 deactivates rapidly above 280 C.",
+            "block_id": "p1-jats-01",
+            "section_id": "paper-1:sec-01",
+            "section_title": "Introduction",
+            "source_path": "primary-material.json",
+            "input_id": "paper-1",
+            "method": "jats_paragraph_json",
+            "exact_quote": "Prior review by Smith et al. (2022) noted that commercial Cu-ZnO-Al2O3 deactivates rapidly above 280 C.",
+            "source_layer": "entities[3](ent-04).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "entity_id": "ent-05",
+        "canonical_name": "CO2 Hydrogenation to Methanol",
+        "category": "task",
+        "aliases": [
+          "Direct CO2 hydrogenation to methanol",
+          "CO2 conversion"
+        ],
+        "source_ids": [
+          "paper-1",
+          "paper-2"
+        ],
+        "instance_scope": "Shared catalytic reaction task across Paper 1 and Paper 2.",
+        "discourse_role": "author_claim",
+        "definition_or_role": "Target catalytic conversion reaction studied in both papers.",
+        "evidence_anchors": [
+          {
+            "source_id": "paper-1",
+            "paragraph_id": "p1-jats-01",
+            "anchor_id": "p1-jats-01",
+            "page": null,
+            "quote": "Direct CO2 hydrogenation to methanol is limited by competing reverse water-gas shift (RWGS).",
+            "block_id": "p1-jats-01",
+            "section_id": "paper-1:sec-01",
+            "section_title": "Introduction",
+            "source_path": "primary-material.json",
+            "input_id": "paper-1",
+            "method": "jats_paragraph_json",
+            "exact_quote": "Direct CO2 hydrogenation to methanol is limited by competing reverse water-gas shift (RWGS).",
+            "source_layer": "entities[4](ent-05).evidence_anchors"
+          },
+          {
+            "source_id": "paper-2",
+            "paragraph_id": "p2-jats-02",
+            "anchor_id": "p2-jats-02",
+            "page": null,
+            "quote": "At 300 C and 2.0 MPa, nanocube In/CeO2 reached a CO2 conversion of 15.8 +/- 0.5%",
+            "block_id": "p2-jats-02",
+            "section_id": "paper-2:sec-02",
+            "section_title": "Catalytic Results",
+            "source_path": "secondary-material.json",
+            "input_id": "paper-2",
+            "method": "jats_paragraph_json",
+            "exact_quote": "At 300 C and 2.0 MPa, nanocube In/CeO2 reached a CO2 conversion of 15.8 +/- 0.5%",
+            "source_layer": "entities[4](ent-05).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "entity_id": "ent-06",
+        "canonical_name": "Reverse Water-Gas Shift",
+        "category": "task",
+        "aliases": [
+          "RWGS",
+          "reverse water-gas shift (RWGS)"
+        ],
+        "source_ids": [
+          "paper-1",
+          "paper-2"
+        ],
+        "instance_scope": "Shared competing CO-forming side reaction concept across Paper 1 and Paper 2.",
+        "discourse_role": "author_claim",
+        "definition_or_role": "Competing side reaction producing CO during CO2 hydrogenation.",
+        "evidence_anchors": [
+          {
+            "source_id": "paper-1",
+            "paragraph_id": "p1-jats-01",
+            "anchor_id": "p1-jats-01",
+            "page": null,
+            "quote": "competing reverse water-gas shift (RWGS).",
+            "block_id": "p1-jats-01",
+            "section_id": "paper-1:sec-01",
+            "section_title": "Introduction",
+            "source_path": "primary-material.json",
+            "input_id": "paper-1",
+            "method": "jats_paragraph_json",
+            "exact_quote": "competing reverse water-gas shift (RWGS).",
+            "source_layer": "entities[5](ent-06).evidence_anchors"
+          },
+          {
+            "source_id": "paper-2",
+            "paragraph_id": "p2-jats-02",
+            "anchor_id": "p2-jats-02",
+            "page": null,
+            "quote": "while reverse water-gas shift (RWGS) CO selectivity rose to 38.0%.",
+            "block_id": "p2-jats-02",
+            "section_id": "paper-2:sec-02",
+            "section_title": "Catalytic Results",
+            "source_path": "secondary-material.json",
+            "input_id": "paper-2",
+            "method": "jats_paragraph_json",
+            "exact_quote": "while reverse water-gas shift (RWGS) CO selectivity rose to 38.0%.",
+            "source_layer": "entities[5](ent-06).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "entity_id": "ent-07",
+        "canonical_name": "Methanol Space-Time Yield",
+        "category": "metric",
+        "aliases": [
+          "STY",
+          "methanol space-time yield (STY)"
+        ],
+        "source_ids": [
+          "paper-1",
+          "paper-2"
+        ],
+        "instance_scope": "Shared quantitative productivity metric (g_MeOH/(g_cat*h)) across Paper 1 and Paper 2.",
+        "discourse_role": "author_claim",
+        "definition_or_role": "Methanol mass productivity per gram of catalyst per hour.",
+        "evidence_anchors": [
+          {
+            "source_id": "paper-1",
+            "paragraph_id": "p1-jats-03",
+            "anchor_id": "p1-jats-03",
+            "page": null,
+            "quote": "methanol space-time yield (STY) of 0.68 g_MeOH/(g_cat*h)",
+            "block_id": "p1-jats-03",
+            "section_id": "paper-1:sec-03",
+            "section_title": "Results and Discussion",
+            "source_path": "primary-material.json",
+            "input_id": "paper-1",
+            "method": "jats_paragraph_json",
+            "exact_quote": "methanol space-time yield (STY) of 0.68 g_MeOH/(g_cat*h)",
+            "source_layer": "entities[6](ent-07).evidence_anchors"
+          },
+          {
+            "source_id": "paper-2",
+            "paragraph_id": "p2-jats-02",
+            "anchor_id": "p2-jats-02",
+            "page": null,
+            "quote": "methanol space-time yield (STY) of 0.41 g_MeOH/(g_cat*h)",
+            "block_id": "p2-jats-02",
+            "section_id": "paper-2:sec-02",
+            "section_title": "Catalytic Results",
+            "source_path": "secondary-material.json",
+            "input_id": "paper-2",
+            "method": "jats_paragraph_json",
+            "exact_quote": "methanol space-time yield (STY) of 0.41 g_MeOH/(g_cat*h)",
+            "source_layer": "entities[6](ent-07).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "entity_id": "ent-08",
+        "canonical_name": "300 C Pure H2 Pre-Reduction Protocol (2 h)",
+        "category": "condition",
+        "aliases": [
+          "pre-reduced at 300 C in pure H2 for 2 h"
+        ],
+        "source_ids": [
+          "paper-1"
+        ],
+        "instance_scope": "Paper 1 catalyst activation condition across N = 3 batches.",
+        "discourse_role": "author_claim",
+        "definition_or_role": "Mandatory H2 pretreatment prior to reaction in Paper 1.",
+        "evidence_anchors": [
+          {
+            "source_id": "paper-1",
+            "paragraph_id": "p1-jats-02",
+            "anchor_id": "p1-jats-02",
+            "page": null,
+            "quote": "pre-reduced at 300 C in pure H2 for 2 h across N = 3 batches.",
+            "block_id": "p1-jats-02",
+            "section_id": "paper-1:sec-02",
+            "section_title": "Materials and Methods",
+            "source_path": "primary-material.json",
+            "input_id": "paper-1",
+            "method": "jats_paragraph_json",
+            "exact_quote": "pre-reduced at 300 C in pure H2 for 2 h across N = 3 batches.",
+            "source_layer": "entities[7](ent-08).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "entity_id": "ent-09",
+        "canonical_name": "H2S Impurity Tolerance (> 5 ppm)",
+        "category": "condition",
+        "aliases": [
+          "H2S poisoning",
+          "H2S impurities (> 5 ppm)"
+        ],
+        "source_ids": [
+          "paper-1",
+          "paper-2"
+        ],
+        "instance_scope": "Unreported/untested sulfur poisoning condition across both papers.",
+        "discourse_role": "author_claim",
+        "definition_or_role": "Sulfur impurity resistance explicitly left untested in Paper 1 and Paper 2.",
+        "evidence_anchors": [
+          {
+            "source_id": "paper-1",
+            "paragraph_id": "p1-jats-03",
+            "anchor_id": "p1-jats-03",
+            "page": null,
+            "quote": "Tolerance to H2S impurities (> 5 ppm) was not evaluated.",
+            "block_id": "p1-jats-03",
+            "section_id": "paper-1:sec-03",
+            "section_title": "Results and Discussion",
+            "source_path": "primary-material.json",
+            "input_id": "paper-1",
+            "method": "jats_paragraph_json",
+            "exact_quote": "Tolerance to H2S impurities (> 5 ppm) was not evaluated.",
+            "source_layer": "entities[8](ent-09).evidence_anchors"
+          },
+          {
+            "source_id": "paper-2",
+            "paragraph_id": "p2-jats-02",
+            "anchor_id": "p2-jats-02",
+            "page": null,
+            "quote": "Long-term stability beyond 50 h and H2S poisoning were not tested.",
+            "block_id": "p2-jats-02",
+            "section_id": "paper-2:sec-02",
+            "section_title": "Catalytic Results",
+            "source_path": "secondary-material.json",
+            "input_id": "paper-2",
+            "method": "jats_paragraph_json",
+            "exact_quote": "Long-term stability beyond 50 h and H2S poisoning were not tested.",
+            "source_layer": "entities[8](ent-09).evidence_anchors"
+          }
+        ]
+      }
+    ],
+    "relations": [
+      {
+        "relation_id": "rel-01",
+        "head_entity_id": "ent-01",
+        "predicate": "requires_condition",
+        "tail_entity_id": "ent-08",
+        "direction": "directed",
+        "polarity": "positive",
+        "state": "reported",
+        "conditions_or_scope": "CeO2 nanorod support (BET 84 m2/g), N = 3 batches.",
+        "source_ids": [
+          "paper-1"
+        ],
+        "discourse_role": "author_claim",
+        "evidence_strength": "strong_direct",
+        "evidence_anchors": [
+          {
+            "source_id": "paper-1",
+            "paragraph_id": "p1-jats-02",
+            "anchor_id": "p1-jats-02",
+            "page": null,
+            "quote": "Dual-site Pt-In/CeO2 and reference In/CeO2 catalysts were synthesized on CeO2 nanorods (BET surface area 84 m2/g) and pre-reduced at 300 C in pure H2 for 2 h across N = 3 batches.",
+            "block_id": "p1-jats-02",
+            "section_id": "paper-1:sec-02",
+            "section_title": "Materials and Methods",
+            "source_path": "primary-material.json",
+            "input_id": "paper-1",
+            "method": "jats_paragraph_json",
+            "exact_quote": "Dual-site Pt-In/CeO2 and reference In/CeO2 catalysts were synthesized on CeO2 nanorods (BET surface area 84 m2/g) and pre-reduced at 300 C in pure H2 for 2 h across N = 3 batches.",
+            "source_layer": "relations[0](rel-01).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "relation_id": "rel-02",
+        "head_entity_id": "ent-01",
+        "predicate": "achieves_value",
+        "tail_entity_id": "ent-07",
+        "direction": "directed",
+        "polarity": "positive",
+        "state": "reported",
+        "conditions_or_scope": "STY = 0.68 g_MeOH/(g_cat*h) and CO2 conversion = 18.4 +/- 0.6% at 260 C, 3.0 MPa, GHSV = 24,000 mL/(g*h), N = 3.",
+        "source_ids": [
+          "paper-1"
+        ],
+        "discourse_role": "author_claim",
+        "evidence_strength": "strong_direct",
+        "evidence_anchors": [
+          {
+            "source_id": "paper-1",
+            "paragraph_id": "p1-jats-03",
+            "anchor_id": "p1-jats-03",
+            "page": null,
+            "quote": "At 260 C and 3.0 MPa (GHSV = 24,000 mL/(g*h)), dual-site Pt-In/CeO2 achieved a CO2 conversion of 18.4 +/- 0.6% and methanol space-time yield (STY) of 0.68 g_MeOH/(g_cat*h)",
+            "block_id": "p1-jats-03",
+            "section_id": "paper-1:sec-03",
+            "section_title": "Results and Discussion",
+            "source_path": "primary-material.json",
+            "input_id": "paper-1",
+            "method": "jats_paragraph_json",
+            "exact_quote": "At 260 C and 3.0 MPa (GHSV = 24,000 mL/(g*h)), dual-site Pt-In/CeO2 achieved a CO2 conversion of 18.4 +/- 0.6% and methanol space-time yield (STY) of 0.68 g_MeOH/(g_cat*h)",
+            "source_layer": "relations[1](rel-02).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "relation_id": "rel-03",
+        "head_entity_id": "ent-01",
+        "predicate": "outperforms",
+        "tail_entity_id": "ent-02",
+        "direction": "directed",
+        "polarity": "positive",
+        "state": "reported",
+        "conditions_or_scope": "At 260 C, 3.0 MPa, GHSV = 24,000 mL/(g*h): Pt-In/CeO2 (18.4% conversion, STY 0.68) vs. nanorod In/CeO2 (9.1% conversion, STY 0.27).",
+        "source_ids": [
+          "paper-1"
+        ],
+        "discourse_role": "author_claim",
+        "evidence_strength": "strong_direct",
+        "evidence_anchors": [
+          {
+            "source_id": "paper-1",
+            "paragraph_id": "p1-jats-03",
+            "anchor_id": "p1-jats-03",
+            "page": null,
+            "quote": "outperforming reference In/CeO2 on nanorods (CO2 conversion 9.1%, STY = 0.27 g_MeOH/(g_cat*h)).",
+            "block_id": "p1-jats-03",
+            "section_id": "paper-1:sec-03",
+            "section_title": "Results and Discussion",
+            "source_path": "primary-material.json",
+            "input_id": "paper-1",
+            "method": "jats_paragraph_json",
+            "exact_quote": "outperforming reference In/CeO2 on nanorods (CO2 conversion 9.1%, STY = 0.27 g_MeOH/(g_cat*h)).",
+            "source_layer": "relations[2](rel-03).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "relation_id": "rel-04",
+        "head_entity_id": "ent-02",
+        "predicate": "achieves_value",
+        "tail_entity_id": "ent-07",
+        "direction": "directed",
+        "polarity": "positive",
+        "state": "reported",
+        "conditions_or_scope": "STY = 0.27 g_MeOH/(g_cat*h) and CO2 conversion = 9.1% on CeO2 nanorods at 260 C, 3.0 MPa, GHSV = 24,000 mL/(g*h).",
+        "source_ids": [
+          "paper-1"
+        ],
+        "discourse_role": "author_claim",
+        "evidence_strength": "strong_direct",
+        "evidence_anchors": [
+          {
+            "source_id": "paper-1",
+            "paragraph_id": "p1-jats-03",
+            "anchor_id": "p1-jats-03",
+            "page": null,
+            "quote": "reference In/CeO2 on nanorods (CO2 conversion 9.1%, STY = 0.27 g_MeOH/(g_cat*h)).",
+            "block_id": "p1-jats-03",
+            "section_id": "paper-1:sec-03",
+            "section_title": "Results and Discussion",
+            "source_path": "primary-material.json",
+            "input_id": "paper-1",
+            "method": "jats_paragraph_json",
+            "exact_quote": "reference In/CeO2 on nanorods (CO2 conversion 9.1%, STY = 0.27 g_MeOH/(g_cat*h)).",
+            "source_layer": "relations[3](rel-04).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "relation_id": "rel-05",
+        "head_entity_id": "ent-03",
+        "predicate": "achieves_value",
+        "tail_entity_id": "ent-07",
+        "direction": "directed",
+        "polarity": "positive",
+        "state": "reported",
+        "conditions_or_scope": "STY = 0.41 g_MeOH/(g_cat*h) and CO2 conversion = 15.8 +/- 0.5% on CeO2 nanocubes (5.0 wt% In) at 300 C, 2.0 MPa, GHSV = 12,000 mL/(g*h), N = 4.",
+        "source_ids": [
+          "paper-2"
+        ],
+        "discourse_role": "author_claim",
+        "evidence_strength": "strong_direct",
+        "evidence_anchors": [
+          {
+            "source_id": "paper-2",
+            "paragraph_id": "p2-jats-02",
+            "anchor_id": "p2-jats-02",
+            "page": null,
+            "quote": "At 300 C and 2.0 MPa, nanocube In/CeO2 reached a CO2 conversion of 15.8 +/- 0.5% and methanol space-time yield (STY) of 0.41 g_MeOH/(g_cat*h)",
+            "block_id": "p2-jats-02",
+            "section_id": "paper-2:sec-02",
+            "section_title": "Catalytic Results",
+            "source_path": "secondary-material.json",
+            "input_id": "paper-2",
+            "method": "jats_paragraph_json",
+            "exact_quote": "At 300 C and 2.0 MPa, nanocube In/CeO2 reached a CO2 conversion of 15.8 +/- 0.5% and methanol space-time yield (STY) of 0.41 g_MeOH/(g_cat*h)",
+            "source_layer": "relations[4](rel-05).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "relation_id": "rel-06",
+        "head_entity_id": "ent-03",
+        "predicate": "evaluates_on",
+        "tail_entity_id": "ent-06",
+        "direction": "directed",
+        "polarity": "positive",
+        "state": "reported",
+        "conditions_or_scope": "RWGS CO selectivity rose to 38.0% at 300 C and 2.0 MPa.",
+        "source_ids": [
+          "paper-2"
+        ],
+        "discourse_role": "author_claim",
+        "evidence_strength": "strong_direct",
+        "evidence_anchors": [
+          {
+            "source_id": "paper-2",
+            "paragraph_id": "p2-jats-02",
+            "anchor_id": "p2-jats-02",
+            "page": null,
+            "quote": "while reverse water-gas shift (RWGS) CO selectivity rose to 38.0%.",
+            "block_id": "p2-jats-02",
+            "section_id": "paper-2:sec-02",
+            "section_title": "Catalytic Results",
+            "source_path": "secondary-material.json",
+            "input_id": "paper-2",
+            "method": "jats_paragraph_json",
+            "exact_quote": "while reverse water-gas shift (RWGS) CO selectivity rose to 38.0%.",
+            "source_layer": "relations[5](rel-06).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "relation_id": "rel-07",
+        "head_entity_id": "ent-04",
+        "predicate": "limited_by",
+        "tail_entity_id": "ent-05",
+        "direction": "directed",
+        "polarity": "positive",
+        "state": "reported",
+        "conditions_or_scope": "Literature review citation (Smith et al., 2022): commercial Cu-ZnO-Al2O3 deactivates rapidly above 280 C.",
+        "source_ids": [
+          "paper-1"
+        ],
+        "discourse_role": "literature_citation",
+        "evidence_strength": "weak_or_cited",
+        "evidence_anchors": [
+          {
+            "source_id": "paper-1",
+            "paragraph_id": "p1-jats-01",
+            "anchor_id": "p1-jats-01",
+            "page": null,
+            "quote": "Prior review by Smith et al. (2022) noted that commercial Cu-ZnO-Al2O3 deactivates rapidly above 280 C.",
+            "block_id": "p1-jats-01",
+            "section_id": "paper-1:sec-01",
+            "section_title": "Introduction",
+            "source_path": "primary-material.json",
+            "input_id": "paper-1",
+            "method": "jats_paragraph_json",
+            "exact_quote": "Prior review by Smith et al. (2022) noted that commercial Cu-ZnO-Al2O3 deactivates rapidly above 280 C.",
+            "source_layer": "relations[6](rel-07).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "relation_id": "rel-08",
+        "head_entity_id": "ent-01",
+        "predicate": "not_reported_for",
+        "tail_entity_id": "ent-09",
+        "direction": "directed",
+        "polarity": "neutral",
+        "state": "not_reported",
+        "conditions_or_scope": "H2S impurity tolerance (> 5 ppm) was not evaluated in Paper 1 (nor in Paper 2 for nanocube In/CeO2).",
+        "source_ids": [
+          "paper-1",
+          "paper-2"
+        ],
+        "discourse_role": "author_claim",
+        "evidence_strength": "strong_direct",
+        "evidence_anchors": [
+          {
+            "source_id": "paper-1",
+            "paragraph_id": "p1-jats-03",
+            "anchor_id": "p1-jats-03",
+            "page": null,
+            "quote": "Tolerance to H2S impurities (> 5 ppm) was not evaluated.",
+            "block_id": "p1-jats-03",
+            "section_id": "paper-1:sec-03",
+            "section_title": "Results and Discussion",
+            "source_path": "primary-material.json",
+            "input_id": "paper-1",
+            "method": "jats_paragraph_json",
+            "exact_quote": "Tolerance to H2S impurities (> 5 ppm) was not evaluated.",
+            "source_layer": "relations[7](rel-08).evidence_anchors"
+          },
+          {
+            "source_id": "paper-2",
+            "paragraph_id": "p2-jats-02",
+            "anchor_id": "p2-jats-02",
+            "page": null,
+            "quote": "Long-term stability beyond 50 h and H2S poisoning were not tested.",
+            "block_id": "p2-jats-02",
+            "section_id": "paper-2:sec-02",
+            "section_title": "Catalytic Results",
+            "source_path": "secondary-material.json",
+            "input_id": "paper-2",
+            "method": "jats_paragraph_json",
+            "exact_quote": "Long-term stability beyond 50 h and H2S poisoning were not tested.",
+            "source_layer": "relations[7](rel-08).evidence_anchors"
+          }
+        ]
+      }
+    ],
+    "entity_alignments": [
+      {
+        "alignment_id": "align-01",
+        "candidate_surface_forms": [
+          "methanol space-time yield (STY)",
+          "STY",
+          "Methanol Space-Time Yield"
+        ],
+        "decision": "merged_alias",
+        "target_entity_ids": [
+          "ent-07"
+        ],
+        "source_ids": [
+          "paper-1",
+          "paper-2"
+        ],
+        "rationale": "Both Paper 1 (p1-jats-03) and Paper 2 (p2-jats-02) define STY identically in units of g_MeOH/(g_cat*h).",
+        "conflict_or_boundary_note": "Metric concept is merged as ent-07, but individual STY values remain bound to their respective paper-specific edges (rel-02, rel-04, rel-05).",
+        "evidence_anchors": [
+          {
+            "source_id": "paper-1",
+            "paragraph_id": "p1-jats-03",
+            "anchor_id": "p1-jats-03",
+            "page": null,
+            "quote": "methanol space-time yield (STY) of 0.68 g_MeOH/(g_cat*h)",
+            "block_id": "p1-jats-03",
+            "section_id": "paper-1:sec-03",
+            "section_title": "Results and Discussion",
+            "source_path": "primary-material.json",
+            "input_id": "paper-1",
+            "method": "jats_paragraph_json",
+            "exact_quote": "methanol space-time yield (STY) of 0.68 g_MeOH/(g_cat*h)",
+            "source_layer": "entity_alignments[0](align-01).evidence_anchors"
+          },
+          {
+            "source_id": "paper-2",
+            "paragraph_id": "p2-jats-02",
+            "anchor_id": "p2-jats-02",
+            "page": null,
+            "quote": "methanol space-time yield (STY) of 0.41 g_MeOH/(g_cat*h)",
+            "block_id": "p2-jats-02",
+            "section_id": "paper-2:sec-02",
+            "section_title": "Catalytic Results",
+            "source_path": "secondary-material.json",
+            "input_id": "paper-2",
+            "method": "jats_paragraph_json",
+            "exact_quote": "methanol space-time yield (STY) of 0.41 g_MeOH/(g_cat*h)",
+            "source_layer": "entity_alignments[0](align-01).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "alignment_id": "align-02",
+        "candidate_surface_forms": [
+          "reverse water-gas shift (RWGS)",
+          "RWGS"
+        ],
+        "decision": "merged_alias",
+        "target_entity_ids": [
+          "ent-06"
+        ],
+        "source_ids": [
+          "paper-1",
+          "paper-2"
+        ],
+        "rationale": "Standard chemical abbreviation RWGS refers to the same competing CO side reaction in both papers.",
+        "conflict_or_boundary_note": "Concept merged into ent-06.",
+        "evidence_anchors": [
+          {
+            "source_id": "paper-1",
+            "paragraph_id": "p1-jats-01",
+            "anchor_id": "p1-jats-01",
+            "page": null,
+            "quote": "competing reverse water-gas shift (RWGS).",
+            "block_id": "p1-jats-01",
+            "section_id": "paper-1:sec-01",
+            "section_title": "Introduction",
+            "source_path": "primary-material.json",
+            "input_id": "paper-1",
+            "method": "jats_paragraph_json",
+            "exact_quote": "competing reverse water-gas shift (RWGS).",
+            "source_layer": "entity_alignments[1](align-02).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "alignment_id": "align-03",
+        "candidate_surface_forms": [
+          "reference In/CeO2 on nanorods (Paper 1)",
+          "nanocube In/CeO2 (Paper 2)"
+        ],
+        "decision": "distinct_homonym_or_instance",
+        "target_entity_ids": [
+          "ent-02",
+          "ent-03"
+        ],
+        "source_ids": [
+          "paper-1",
+          "paper-2"
+        ],
+        "rationale": "Although both papers use the chemical formula 'In/CeO2', Paper 1 tests In/CeO2 on CeO2 nanorods (BET 84 m2/g) at 260 C, 3.0 MPa, GHSV 24,000 mL/(g*h), whereas Paper 2 tests 5.0 wt% In/CeO2 on hydrothermal CeO2 nanocubes (BET 52 m2/g) at 300 C, 2.0 MPa, GHSV 12,000 mL/(g*h).",
+        "conflict_or_boundary_note": "Strictly prohibited from merging ent-02 and ent-03 or averaging their CO2 conversion (9.1% vs. 15.8%) and STY (0.27 vs. 0.41 g_MeOH/(g_cat*h)) across incompatible temperatures, pressures, and support morphologies.",
+        "evidence_anchors": [
+          {
+            "source_id": "paper-1",
+            "paragraph_id": "p1-jats-03",
+            "anchor_id": "p1-jats-03",
+            "page": null,
+            "quote": "reference In/CeO2 on nanorods (CO2 conversion 9.1%, STY = 0.27 g_MeOH/(g_cat*h)).",
+            "block_id": "p1-jats-03",
+            "section_id": "paper-1:sec-03",
+            "section_title": "Results and Discussion",
+            "source_path": "primary-material.json",
+            "input_id": "paper-1",
+            "method": "jats_paragraph_json",
+            "exact_quote": "reference In/CeO2 on nanorods (CO2 conversion 9.1%, STY = 0.27 g_MeOH/(g_cat*h)).",
+            "source_layer": "entity_alignments[2](align-03).evidence_anchors"
+          },
+          {
+            "source_id": "paper-2",
+            "paragraph_id": "p2-jats-01",
+            "anchor_id": "p2-jats-01",
+            "page": null,
+            "quote": "Monometallic In/CeO2 catalysts were prepared on hydrothermal CeO2 nanocubes (BET surface area 52 m2/g, 5.0 wt% In)",
+            "block_id": "p2-jats-01",
+            "section_id": "paper-2:sec-01",
+            "section_title": "Experimental Setup",
+            "source_path": "secondary-material.json",
+            "input_id": "paper-2",
+            "method": "jats_paragraph_json",
+            "exact_quote": "Monometallic In/CeO2 catalysts were prepared on hydrothermal CeO2 nanocubes (BET surface area 52 m2/g, 5.0 wt% In)",
+            "source_layer": "entity_alignments[2](align-03).evidence_anchors"
+          }
+        ]
+      }
+    ],
+    "queries": [
+      {
+        "query_id": "q-01",
+        "query_type": "entity_centered",
+        "question": "What quantitative methanol productivity (STY) and CO2 conversion does dual-site Pt-In/CeO2 achieve in Paper 1, and under what pretreatment and reaction conditions?",
+        "subgraph_entity_ids": [
+          "ent-01",
+          "ent-02",
+          "ent-07",
+          "ent-08"
+        ],
+        "subgraph_relation_ids": [
+          "rel-01",
+          "rel-02",
+          "rel-03"
+        ],
+        "answer_summary": "In Paper 1 (10.1000/catal.2025.101), dual-site Pt-In/CeO2 on CeO2 nanorods (BET 84 m2/g, pre-reduced at 300 C in pure H2 for 2 h across N=3 batches [p1-jats-02]) achieves 18.4 +/- 0.6% CO2 conversion and STY = 0.68 g_MeOH/(g_cat*h) at 260 C, 3.0 MPa, and GHSV = 24,000 mL/(g*h), outperforming reference nanorod In/CeO2 (9.1% conversion, STY = 0.27 g_MeOH/(g_cat*h)) [p1-jats-03].",
+        "supporting_evidence": [
+          {
+            "source_id": "paper-1",
+            "paragraph_id": "p1-jats-02",
+            "anchor_id": "p1-jats-02",
+            "page": null,
+            "quote": "pre-reduced at 300 C in pure H2 for 2 h across N = 3 batches.",
+            "block_id": "p1-jats-02",
+            "section_id": "paper-1:sec-02",
+            "section_title": "Materials and Methods",
+            "source_path": "primary-material.json",
+            "input_id": "paper-1",
+            "method": "jats_paragraph_json",
+            "exact_quote": "pre-reduced at 300 C in pure H2 for 2 h across N = 3 batches.",
+            "source_layer": "queries[0](q-01).supporting_evidence"
+          },
+          {
+            "source_id": "paper-1",
+            "paragraph_id": "p1-jats-03",
+            "anchor_id": "p1-jats-03",
+            "page": null,
+            "quote": "At 260 C and 3.0 MPa (GHSV = 24,000 mL/(g*h)), dual-site Pt-In/CeO2 achieved a CO2 conversion of 18.4 +/- 0.6% and methanol space-time yield (STY) of 0.68 g_MeOH/(g_cat*h)",
+            "block_id": "p1-jats-03",
+            "section_id": "paper-1:sec-03",
+            "section_title": "Results and Discussion",
+            "source_path": "primary-material.json",
+            "input_id": "paper-1",
+            "method": "jats_paragraph_json",
+            "exact_quote": "At 260 C and 3.0 MPa (GHSV = 24,000 mL/(g*h)), dual-site Pt-In/CeO2 achieved a CO2 conversion of 18.4 +/- 0.6% and methanol space-time yield (STY) of 0.68 g_MeOH/(g_cat*h)",
+            "source_layer": "queries[0](q-01).supporting_evidence"
+          }
+        ],
+        "undetermined_or_not_reported": "Performance of dual-site Pt-In/CeO2 at 300 C / 2.0 MPa or under H2S impurities (>5 ppm) is not reported."
+      },
+      {
+        "query_id": "q-02",
+        "query_type": "cross_paper_comparison",
+        "question": "Can the In/CeO2 catalyst results in Paper 1 and Paper 2 be merged into a single node, and how do their experimental regimes and performance differ?",
+        "subgraph_entity_ids": [
+          "ent-02",
+          "ent-03",
+          "ent-06",
+          "ent-07"
+        ],
+        "subgraph_relation_ids": [
+          "rel-04",
+          "rel-05",
+          "rel-06"
+        ],
+        "answer_summary": "No — ent-02 (Paper 1 In/CeO2) and ent-03 (Paper 2 In/CeO2) cannot be merged [align-03]. Paper 1 evaluates In/CeO2 on CeO2 nanorods (BET 84 m2/g) at 260 C, 3.0 MPa, GHSV = 24,000 mL/(g*h) (9.1% CO2 conversion, STY = 0.27 g_MeOH/(g_cat*h)) [p1-jats-03], whereas Paper 2 evaluates 5.0 wt% In/CeO2 on CeO2 nanocubes (BET 52 m2/g) at 300 C, 2.0 MPa, GHSV = 12,000 mL/(g*h) across N=4 runs (15.8 +/- 0.5% CO2 conversion, STY = 0.41 g_MeOH/(g_cat*h), RWGS CO selectivity 38.0%) [p2-jats-01, p2-jats-02].",
+        "supporting_evidence": [
+          {
+            "source_id": "paper-1",
+            "paragraph_id": "p1-jats-03",
+            "anchor_id": "p1-jats-03",
+            "page": null,
+            "quote": "reference In/CeO2 on nanorods (CO2 conversion 9.1%, STY = 0.27 g_MeOH/(g_cat*h)).",
+            "block_id": "p1-jats-03",
+            "section_id": "paper-1:sec-03",
+            "section_title": "Results and Discussion",
+            "source_path": "primary-material.json",
+            "input_id": "paper-1",
+            "method": "jats_paragraph_json",
+            "exact_quote": "reference In/CeO2 on nanorods (CO2 conversion 9.1%, STY = 0.27 g_MeOH/(g_cat*h)).",
+            "source_layer": "queries[1](q-02).supporting_evidence"
+          },
+          {
+            "source_id": "paper-2",
+            "paragraph_id": "p2-jats-01",
+            "anchor_id": "p2-jats-01",
+            "page": null,
+            "quote": "Monometallic In/CeO2 catalysts were prepared on hydrothermal CeO2 nanocubes (BET surface area 52 m2/g, 5.0 wt% In) and tested at 300 C and 2.0 MPa (GHSV = 12,000 mL/(g*h), N = 4 runs).",
+            "block_id": "p2-jats-01",
+            "section_id": "paper-2:sec-01",
+            "section_title": "Experimental Setup",
+            "source_path": "secondary-material.json",
+            "input_id": "paper-2",
+            "method": "jats_paragraph_json",
+            "exact_quote": "Monometallic In/CeO2 catalysts were prepared on hydrothermal CeO2 nanocubes (BET surface area 52 m2/g, 5.0 wt% In) and tested at 300 C and 2.0 MPa (GHSV = 12,000 mL/(g*h), N = 4 runs).",
+            "source_layer": "queries[1](q-02).supporting_evidence"
+          },
+          {
+            "source_id": "paper-2",
+            "paragraph_id": "p2-jats-02",
+            "anchor_id": "p2-jats-02",
+            "page": null,
+            "quote": "At 300 C and 2.0 MPa, nanocube In/CeO2 reached a CO2 conversion of 15.8 +/- 0.5% and methanol space-time yield (STY) of 0.41 g_MeOH/(g_cat*h), while reverse water-gas shift (RWGS) CO selectivity rose to 38.0%.",
+            "block_id": "p2-jats-02",
+            "section_id": "paper-2:sec-02",
+            "section_title": "Catalytic Results",
+            "source_path": "secondary-material.json",
+            "input_id": "paper-2",
+            "method": "jats_paragraph_json",
+            "exact_quote": "At 300 C and 2.0 MPa, nanocube In/CeO2 reached a CO2 conversion of 15.8 +/- 0.5% and methanol space-time yield (STY) of 0.41 g_MeOH/(g_cat*h), while reverse water-gas shift (RWGS) CO selectivity rose to 38.0%.",
+            "source_layer": "queries[1](q-02).supporting_evidence"
+          }
+        ],
+        "undetermined_or_not_reported": "Direct head-to-head comparison of nanorod In/CeO2 vs. nanocube In/CeO2 under identical temperature, pressure, and GHSV was not performed in either paper."
+      },
+      {
+        "query_id": "q-03",
+        "query_type": "condition_and_gap_audit",
+        "question": "Which relations in the graph represent literature citations rather than author experimental claims, and what durability or impurity tolerances remain unreported across both papers?",
+        "subgraph_entity_ids": [
+          "ent-01",
+          "ent-03",
+          "ent-04",
+          "ent-05",
+          "ent-09"
+        ],
+        "subgraph_relation_ids": [
+          "rel-07",
+          "rel-08"
+        ],
+        "answer_summary": "Relation rel-07 (commercial Cu-ZnO-Al2O3 deactivating rapidly above 280 C) is a literature citation to Smith et al. (2022) in Paper 1 [p1-jats-01], not an experimental test by the authors. Across both papers, H2S impurity tolerance (>5 ppm) is explicitly unreported/untested [rel-08, p1-jats-03, p2-jats-02], and stability beyond 50 h is untested in Paper 2 [p2-jats-02].",
+        "supporting_evidence": [
+          {
+            "source_id": "paper-1",
+            "paragraph_id": "p1-jats-01",
+            "anchor_id": "p1-jats-01",
+            "page": null,
+            "quote": "Prior review by Smith et al. (2022) noted that commercial Cu-ZnO-Al2O3 deactivates rapidly above 280 C.",
+            "block_id": "p1-jats-01",
+            "section_id": "paper-1:sec-01",
+            "section_title": "Introduction",
+            "source_path": "primary-material.json",
+            "input_id": "paper-1",
+            "method": "jats_paragraph_json",
+            "exact_quote": "Prior review by Smith et al. (2022) noted that commercial Cu-ZnO-Al2O3 deactivates rapidly above 280 C.",
+            "source_layer": "queries[2](q-03).supporting_evidence"
+          },
+          {
+            "source_id": "paper-1",
+            "paragraph_id": "p1-jats-03",
+            "anchor_id": "p1-jats-03",
+            "page": null,
+            "quote": "Tolerance to H2S impurities (> 5 ppm) was not evaluated.",
+            "block_id": "p1-jats-03",
+            "section_id": "paper-1:sec-03",
+            "section_title": "Results and Discussion",
+            "source_path": "primary-material.json",
+            "input_id": "paper-1",
+            "method": "jats_paragraph_json",
+            "exact_quote": "Tolerance to H2S impurities (> 5 ppm) was not evaluated.",
+            "source_layer": "queries[2](q-03).supporting_evidence"
+          },
+          {
+            "source_id": "paper-2",
+            "paragraph_id": "p2-jats-02",
+            "anchor_id": "p2-jats-02",
+            "page": null,
+            "quote": "Long-term stability beyond 50 h and H2S poisoning were not tested.",
+            "block_id": "p2-jats-02",
+            "section_id": "paper-2:sec-02",
+            "section_title": "Catalytic Results",
+            "source_path": "secondary-material.json",
+            "input_id": "paper-2",
+            "method": "jats_paragraph_json",
+            "exact_quote": "Long-term stability beyond 50 h and H2S poisoning were not tested.",
+            "source_layer": "queries[2](q-03).supporting_evidence"
+          }
+        ],
+        "undetermined_or_not_reported": "Quantitative deactivation rate under H2S (>5 ppm) and >50 h stability for nanocube In/CeO2 are undetermined."
+      }
+    ],
+    "incremental_update_log": {
+      "base_source_id": "paper-1",
+      "added_source_id": "paper-2",
+      "retained_entity_ids": [
+        "ent-01",
+        "ent-02",
+        "ent-04",
+        "ent-05",
+        "ent-06",
+        "ent-07",
+        "ent-08",
+        "ent-09"
+      ],
+      "newly_added_entity_ids": [
+        "ent-03"
+      ],
+      "cross_paper_merged_concept_ids": [
+        "ent-05",
+        "ent-06",
+        "ent-07",
+        "ent-09"
+      ],
+      "non_merged_instance_pairs": [
+        [
+          "ent-02",
+          "ent-03"
+        ]
+      ],
+      "conflict_disposition": "Preserved all Paper 1 entity IDs without renumbering when ingesting Paper 2; separated ent-02 (nanorod In/CeO2 at 260 C/3.0 MPa) from ent-03 (nanocube In/CeO2 at 300 C/2.0 MPa)."
+    },
+    "uncertainty_and_gaps": [
+      {
+        "kind": "not_reported",
+        "target": "H2S_poisoning_and_long_term_stability",
+        "detail": "H2S impurity tolerance (>5 ppm) was not evaluated in Paper 1 (p1-jats-03) or Paper 2 (p2-jats-02); stability beyond 50 h was not tested in Paper 2.",
+        "human_action": "Do not extrapolate sulfur tolerance or >50 h nanocube durability without experimental data."
+      },
+      {
+        "kind": "unpaginated_jats_source",
+        "target": "page_numbers",
+        "detail": "Both primary-material.json and secondary-material.json use publisher JATS paragraph_ids without PDF pages; all evidence anchors preserve page=null.",
+        "human_action": "Trace evidence via source_id and paragraph_id."
+      }
+    ],
+    "paper_metadata": {
+      "source_id": "paper-1",
+      "role": "primary",
+      "source_path": "primary-material.json",
+      "source_sha256": "f161e2a055aa77bc5d8d484212f9e1cdb6b8d6d62700c33099ef905b83b124b4",
+      "source_format": "jats_paragraph_json",
+      "page_basis": "unpaginated",
+      "title": "Low-Temperature CO2 Hydrogenation over Dual-Site Pt-In/CeO2 Nanorods",
+      "doi": "10.1000/catal.2025.101",
+      "year": 2025,
+      "authors": [
+        "Lin Chen",
+        "Mei Zhao"
+      ],
+      "license": "CC-BY-4.0"
+    }
+  }
+}

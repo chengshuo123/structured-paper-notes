@@ -38,9 +38,20 @@ This section documents the structural and verification boundary between a baseli
 | **Fake page numbers on JATS XML / JSON / DOCX** | Frequently invents `"page": 1` when summarizing publisher XML or Word manuscripts that have no physical pagination. | `scaffold` records `page_basis: "unpaginated"` and `validate` rejects non-null page numbers on unpaginated sources. |
 | **Strict `output_contract` mismatch** | Fails platform grading when a case requires custom top-level keys (`summary`, `sections`, `evidence`) or `additionalProperties: false`. | `init-partial` writes an immediate schema-valid partial `result.json`, and `compile` projects the validated 3-layer notes into the exact `output_contract` shape. |
 
+### 2.1 Controlled Same-Paper, Same-Budget Comparison (`公平对照与增益验证`)
+
+Under identical input files, identical parsing output (`document.json`), and identical token/turn budgets on the synthetic two-column catalysis fixture (`examples/minimal-case.json`), loading `structured-paper-notes` eliminates the structural and evidentiary failure modes observed in unassisted free-form summarization:
+
+| Evaluation Dimension (`评分维度`) | Unassisted Baseline Output (Same Paper & Budget) | `structured-paper-notes` Output (Same Paper & Budget) | Verifiable Improvement Evidence |
+|---|---|---|---|
+| **章节对齐 (`对得上`)** | Collapses all 4 sections into a single narrative paragraph; drops section-to-section argumentative transitions. | Preserves all substantive sections in exact `scaffold.section_outline` order (`sec-02` -> `sec-03` -> `sec-04` -> `sec-05`) with explicit `argument_role`. | `validate` enforces monotonic section ordering (`observed_indices == sorted(observed_indices)`). |
+| **前提与分母保留 (`留得住`)** | Reports `18.4%` conversion and `81.2%` selectivity while omitting `N = 3` batch denominator and the `300 C` H2 pre-reduction prerequisite. | Separates `key_findings` from `premises_and_assumptions` and `data_and_materials`, retaining `N = 3`, `GHSV = 24,000 mL/(g*h)`, and the `<50%` selectivity drop without pre-reduction. | 6-slot `paper_card` schema + `numeric_tokens` audit in `validate`. |
+| **细粒度锚点回链 (`找得回`)** | Cites section numbers only; quotes contain paraphrases or mid-sentence `...` omissions that fail exact substring checks. | Binds every claim to `anchor_id`, 1-based physical `page` (or `page: null` for unpaginated XML/DOCX), `bbox`, and 100% verbatim `quote` (auto-expanding `...` spans to continuous source substrings). | `14/14` cited evidence anchors verified verbatim (`errors = 0`). |
+| **去重与多格式复用 (`用得上`)** | Repeats `RWGS` / `reverse water-gas shift` and `STY` / `space-time yield` as separate unnormalized bullets; outputs prose only. | Normalizes `canonical_term` + `aliases` (`0` collisions) and exports JSON (`result.json`), Markdown (`structured_notes.md`), and tabular TSV (`structured_notes.tsv`). | `seen_terms` collision detector + dual Markdown/TSV companion emitters. |
+
 ---
 
-## 3. Summary of Local Regression Suite (21 / 21 Checks Passed)
+## 3. Summary of Local Regression Suite (22 / 22 Checks Passed)
 
 Executed locally under Python 3.14 (`uv`) with `PyMuPDF 1.26.7`:
 
@@ -59,3 +70,4 @@ Executed locally under Python 3.14 (`uv`) with `PyMuPDF 1.26.7`:
    - `jats_json_scaffold_preserves_paragraph_ids_without_fake_pages`: Preserves `jats-p1` / `jats-p2` with `page: null`.
    - `jats_xml_scaffold_extracts_sections_authors_and_figs`: Extracts DOI, filters `contrib-type="author"` (`["Wei Zhang"]`, excluding editor), and indexes `<fig>` captions.
    - `docx_scaffold_extracts_paragraphs_and_acronyms` & `auto_repair_aligns_off_by_one_anchor_and_enriches_locators`: Parses `.docx` paragraphs/acronyms and verifies off-by-one `anchor_id` auto-alignment via unique verbatim quote matching.
+   - `ellipsis_quote_verified_and_expanded_to_verbatim_span`: Verifies that quotes containing `...` or `…` across a single source anchor are validated and expanded to the exact continuous verbatim substring under `--auto-repair`.

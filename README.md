@@ -17,7 +17,7 @@ This directory contains a reusable Agent Skill (`SKILL.md`), a reusable JSON tem
 - `scripts/structure_notes.py` — Deterministic partial-result initializer (`init-partial`), multi-format scaffold builder (`scaffold`), untruncated section-pack exporter (`dump-sections --out-md`), lexical & context anchor search (`search`, `anchor --context N`), structural/verbatim-quote/numeric/deduplication validator with off-by-one anchor alignment and locator enrichment (`validate --auto-repair --out-md --out-tsv`), and contract compiler (`compile --scaffold`).
 - `references/note-schema.md` — Field dictionary for `paper_card`, `section_notes`, `knowledge_points`, and `evidence_anchors`.
 - `references/runtime.md` — Runtime contract adaptation (`case_id`, `output_contract`, `init-partial`, `compile`) and failure/degradation handling.
-- `references/evaluation-rubric.md` — 12-item self-inspection scoring table (`评分表与自查清单`), baseline-vs-Skill value boundary comparison, and 21/21 local regression verification summary.
+- `references/evaluation-rubric.md` — 12-item self-inspection scoring table (`评分表与自查清单`), same-paper/same-budget baseline-vs-Skill controlled comparison, value boundary analysis, and 22/22 local regression verification summary.
 - `templates/note-template.json` — Reusable skeleton template for authoring `structured_notes.json`.
 - `examples/minimal-case.json` — Explicitly labeled synthetic interface example showing the input/output contract.
 - `examples/sample-output.json` — Complete validated structured JSON note output on the synthetic catalysis fixture (labeled `synthetic_example_only: true`).

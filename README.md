@@ -3,11 +3,11 @@
 Target challenge: **阅读10｜文献总结与结构化笔记** (`product-arena-06-6d8cf72b`).
 Public GitHub Repository: `https://github.com/chengshuo123/structured-paper-notes` (License: MIT).
 
-This directory contains a reusable Agent Skill (`SKILL.md`), a reusable JSON template (`templates/note-template.json`), deterministic local Python utilities (`scripts/parse_pdf.py`, `scripts/structure_notes.py`), a 12-item self-inspection rubric (`references/evaluation-rubric.md`), and complete illustrative sample outputs (`examples/sample-output.json`, `examples/sample-notes.md`, `examples/sample-notes.tsv`) for converting scientific papers (**PDF, JATS XML/JSON, DOCX, Markdown, or LaTeX/plain text**) into section-aligned, premise-preserving, and source-verifiable structured notes (**JSON, Markdown, and TSV**).
+This directory contains a reusable Agent Skill (`SKILL.md`), a reusable JSON template (`templates/note-template.json`), deterministic local Python utilities (`scripts/parse_pdf.py`, `scripts/structure_notes.py`), a 12-item self-inspection rubric (`references/evaluation-rubric.md`), and complete illustrative sample outputs (`examples/sample-output.json`, `examples/sample-notes.md`) for converting scientific papers (**PDF, JATS XML/JSON, DOCX, Markdown, or LaTeX/plain text**) into section-aligned, premise-preserving, and source-verifiable structured notes (**JSON, Markdown, and TSV**).
 
 > **Notice**: This package is a Skill-authoring deliverable. It contains no precomputed answers to official platform evaluation cases, no hidden test cases, and no fabricated benchmark scores. All formal cases are supplied by the evaluation platform at runtime.
 
-## 1. Directory Layout (14 UTF-8 Text Files)
+## 1. Directory Layout (13 UTF-8 Text Files)
 
 - `SKILL.md` — Primary Agent Skill instructions with valid YAML frontmatter (`name`, `description`, `compatibility`).
 - `README.md` — Installation, CLI usage, architecture overview, maintenance, and limitations.
@@ -22,7 +22,6 @@ This directory contains a reusable Agent Skill (`SKILL.md`), a reusable JSON tem
 - `examples/minimal-case.json` — Explicitly labeled synthetic interface example showing the input/output contract.
 - `examples/sample-output.json` — Complete validated structured JSON note output on the synthetic catalysis fixture (labeled `synthetic_example_only: true`).
 - `examples/sample-notes.md` — Complete rendered Markdown structured notes on the synthetic catalysis fixture.
-- `examples/sample-notes.tsv` — Complete tabular TSV structured notes on the synthetic catalysis fixture.
 
 ## 2. Quick Start & Local Verification
 

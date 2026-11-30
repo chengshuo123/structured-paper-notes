@@ -1,0 +1,66 @@
+{
+  "case_id": "synthetic-methods-exp-example-01",
+  "synthetic_example_only": true,
+  "note": "Illustrative interface example only; not an official platform evaluation case or paper result.",
+  "task_summary": "Organize a multi-file experimental package (lab synthesis notes + reactor_config.yaml + run_log.txt) into a reproducible Methods and Experiments chapter covering all 6 mandatory pillars, aligning prose numbers with parameter_table, flagging a config-vs-log flow-rate discrepancy, and listing unreported parameters for author confirmation.",
+  "output_contract": {
+    "type": "object",
+    "required": [
+      "case_id",
+      "status",
+      "manuscript_text",
+      "protocol_steps",
+      "experimental_setup",
+      "parameter_table",
+      "datasets_and_splits",
+      "baseline_controls",
+      "reproducibility_and_limitations",
+      "author_followup_questions",
+      "uncertainty_and_gaps"
+    ],
+    "properties": {
+      "case_id": {
+        "type": "string",
+        "const": "synthetic-methods-exp-example-01"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "success",
+          "partial",
+          "unreadable",
+          "missing_material",
+          "conflicting",
+          "error"
+        ]
+      },
+      "manuscript_text": {
+        "type": "object"
+      },
+      "protocol_steps": {
+        "type": "array"
+      },
+      "experimental_setup": {
+        "type": "object"
+      },
+      "parameter_table": {
+        "type": "array"
+      },
+      "datasets_and_splits": {
+        "type": "array"
+      },
+      "baseline_controls": {
+        "type": "array"
+      },
+      "reproducibility_and_limitations": {
+        "type": "object"
+      },
+      "author_followup_questions": {
+        "type": "array"
+      },
+      "uncertainty_and_gaps": {
+        "type": "array"
+      }
+    }
+  }
+}

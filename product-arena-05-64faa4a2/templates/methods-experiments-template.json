@@ -1,0 +1,130 @@
+{
+  "case_id": "<copy_exact_case_id_from_input_case_json>",
+  "status": "success",
+  "manuscript_text": {
+    "methods_markdown": "<complete publication-ready Methods section covering ordered synthesis/algorithmic steps, inputs, operations, and stopping criteria>",
+    "experiments_markdown": "<complete publication-ready Experimental Setup, Datasets/Splits, Parameter Settings, Baseline Controls, and Reproducibility/Limitation section with 100% config-aligned numbers>",
+    "combined_full_text": "<complete merged Methods and Experiments chapter>"
+  },
+  "protocol_steps": [
+    {
+      "step_id": "step-01",
+      "phase": "preparation | synthesis_or_training | activation_or_validation | evaluation_or_testing",
+      "input_materials_or_data": "<exact precursors, reagents, or input data tensors/splits>",
+      "operation": "<concrete physical or computational operation>",
+      "key_parameters": "<temperature, duration, flow rate, learning rate, or batch size>",
+      "output_artifact_or_state": "<intermediate or final product/checkpoint>",
+      "decision_or_stopping_criterion": "<convergence threshold, duration, or quality check>",
+      "evidence_anchors": [
+        {
+          "anchor_id": "<exact_anchor_id_from_scaffold>",
+          "page": null,
+          "quote": "<verbatim_quote_from_supplied_source>"
+        }
+      ]
+    }
+  ],
+  "experimental_setup": {
+    "hardware_and_instruments": "<reactor dimensions, analytical instruments, or GPU/CPU hardware>",
+    "software_and_environment": "<control software, packages, OS, or gas manifold specs>",
+    "random_seeds_and_repeats": "<exact number of independent batches/runs N, random seeds, or 'not_reported'>",
+    "stage_separation_policy": "<explicit separation between synthesis/training, pre-activation/validation, and steady-state testing>",
+    "evidence_anchors": [
+      {
+        "anchor_id": "<exact_anchor_id_from_scaffold>",
+        "page": null,
+        "quote": "<verbatim_quote_from_supplied_source>"
+      }
+    ]
+  },
+  "parameter_table": [
+    {
+      "param_id": "param-01",
+      "parameter_name": "<exact parameter name>",
+      "value": "<exact value matching both source anchor and manuscript_text prose, or 'not_reported' / 'conflicting'>",
+      "unit": "<physical or computational unit>",
+      "target_component": "<which catalyst, reactor, model, or baseline this parameter applies to>",
+      "state": "reported | not_reported | conflicting",
+      "source_type": "config_file | experiment_log | code_script | lab_note | requires_author_confirmation",
+      "evidence_anchors": [
+        {
+          "anchor_id": "<exact_anchor_id_from_scaffold>",
+          "page": null,
+          "quote": "<verbatim_quote_from_supplied_source>"
+        }
+      ]
+    }
+  ],
+  "datasets_and_splits": [
+    {
+      "name": "<dataset or catalyst batch series name>",
+      "version_or_purity": "<dataset version or reagent purity/grade>",
+      "total_size_or_denominator": "<total sample count N or batch mass>",
+      "preprocessing_protocol": "<filtering, normalization, or calcination/sieving preprocessing>",
+      "split_ratio_and_randomization": "<train/val/test split or batch allocation scheme>",
+      "subset_roles": "<purpose of each subset/batch>",
+      "evidence_anchors": [
+        {
+          "anchor_id": "<exact_anchor_id_from_scaffold>",
+          "page": null,
+          "quote": "<verbatim_quote_from_supplied_source>"
+        }
+      ]
+    }
+  ],
+  "baseline_controls": [
+    {
+      "baseline_name": "<reference catalyst or baseline algorithm>",
+      "version_or_composition": "<exact loading, version, or implementation source>",
+      "budget_and_condition_parity": "<whether evaluated under identical temperature, pressure, GHSV, or compute budget>",
+      "evaluation_metrics": "<metrics and formulas used>",
+      "statistical_test_and_repeats": "<mean +/- SD across N runs, p-value test>",
+      "evidence_anchors": [
+        {
+          "anchor_id": "<exact_anchor_id_from_scaffold>",
+          "page": null,
+          "quote": "<verbatim_quote_from_supplied_source>"
+        }
+      ]
+    }
+  ],
+  "reproducibility_and_limitations": {
+    "reproducibility_checklist": {
+      "code_or_protocol_version": "<version tag or protocol ID>",
+      "environment_and_dependencies": "<exact environment or instrument calibration>",
+      "execution_commands_or_sequence": "<command line or step-by-step run trigger>",
+      "data_or_material_access": "<where inputs are obtained>"
+    },
+    "operational_limitations": [
+      {
+        "limitation_id": "lim-01",
+        "failure_scenario": "<concrete failure regime e.g. thermal sintering above 320 C reducing STY by 42%>",
+        "applicable_scope_boundary": "<valid operating window>",
+        "evidence_anchors": [
+          {
+            "anchor_id": "<exact_anchor_id_from_scaffold>",
+            "page": null,
+            "quote": "<verbatim_quote_from_supplied_source>"
+          }
+        ]
+      }
+    ]
+  },
+  "author_followup_questions": [
+    {
+      "question_id": " ask-01",
+      "target_parameter_or_step": "<missing or conflicting parameter name>",
+      "issue_type": "not_reported | config_vs_log_conflict | ambiguous_version",
+      "question_for_author": "<concrete question asking the author to confirm the missing value or resolve the conflict>",
+      "reproducibility_impact": "<why this parameter is needed to reproduce the experiment>"
+    }
+  ],
+  "uncertainty_and_gaps": [
+    {
+      "kind": "not_reported | conflicting",
+      "target": "<parameter_or_step>",
+      "detail": "<audit note>",
+      "human_action": "<recommended confirmation step>"
+    }
+  ]
+}

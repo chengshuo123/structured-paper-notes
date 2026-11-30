@@ -1,0 +1,497 @@
+{
+  "synthetic_example_only": true,
+  "official_case": false,
+  "official_score": null,
+  "note": "Actual validated Methods & Experiments output produced by running scripts/write_methods_experiments.py scaffold and validate --auto-repair on the synthetic 3-file catalysis experimental package.",
+  "validation_summary": {
+    "valid": true,
+    "total_scaffold_anchors": 6,
+    "total_protocol_steps": 4,
+    "total_parameters": 6,
+    "total_datasets": 1,
+    "total_baselines": 1,
+    "verified_evidence_refs": 17,
+    "errors": []
+  },
+  "result": {
+    "case_id": "synthetic-methods-exp-example-01",
+    "status": "success",
+    "manuscript_text": {
+      "methods_markdown": "### 2. Materials and Catalyst Preparation Methods\n\n**Step 1 (Support Preprocessing)**: Commercial CeO2 nanorods (Sigma-Aldrich, 99.95% trace metals basis, BET surface area 84 m2/g) were dried at 120 C for 12 h and sieved to a uniform particle size fraction of 40-60 mesh (250-425 um).\n\n**Step 2 (First-Stage Indium Impregnation & Calcination)**: Dual-site Pt-In/CeO2 catalysts were prepared via sequential wet impregnation. The sieved CeO2 nanorods were impregnated with an aqueous In(NO3)3 precursor solution to achieve a nominal loading of 2.0 wt% In, dried at 110 C for 6 h, and calcined in static air at 450 C for 4 h (note: the heating ramp rate was not reported in the laboratory notebook and requires author confirmation).\n\n**Step 3 (Second-Stage Platinum Promotion)**: The calcined In/CeO2 intermediate was subsequently impregnated with aqueous H2PtCl6 to achieve 0.25 wt% Pt loading, followed by drying at 110 C for 6 h. Monometallic baseline In/CeO2 (2.0 wt% In on identical 40-60 mesh CeO2 nanorods) was prepared under the exact same drying (110 C, 6 h) and calcination (450 C, 4 h) budget without Pt addition.",
+      "experiments_markdown": "### 3. Experimental Setup, Evaluation Protocol, and Reproducibility Boundaries\n\n**3.1 Reactor Hardware, Online Analytics, and Stage Separation**: Catalytic evaluations were performed in an automated fixed-bed microreactor (`PidEngTech-Microactivity-Effi-v2.4`) coupled to an online gas chromatograph (`Agilent-8890-TCD-FID`). To prevent condition cross-contamination, catalyst synthesis/calcination, in situ H2 pre-reduction activation, and steady-state kinetic testing were strictly separated.\n\n**3.2 In Situ Pre-Reduction and Steady-State Kinetic Conditions**: For each run, 0.50 g of sieved catalyst (40-60 mesh) was loaded into the reactor. Note on N2 purge flow discrepancy: `reactor_config.yaml` specifies `n2_purge_flow_mL_min = 40` mL/min whereas `run_log.txt` records `50` mL/min (flagged as `conflicting` for author verification). Prior to reaction, the catalyst bed was pre-reduced in situ at 300 C in pure H2 (50 mL/min) for 2.0 h. Following cooling to the reaction temperature of 260 C, the reactor was pressurized to 3.0 MPa under a reactant feed with an H2/CO2 molar ratio of 3.0 and a gas hourly space velocity (GHSV) of 24000 mL/(g*h).\n\n**3.3 Batch Allocation, Baseline Parity, and Statistical Protocol**: Evaluations were replicated across N = 3 independent catalyst batches (Batch-A, Batch-B, Batch-C; allocated as 2 synthesis calibration batches and 1 blind holdout verification batch under sampling seed `202605`). Under identical operating conditions (260 C, 3.0 MPa, GHSV = 24000 mL/(g*h)), dual-site Pt-In/CeO2 achieved 18.4 +/- 0.6% CO2 conversion, 81.2% methanol selectivity, and STY = 0.68 g_MeOH/(g_cat*h), compared against monometallic baseline In/CeO2 (9.1% conversion, 64.5% selectivity, STY = 0.27 g_MeOH/(g_cat*h); two-sided Welch t-test p = 0.0018).\n\n**3.4 Operational Failure Scenarios and Limitations**: Omitting the 300 C H2 pre-reduction step causes methanol selectivity to drop below 50%. Operating above 320 C induces rapid thermal sintering and InOx encapsulation of Pt sites, reducing STY by 42%.",
+      "combined_full_text": "### 2. Materials and Catalyst Preparation Methods\n\n**Step 1 (Support Preprocessing)**: Commercial CeO2 nanorods (Sigma-Aldrich, 99.95% trace metals basis, BET surface area 84 m2/g) were dried at 120 C for 12 h and sieved to a uniform particle size fraction of 40-60 mesh (250-425 um).\n\n**Step 2 (First-Stage Indium Impregnation & Calcination)**: Dual-site Pt-In/CeO2 catalysts were prepared via sequential wet impregnation. The sieved CeO2 nanorods were impregnated with an aqueous In(NO3)3 precursor solution to achieve a nominal loading of 2.0 wt% In, dried at 110 C for 6 h, and calcined in static air at 450 C for 4 h (note: the heating ramp rate was not reported in the laboratory notebook and requires author confirmation).\n\n**Step 3 (Second-Stage Platinum Promotion)**: The calcined In/CeO2 intermediate was subsequently impregnated with aqueous H2PtCl6 to achieve 0.25 wt% Pt loading, followed by drying at 110 C for 6 h. Monometallic baseline In/CeO2 (2.0 wt% In on identical 40-60 mesh CeO2 nanorods) was prepared under the exact same drying (110 C, 6 h) and calcination (450 C, 4 h) budget without Pt addition.\n\n### 3. Experimental Setup, Evaluation Protocol, and Reproducibility Boundaries\n\n**3.1 Reactor Hardware, Online Analytics, and Stage Separation**: Catalytic evaluations were performed in an automated fixed-bed microreactor (`PidEngTech-Microactivity-Effi-v2.4`) coupled to an online gas chromatograph (`Agilent-8890-TCD-FID`). To prevent condition cross-contamination, catalyst synthesis/calcination, in situ H2 pre-reduction activation, and steady-state kinetic testing were strictly separated.\n\n**3.2 In Situ Pre-Reduction and Steady-State Kinetic Conditions**: For each run, 0.50 g of sieved catalyst (40-60 mesh) was loaded into the reactor. Note on N2 purge flow discrepancy: `reactor_config.yaml` specifies `n2_purge_flow_mL_min = 40` mL/min whereas `run_log.txt` records `50` mL/min (flagged as `conflicting` for author verification). Prior to reaction, the catalyst bed was pre-reduced in situ at 300 C in pure H2 (50 mL/min) for 2.0 h. Following cooling to the reaction temperature of 260 C, the reactor was pressurized to 3.0 MPa under a reactant feed with an H2/CO2 molar ratio of 3.0 and a gas hourly space velocity (GHSV) of 24000 mL/(g*h).\n\n**3.3 Batch Allocation, Baseline Parity, and Statistical Protocol**: Evaluations were replicated across N = 3 independent catalyst batches (Batch-A, Batch-B, Batch-C; allocated as 2 synthesis calibration batches and 1 blind holdout verification batch under sampling seed `202605`). Under identical operating conditions (260 C, 3.0 MPa, GHSV = 24000 mL/(g*h)), dual-site Pt-In/CeO2 achieved 18.4 +/- 0.6% CO2 conversion, 81.2% methanol selectivity, and STY = 0.68 g_MeOH/(g_cat*h), compared against monometallic baseline In/CeO2 (9.1% conversion, 64.5% selectivity, STY = 0.27 g_MeOH/(g_cat*h); two-sided Welch t-test p = 0.0018).\n\n**3.4 Operational Failure Scenarios and Limitations**: Omitting the 300 C H2 pre-reduction step causes methanol selectivity to drop below 50%. Operating above 320 C induces rapid thermal sintering and InOx encapsulation of Pt sites, reducing STY by 42%."
+    },
+    "protocol_steps": [
+      {
+        "step_id": "step-01",
+        "phase": "preparation",
+        "input_materials_or_data": "Commercial CeO2 nanorods (Sigma-Aldrich, 99.95% purity, BET 84 m2/g)",
+        "operation": "Thermal drying at 120 C for 12 h followed by mechanical sieving",
+        "key_parameters": "120 C, 12 h, 40-60 mesh (250-425 um)",
+        "output_artifact_or_state": "Moisture-free 40-60 mesh CeO2 nanorod support",
+        "decision_or_stopping_criterion": "Particle size strictly within 250-425 um sieve fraction after 12 h drying",
+        "evidence_anchors": [
+          {
+            "anchor_id": "src-01-p0002",
+            "page": null,
+            "quote": "CeO2 nanorods (Sigma-Aldrich, 99.95% trace metals basis, BET surface area 84 m2/g) were dried at 120 C for 12 h and sieved to 40-60 mesh (250-425 um).",
+            "block_id": "src-01-p0002",
+            "paragraph_id": "src-01-p0002",
+            "source_id": "src-01",
+            "section_id": "src-01:sec-01",
+            "section_title": "1. Synthesis & Pretreatment Notes",
+            "source_path": "lab_notes.md",
+            "input_id": "lab_notes.md",
+            "method": "text_or_config",
+            "exact_quote": "CeO2 nanorods (Sigma-Aldrich, 99.95% trace metals basis, BET surface area 84 m2/g) were dried at 120 C for 12 h and sieved to 40-60 mesh (250-425 um).",
+            "source_layer": "protocol_steps[0](step-01).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "step_id": "step-02",
+        "phase": "synthesis_or_training",
+        "input_materials_or_data": "40-60 mesh CeO2 nanorods + aqueous In(NO3)3 precursor + aqueous H2PtCl6 precursor",
+        "operation": "Sequential wet impregnation of 2.0 wt% In (dried 110 C for 6 h, calcined 450 C for 4 h) followed by 0.25 wt% Pt impregnation and drying at 110 C for 6 h",
+        "key_parameters": "2.0 wt% In, 0.25 wt% Pt, drying 110 C (6 h), calcination 450 C (4 h; ramp rate not_reported)",
+        "output_artifact_or_state": "Calcined dual-site Pt-In/CeO2 catalyst precursor (N = 3 independent batches)",
+        "decision_or_stopping_criterion": "Completion of 4 h calcination at 450 C and 6 h second-stage drying at 110 C",
+        "evidence_anchors": [
+          {
+            "anchor_id": "src-01-p0002",
+            "page": null,
+            "quote": "first impregnating aqueous In(NO3)3 to achieve 2.0 wt% In, drying at 110 C for 6 h, and calcining at 450 C for 4 h (heating ramp rate was not recorded in notebook). Second, H2PtCl6 solution was impregnated to achieve 0.25 wt% Pt followed by drying at 110 C for 6 h.",
+            "block_id": "src-01-p0002",
+            "paragraph_id": "src-01-p0002",
+            "source_id": "src-01",
+            "section_id": "src-01:sec-01",
+            "section_title": "1. Synthesis & Pretreatment Notes",
+            "source_path": "lab_notes.md",
+            "input_id": "lab_notes.md",
+            "method": "text_or_config",
+            "exact_quote": "first impregnating aqueous In(NO3)3 to achieve 2.0 wt% In, drying at 110 C for 6 h, and calcining at 450 C for 4 h (heating ramp rate was not recorded in notebook). Second, H2PtCl6 solution was impregnated to achieve 0.25 wt% Pt followed by drying at 110 C for 6 h.",
+            "source_layer": "protocol_steps[1](step-02).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "step_id": "step-03",
+        "phase": "activation_or_validation",
+        "input_materials_or_data": "0.50 g catalyst bed loaded in PidEngTech-Microactivity-Effi-v2.4 fixed-bed reactor",
+        "operation": "In situ reductive activation under pure H2 flow prior to CO2 hydrogenation",
+        "key_parameters": "0.50 g catalyst, 300 C, pure H2 (50 mL/min), 2.0 h",
+        "output_artifact_or_state": "Activated dual-site Pt-In/CeO2 catalyst bed ready for reactant feed",
+        "decision_or_stopping_criterion": "2.0 h hold at 300 C under 50 mL/min pure H2 followed by cooling to 260 C",
+        "evidence_anchors": [
+          {
+            "anchor_id": "src-01-p0004",
+            "page": null,
+            "quote": "Prior to CO2 hydrogenation, 0.50 g catalyst bed was pre-reduced in situ at 300 C in pure H2 (50 mL/min) for 2 h",
+            "block_id": "src-01-p0004",
+            "paragraph_id": "src-01-p0004",
+            "source_id": "src-01",
+            "section_id": "src-01:sec-02",
+            "section_title": "2. Baseline Control & Reactor Evaluation Notes",
+            "source_path": "lab_notes.md",
+            "input_id": "lab_notes.md",
+            "method": "text_or_config",
+            "exact_quote": "Prior to CO2 hydrogenation, 0.50 g catalyst bed was pre-reduced in situ at 300 C in pure H2 (50 mL/min) for 2 h",
+            "source_layer": "protocol_steps[2](step-03).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "step_id": "step-04",
+        "phase": "evaluation_or_testing",
+        "input_materials_or_data": "Activated 0.50 g catalyst bed + H2/CO2 reactant feed (molar ratio 3.0)",
+        "operation": "Steady-state fixed-bed CO2 hydrogenation with online Agilent-8890-TCD-FID GC quantification across N = 3 batches",
+        "key_parameters": "260 C, 3.0 MPa, H2/CO2 = 3.0, GHSV = 24000 mL/(g*h), N = 3 batches",
+        "output_artifact_or_state": "Steady-state CO2 conversion (18.4 +/- 0.6%), methanol selectivity (81.2%), and STY (0.68 g_MeOH/(g_cat*h))",
+        "decision_or_stopping_criterion": "Steady-state GC sampling across N = 3 independent batches (Welch t-test p = 0.0018 vs. baseline)",
+        "evidence_anchors": [
+          {
+            "anchor_id": "src-03-p0001",
+            "page": null,
+            "quote": "Steady-state evaluation at reaction_temperature_C: 260, total_pressure_MPa: 3.0, ghsv_mL_g_h: 24000 across independent_batches_N: 3",
+            "block_id": "src-03-p0001",
+            "paragraph_id": "src-03-p0001",
+            "source_id": "src-03",
+            "section_id": "src-03:sec-00",
+            "section_title": "Experimental Source (run_log.txt)",
+            "source_path": "run_log.txt",
+            "input_id": "run_log.txt",
+            "method": "text_or_config",
+            "exact_quote": "Steady-state evaluation at reaction_temperature_C: 260, total_pressure_MPa: 3.0, ghsv_mL_g_h: 24000 across independent_batches_N: 3",
+            "source_layer": "protocol_steps[3](step-04).evidence_anchors"
+          }
+        ]
+      }
+    ],
+    "experimental_setup": {
+      "hardware_and_instruments": "Automated fixed-bed microreactor (PidEngTech-Microactivity-Effi-v2.4) coupled with online gas chromatograph (Agilent-8890-TCD-FID).",
+      "software_and_environment": "Automated reactor PID controller and online TCD/FID chromatographic integration under static air calcination and pressurized H2/CO2 manifold.",
+      "random_seeds_and_repeats": "N = 3 independent catalyst synthesis batches (Batch-A, Batch-B, Batch-C) with sampling seed 202605.",
+      "stage_separation_policy": "Ex situ batch synthesis/calcination (450 C), in situ H2 pre-reduction activation (300 C, 2.0 h), and steady-state kinetic evaluation (260 C, 3.0 MPa) are strictly separated.",
+      "evidence_anchors": [
+        {
+          "anchor_id": "src-02-p0001",
+          "page": null,
+          "quote": "reactor_id: PidEngTech-Microactivity-Effi-v2.4",
+          "block_id": "src-02-p0001",
+          "paragraph_id": "src-02-p0001",
+          "source_id": "src-02",
+          "section_id": "src-02:sec-00",
+          "section_title": "Experimental Source (reactor_config.yaml)",
+          "source_path": "reactor_config.yaml",
+          "input_id": "reactor_config.yaml",
+          "method": "text_or_config",
+          "exact_quote": "reactor_id: PidEngTech-Microactivity-Effi-v2.4",
+          "source_layer": "experimental_setup.evidence_anchors"
+        },
+        {
+          "anchor_id": "src-03-p0001",
+          "page": null,
+          "quote": "Loaded reactor_id=PidEngTech-Microactivity-Effi-v2.4, online GC=Agilent-8890-TCD-FID",
+          "block_id": "src-03-p0001",
+          "paragraph_id": "src-03-p0001",
+          "source_id": "src-03",
+          "section_id": "src-03:sec-00",
+          "section_title": "Experimental Source (run_log.txt)",
+          "source_path": "run_log.txt",
+          "input_id": "run_log.txt",
+          "method": "text_or_config",
+          "exact_quote": "Loaded reactor_id=PidEngTech-Microactivity-Effi-v2.4, online GC=Agilent-8890-TCD-FID",
+          "source_layer": "experimental_setup.evidence_anchors"
+        }
+      ]
+    },
+    "parameter_table": [
+      {
+        "param_id": "param-01",
+        "parameter_name": "reaction_temperature_C",
+        "value": "260",
+        "unit": "C",
+        "target_component": "Fixed-bed steady-state CO2 hydrogenation",
+        "state": "reported",
+        "source_type": "config_file",
+        "evidence_anchors": [
+          {
+            "anchor_id": "src-02-p0001",
+            "page": null,
+            "quote": "reaction_temperature_C: 260",
+            "block_id": "src-02-p0001",
+            "paragraph_id": "src-02-p0001",
+            "source_id": "src-02",
+            "section_id": "src-02:sec-00",
+            "section_title": "Experimental Source (reactor_config.yaml)",
+            "source_path": "reactor_config.yaml",
+            "input_id": "reactor_config.yaml",
+            "method": "text_or_config",
+            "exact_quote": "reaction_temperature_C: 260",
+            "source_layer": "parameter_table[0](param-01).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "param_id": "param-02",
+        "parameter_name": "total_pressure_MPa",
+        "value": "3.0",
+        "unit": "MPa",
+        "target_component": "Fixed-bed steady-state CO2 hydrogenation",
+        "state": "reported",
+        "source_type": "config_file",
+        "evidence_anchors": [
+          {
+            "anchor_id": "src-02-p0001",
+            "page": null,
+            "quote": "total_pressure_MPa: 3.0",
+            "block_id": "src-02-p0001",
+            "paragraph_id": "src-02-p0001",
+            "source_id": "src-02",
+            "section_id": "src-02:sec-00",
+            "section_title": "Experimental Source (reactor_config.yaml)",
+            "source_path": "reactor_config.yaml",
+            "input_id": "reactor_config.yaml",
+            "method": "text_or_config",
+            "exact_quote": "total_pressure_MPa: 3.0",
+            "source_layer": "parameter_table[1](param-02).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "param_id": "param-03",
+        "parameter_name": "ghsv_mL_g_h",
+        "value": "24000",
+        "unit": "mL/(g*h)",
+        "target_component": "Reactant gas hourly space velocity",
+        "state": "reported",
+        "source_type": "config_file",
+        "evidence_anchors": [
+          {
+            "anchor_id": "src-02-p0001",
+            "page": null,
+            "quote": "ghsv_mL_g_h: 24000",
+            "block_id": "src-02-p0001",
+            "paragraph_id": "src-02-p0001",
+            "source_id": "src-02",
+            "section_id": "src-02:sec-00",
+            "section_title": "Experimental Source (reactor_config.yaml)",
+            "source_path": "reactor_config.yaml",
+            "input_id": "reactor_config.yaml",
+            "method": "text_or_config",
+            "exact_quote": "ghsv_mL_g_h: 24000",
+            "source_layer": "parameter_table[2](param-03).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "param_id": "param-04",
+        "parameter_name": "catalyst_mass_g",
+        "value": "0.50",
+        "unit": "g",
+        "target_component": "Fixed-bed catalyst loading",
+        "state": "reported",
+        "source_type": "config_file",
+        "evidence_anchors": [
+          {
+            "anchor_id": "src-02-p0001",
+            "page": null,
+            "quote": "catalyst_mass_g: 0.50",
+            "block_id": "src-02-p0001",
+            "paragraph_id": "src-02-p0001",
+            "source_id": "src-02",
+            "section_id": "src-02:sec-00",
+            "section_title": "Experimental Source (reactor_config.yaml)",
+            "source_path": "reactor_config.yaml",
+            "input_id": "reactor_config.yaml",
+            "method": "text_or_config",
+            "exact_quote": "catalyst_mass_g: 0.50",
+            "source_layer": "parameter_table[3](param-04).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "param_id": "param-05",
+        "parameter_name": "n2_purge_flow_mL_min",
+        "value": "40 (reactor_config.yaml) vs. 50 (run_log.txt)",
+        "unit": "mL/min",
+        "target_component": "Pre-reaction N2 inert purge flow",
+        "state": "conflicting",
+        "source_type": "requires_author_confirmation",
+        "evidence_anchors": [
+          {
+            "anchor_id": "src-02-p0001",
+            "page": null,
+            "quote": "n2_purge_flow_mL_min: 40",
+            "block_id": "src-02-p0001",
+            "paragraph_id": "src-02-p0001",
+            "source_id": "src-02",
+            "section_id": "src-02:sec-00",
+            "section_title": "Experimental Source (reactor_config.yaml)",
+            "source_path": "reactor_config.yaml",
+            "input_id": "reactor_config.yaml",
+            "method": "text_or_config",
+            "exact_quote": "n2_purge_flow_mL_min: 40",
+            "source_layer": "parameter_table[4](param-05).evidence_anchors"
+          },
+          {
+            "anchor_id": "src-03-p0001",
+            "page": null,
+            "quote": "Starting N2 purge with n2_purge_flow_mL_min: 50",
+            "block_id": "src-03-p0001",
+            "paragraph_id": "src-03-p0001",
+            "source_id": "src-03",
+            "section_id": "src-03:sec-00",
+            "section_title": "Experimental Source (run_log.txt)",
+            "source_path": "run_log.txt",
+            "input_id": "run_log.txt",
+            "method": "text_or_config",
+            "exact_quote": "Starting N2 purge with n2_purge_flow_mL_min: 50",
+            "source_layer": "parameter_table[4](param-05).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "param_id": "param-06",
+        "parameter_name": "calcination_heating_ramp_rate",
+        "value": "not_reported",
+        "unit": "C/min",
+        "target_component": "450 C air calcination step",
+        "state": "not_reported",
+        "source_type": "requires_author_confirmation",
+        "evidence_anchors": [
+          {
+            "anchor_id": "src-01-p0002",
+            "page": null,
+            "quote": "calcining at 450 C for 4 h (heating ramp rate was not recorded in notebook).",
+            "block_id": "src-01-p0002",
+            "paragraph_id": "src-01-p0002",
+            "source_id": "src-01",
+            "section_id": "src-01:sec-01",
+            "section_title": "1. Synthesis & Pretreatment Notes",
+            "source_path": "lab_notes.md",
+            "input_id": "lab_notes.md",
+            "method": "text_or_config",
+            "exact_quote": "calcining at 450 C for 4 h (heating ramp rate was not recorded in notebook).",
+            "source_layer": "parameter_table[5](param-06).evidence_anchors"
+          }
+        ]
+      }
+    ],
+    "datasets_and_splits": [
+      {
+        "name": "CeO2-Supported Pt-In Catalyst Batch Series (Batch-A, Batch-B, Batch-C)",
+        "version_or_purity": "Sigma-Aldrich CeO2 nanorods (99.95% trace metals basis, BET 84 m2/g)",
+        "total_size_or_denominator": "N = 3 independent synthesis batches (0.50 g per reactor loading)",
+        "preprocessing_protocol": "Dried at 120 C for 12 h and sieved to 40-60 mesh (250-425 um).",
+        "split_ratio_and_randomization": "2 synthesis calibration batches + 1 blind holdout verification batch (sampling seed 202605).",
+        "subset_roles": "Batch-A/B verify synthesis reproducibility; Batch-C validates holdout steady-state STY.",
+        "evidence_anchors": [
+          {
+            "anchor_id": "src-01-p0002",
+            "page": null,
+            "quote": "CeO2 nanorods (Sigma-Aldrich, 99.95% trace metals basis, BET surface area 84 m2/g) were dried at 120 C for 12 h and sieved to 40-60 mesh (250-425 um).",
+            "block_id": "src-01-p0002",
+            "paragraph_id": "src-01-p0002",
+            "source_id": "src-01",
+            "section_id": "src-01:sec-01",
+            "section_title": "1. Synthesis & Pretreatment Notes",
+            "source_path": "lab_notes.md",
+            "input_id": "lab_notes.md",
+            "method": "text_or_config",
+            "exact_quote": "CeO2 nanorods (Sigma-Aldrich, 99.95% trace metals basis, BET surface area 84 m2/g) were dried at 120 C for 12 h and sieved to 40-60 mesh (250-425 um).",
+            "source_layer": "datasets_and_splits[0].evidence_anchors"
+          },
+          {
+            "anchor_id": "src-03-p0001",
+            "page": null,
+            "quote": "independent_batches_N: 3 (Batch-A, Batch-B, Batch-C; 2 synthesis calibration + 1 blind holdout verification).",
+            "block_id": "src-03-p0001",
+            "paragraph_id": "src-03-p0001",
+            "source_id": "src-03",
+            "section_id": "src-03:sec-00",
+            "section_title": "Experimental Source (run_log.txt)",
+            "source_path": "run_log.txt",
+            "input_id": "run_log.txt",
+            "method": "text_or_config",
+            "exact_quote": "independent_batches_N: 3 (Batch-A, Batch-B, Batch-C; 2 synthesis calibration + 1 blind holdout verification).",
+            "source_layer": "datasets_and_splits[0].evidence_anchors"
+          }
+        ]
+      }
+    ],
+    "baseline_controls": [
+      {
+        "baseline_name": "Monometallic In/CeO2 Reference Catalyst",
+        "version_or_composition": "2.0 wt% In on identical 40-60 mesh CeO2 nanorods (BET 84 m2/g), 0 wt% Pt",
+        "budget_and_condition_parity": "Evaluated under identical drying (110 C, 6 h), calcination (450 C, 4 h), H2 pre-reduction (300 C, 2 h), and reaction conditions (260 C, 3.0 MPa, GHSV = 24000 mL/(g*h), 0.50 g bed).",
+        "evaluation_metrics": "CO2 conversion (%), methanol selectivity (%), and methanol space-time yield STY (g_MeOH/(g_cat*h)).",
+        "statistical_test_and_repeats": "Mean +/- SD across N = 3 independent batches; two-sided Welch t-test (p = 0.0018).",
+        "evidence_anchors": [
+          {
+            "anchor_id": "src-01-p0004",
+            "page": null,
+            "quote": "Monometallic baseline In/CeO2 (2.0 wt% In on identical 40-60 mesh CeO2 nanorods) was synthesized under the exact same calcination and drying budget.",
+            "block_id": "src-01-p0004",
+            "paragraph_id": "src-01-p0004",
+            "source_id": "src-01",
+            "section_id": "src-01:sec-02",
+            "section_title": "2. Baseline Control & Reactor Evaluation Notes",
+            "source_path": "lab_notes.md",
+            "input_id": "lab_notes.md",
+            "method": "text_or_config",
+            "exact_quote": "Monometallic baseline In/CeO2 (2.0 wt% In on identical 40-60 mesh CeO2 nanorods) was synthesized under the exact same calcination and drying budget.",
+            "source_layer": "baseline_controls[0].evidence_anchors"
+          },
+          {
+            "anchor_id": "src-03-p0001",
+            "page": null,
+            "quote": "Pt-In/CeO2 achieved 18.4 +/- 0.6% CO2 conversion, 81.2% methanol selectivity, STY = 0.68 g_MeOH/(g_cat*h) vs baseline In/CeO2 (9.1% conversion, 64.5% selectivity, STY = 0.27 g_MeOH/(g_cat*h), two-sided Welch t-test p = 0.0018).",
+            "block_id": "src-03-p0001",
+            "paragraph_id": "src-03-p0001",
+            "source_id": "src-03",
+            "section_id": "src-03:sec-00",
+            "section_title": "Experimental Source (run_log.txt)",
+            "source_path": "run_log.txt",
+            "input_id": "run_log.txt",
+            "method": "text_or_config",
+            "exact_quote": "Pt-In/CeO2 achieved 18.4 +/- 0.6% CO2 conversion, 81.2% methanol selectivity, STY = 0.68 g_MeOH/(g_cat*h) vs baseline In/CeO2 (9.1% conversion, 64.5% selectivity, STY = 0.27 g_MeOH/(g_cat*h), two-sided Welch t-test p = 0.0018).",
+            "source_layer": "baseline_controls[0].evidence_anchors"
+          }
+        ]
+      }
+    ],
+    "reproducibility_and_limitations": {
+      "reproducibility_checklist": {
+        "code_or_protocol_version": "PidEngTech-Microactivity-Effi-v2.4 / sequential wet impregnation protocol v1",
+        "environment_and_dependencies": "Agilent-8890-TCD-FID online GC, 40-60 mesh sieve, pure H2 and H2/CO2 (3:1) manifold",
+        "execution_commands_or_sequence": "Step 1 (120 C drying, 40-60 mesh) -> Step 2 (2.0 wt% In, 450 C 4 h; 0.25 wt% Pt, 110 C 6 h) -> Step 3 (300 C H2 pre-reduction 2 h) -> Step 4 (260 C, 3.0 MPa, GHSV 24000 mL/(g*h))",
+        "data_or_material_access": "Sigma-Aldrich 99.95% CeO2 nanorods; config in reactor_config.yaml and logs in run_log.txt"
+      },
+      "operational_limitations": [
+        {
+          "limitation_id": "lim-01",
+          "failure_scenario": "Omitting the 300 C pure H2 pre-reduction step (2 h) prevents dual-site activation and causes methanol selectivity to drop below 50%.",
+          "applicable_scope_boundary": "Mandatory 300 C H2 pretreatment for 2 h prior to CO2 hydrogenation.",
+          "evidence_anchors": [
+            {
+              "anchor_id": "src-01-p0004",
+              "page": null,
+              "quote": "omitting pre-reduction drops methanol selectivity below 50%."
+            }
+          ]
+        },
+        {
+          "limitation_id": "lim-02",
+          "failure_scenario": "Operating above 320 C triggers rapid thermal sintering and InOx migration encapsulating Pt sites, reducing STY by 42%.",
+          "applicable_scope_boundary": "Valid operating temperature window is 220-300 C (optimal 260 C); do not exceed 320 C.",
+          "evidence_anchors": [
+            {
+              "anchor_id": "src-01-p0004",
+              "page": null,
+              "quote": "Above 320 C, rapid sintering and InOx encapsulation reduce STY by 42%."
+            }
+          ]
+        }
+      ]
+    },
+    "author_followup_questions": [
+      {
+        "question_id": "ask-01",
+        "target_parameter_or_step": "calcination_heating_ramp_rate",
+        "issue_type": "not_reported",
+        "question_for_author": "What heating ramp rate (in C/min) was used to reach the 450 C calcination plateau during Step 2?",
+        "reproducibility_impact": "Heating ramp rate controls CeO2 oxygen vacancy density and InOx dispersion."
+      },
+      {
+        "question_id": "ask-02",
+        "target_parameter_or_step": "n2_purge_flow_mL_min",
+        "issue_type": "config_vs_log_conflict",
+        "question_for_author": "reactor_config.yaml specifies n2_purge_flow_mL_min = 40 mL/min, whereas run_log.txt records 50 mL/min. Which flow rate was actually executed?",
+        "reproducibility_impact": "Ensures exact pre-activation purge protocol alignment between config and runtime logs."
+      }
+    ],
+    "uncertainty_and_gaps": [
+      {
+        "kind": "not_reported",
+        "target": "calcination_heating_ramp_rate",
+        "detail": "Heating ramp rate to 450 C was explicitly noted as unrecorded in lab_notes.md; marked as not_reported.",
+        "human_action": "Confirm furnace ramp rate with experimentalist."
+      },
+      {
+        "kind": "conflicting",
+        "target": "n2_purge_flow_mL_min",
+        "detail": "Discrepancy between reactor_config.yaml (40 mL/min) and run_log.txt (50 mL/min).",
+        "human_action": "Reconcile config file with mass-flow controller log."
+      }
+    ],
+    "paper_metadata": {
+      "source_id": "src-01",
+      "source_path": "lab_notes.md",
+      "source_sha256": "9c19812e5e09e8fa8f050d5fbc40bd65800eeb40fb8f81b1b56493c4cf2fb067",
+      "source_format": "md",
+      "page_basis": "unpaginated",
+      "title": "lab_notes.md"
+    }
+  }
+}

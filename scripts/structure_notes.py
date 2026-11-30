@@ -99,7 +99,6 @@ def sha256_file(path: str | Path) -> str:
 
 def normalize_math_and_ws(text: str) -> str:
     s = (text or "").replace("−", "-").replace("–", "-").replace("—", "-")
-    s = s.replace("“", '"').replace("”", '"').replace("‘", "'").replace("’", "'")
     s = s.replace(" ", " ")
     return re.sub(r"\s+", " ", s).strip()
 
@@ -852,7 +851,7 @@ def render_dump_sections_md(dump_obj: dict[str, Any]) -> str:
 
 
 def expand_ellipsis_quote_in_anchor(quote: str, anchor_text: str) -> str | None:
-    """If quote contains ellipsis ('...', '…', '[...]', '(...)') bridging verbatim segments from the same
+    """If quote contains ellipsis ('...' or '…') bridging verbatim segments from the same
     anchor_text in chronological order, return the continuous verbatim span from anchor_text."""
     q_raw = normalize_ws(quote)
     a_raw = normalize_ws(anchor_text)
@@ -861,12 +860,9 @@ def expand_ellipsis_quote_in_anchor(quote: str, anchor_text: str) -> str | None:
     if "..." not in q_raw and "…" not in q_raw:
         return None
     parts = [
-        p.strip(" ,;:\"'“”‘’[]()")
-        for p in re.split(
-            r"\s*(?:\[\s*(?:\.{3,}|…+)\s*\]|\(\s*(?:\.{3,}|…+)\s*\)|\.{3,}|…+)\s*",
-            q_raw,
-        )
-        if len(p.strip(" ,;:\"'“”‘’[]()")) >= 6
+        p.strip(" ,;:")
+        for p in re.split(r"\s*(?:\.{3,}|…+)\s*", q_raw)
+        if len(p.strip(" ,;:")) >= 6
     ]
     if len(parts) < 2:
         return None
@@ -1927,30 +1923,24 @@ def main() -> int:
             return 0 if report["valid"] else 1
         if args.command == "compile":
             notes = load_json(args.notes)
-            comp_val_report: dict[str, Any] | None = None
             if args.scaffold and Path(args.scaffold).is_file():
                 scaf = load_json(args.scaffold)
-                comp_val_report = validate_notes(scaf, notes, case_obj=None, allow_auto_repair=True)
-                write_json(args.notes, notes)
+                validate_notes(scaf, notes, case_obj=None, allow_auto_repair=True)
             case_obj = load_json(args.case)
             compiled = compile_to_contract(notes, case_obj)
             write_json(args.out, compiled)
-            # Always keep companion deliverables beside result.json synchronized with the latest repaired notes
+            # Also auto-write companion deliverables beside result.json if not already present
             out_dir = Path(args.out).parent
             md_companion = out_dir / "structured_notes.md"
             tsv_companion = out_dir / "structured_notes.tsv"
-            summary_report = comp_val_report or {
-                "valid": True,
-                "verified_evidence_refs": len(collect_all_evidence_anchors(notes)),
-                "errors": [],
-                "warnings": [],
-            }
-            md_companion.write_text(
-                render_markdown_notes(notes, summary_report),
-                encoding="utf-8",
-                newline="\n",
-            )
-            tsv_companion.write_text(render_tsv_notes(notes), encoding="utf-8", newline="\n")
+            if not md_companion.is_file():
+                md_companion.write_text(
+                    render_markdown_notes(notes, {"valid": True, "verified_evidence_refs": len(collect_all_evidence_anchors(notes)), "errors": [], "warnings": []}),
+                    encoding="utf-8",
+                    newline="\n",
+                )
+            if not tsv_companion.is_file():
+                tsv_companion.write_text(render_tsv_notes(notes), encoding="utf-8", newline="\n")
             contract_errors: list[str] = []
             contract_unchecked: list[str] = []
             contract = case_obj.get("output_contract")

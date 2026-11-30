@@ -1,0 +1,89 @@
+{
+  "case_id": "<copy_exact_case_id_from_input_case_json>",
+  "status": "success",
+  "question_or_focus": "<translation scope and any reading comprehension questions from /input/task.md or case.json>",
+  "direct_answer": "<concise answer to any specific questions asked in the task, plus summary of locked terminology and bilingual alignment with [seg-XX / anchor_id] citations>",
+  "paper_metadata": {
+    "source_path": "<actual_input_filename>",
+    "source_sha256": "<64_hex_sha256_from_scaffold>",
+    "source_format": "pdf_parsed_json | publisher_paragraph_json | jats_xml | docx | markdown_text",
+    "page_basis": "physical_pdf_page_1_based | publisher_reported_page | unpaginated",
+    "title": "<exact_paper_title_from_source>",
+    "doi": "<doi_or_null>",
+    "year": null,
+    "authors": []
+  },
+  "glossary": [
+    {
+      "term_id": "term-01",
+      "category": "material | method | metric | task_or_reaction | condition_or_variable | instrument_or_device | domain_concept",
+      "source_term": "<exact English/source domain term>",
+      "target_term": "<locked canonical Chinese/target translation used consistently across title, abstract, body, captions, and conclusion>",
+      "abbreviation": "<acronym_if_any_e.g._STY_or_RWGS>",
+      "rejected_variants": [
+        "<inconsistent_synonym_to_replace_with_target_term>"
+      ],
+      "occurrence_anchors": [
+        "p0001-b0003"
+      ],
+      "translation_note": "<domain rationale for locking this target translation>",
+      "evidence_anchors": [
+        {
+          "anchor_id": "p0001-b0003",
+          "page": 1,
+          "section_id": "sec-01",
+          "quote": "<verbatim_substring_from_anchor_showing_first_occurrence>"
+        }
+      ]
+    }
+  ],
+  "bilingual_segments": [
+    {
+      "segment_id": "seg-01",
+      "anchor_id": "p0001-b0001",
+      "paragraph_id": "p0001-b0001",
+      "section_id": "sec-00",
+      "section_title": "Front Matter / Opening",
+      "page": 1,
+      "kind": "title | heading | paragraph | caption | table",
+      "state": "translated",
+      "source_text": "<100% verbatim source paragraph/block text from scaffold.json>",
+      "target_text": "<complete, accurate, terminology-locked target translation preserving all numbers, units, error bars, sample sizes N, citations [1], formulas, and negation/condition polarity>",
+      "sentence_pairs": [
+        {
+          "sentence_id": "seg-01-s1",
+          "source_sentence": "<verbatim source sentence 1>",
+          "target_sentence": "<aligned translated sentence 1>"
+        }
+      ],
+      "translation_rationale": "<explanation of terminology choices, pronoun referent resolution, passive-to-active voice handling, or conditional scope preservation>",
+      "discourse_and_referent_notes": "<explicit clarification of any pronoun referents ('this catalyst', 'these benefits', 'it') and negation/concession clauses>",
+      "verification_mode": "machine_verified_quote | requires_human_confirmation",
+      "evidence_anchors": [
+        {
+          "anchor_id": "p0001-b0001",
+          "page": 1,
+          "section_id": "sec-00",
+          "quote": "<verbatim_quote_from_source_anchor>"
+        }
+      ]
+    }
+  ],
+  "quality_audit": {
+    "total_source_anchors": 0,
+    "translated_segments_count": 0,
+    "paragraph_coverage_rate": 1.0,
+    "locked_glossary_terms_count": 0,
+    "terminology_consistency_rate": 1.0,
+    "numeric_and_unit_fidelity_rate": 1.0,
+    "citation_preservation_rate": 1.0
+  },
+  "uncertainty_and_gaps": [
+    {
+      "kind": "ambiguous_polysemy | image_only_formula | source_typo_preserved | not_reported | unreadable",
+      "target": "<anchor_id_or_term_id>",
+      "detail": "<explanation of any term requiring human specialist confirmation or source text anomaly>",
+      "human_action": "<recommended human review step>"
+    }
+  ]
+}

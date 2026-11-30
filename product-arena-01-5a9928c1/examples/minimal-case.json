@@ -1,0 +1,58 @@
+{
+  "case_id": "synthetic-translation-example-01",
+  "synthetic_example_only": true,
+  "note": "Illustrative interface example only; not an official platform evaluation case or paper result.",
+  "task_summary": "Translate a synthetic two-page dual-column catalysis paper into a 1-to-1 paragraph-aligned bilingual translation with a locked domain terminology glossary, 100% numeric/unit/denominator/citation/negation fidelity, sentence-level pairs, and explicit translation rationales.",
+  "output_contract": {
+    "type": "object",
+    "required": [
+      "case_id",
+      "status",
+      "question_or_focus",
+      "direct_answer",
+      "paper_metadata",
+      "glossary",
+      "bilingual_segments",
+      "quality_audit",
+      "uncertainty_and_gaps"
+    ],
+    "properties": {
+      "case_id": {
+        "type": "string",
+        "const": "synthetic-translation-example-01"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "success",
+          "partial",
+          "unreadable",
+          "missing_material",
+          "conflicting",
+          "error"
+        ]
+      },
+      "question_or_focus": {
+        "type": "string"
+      },
+      "direct_answer": {
+        "type": "string"
+      },
+      "paper_metadata": {
+        "type": "object"
+      },
+      "glossary": {
+        "type": "array"
+      },
+      "bilingual_segments": {
+        "type": "array"
+      },
+      "quality_audit": {
+        "type": "object"
+      },
+      "uncertainty_and_gaps": {
+        "type": "array"
+      }
+    }
+  }
+}

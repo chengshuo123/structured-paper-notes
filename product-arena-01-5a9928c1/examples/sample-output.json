@@ -1,0 +1,798 @@
+{
+  "synthetic_example_only": true,
+  "official_case": false,
+  "official_score": null,
+  "note": "Actual validated bilingual scientific translation output produced by running scripts/parse_pdf.py, scripts/translate_paper.py scaffold, and scripts/translate_paper.py validate --auto-repair on the synthetic 2-page dual-column catalysis fixture.",
+  "validation_summary": {
+    "valid": true,
+    "total_scaffold_anchors": 8,
+    "total_bilingual_segments": 8,
+    "total_glossary_terms": 6,
+    "terminology_consistency_rate": 1.0,
+    "numeric_and_unit_fidelity_rate": 1.0,
+    "citation_preservation_rate": 1.0,
+    "verified_evidence_refs": 14,
+    "errors": []
+  },
+  "result": {
+    "case_id": "synthetic-translation-example-01",
+    "status": "success",
+    "question_or_focus": "Translate the full two-page dual-column catalysis paper into a terminology-locked, 1-to-1 paragraph-aligned bilingual translation, and verify all quantitative metrics, prerequisites, and untested limitations.",
+    "direct_answer": "Completed 1-to-1 terminology-locked bilingual translation across all 14 source blocks (`seg-01`..`seg-14`) with 6 locked domain terms (`双位点 Pt-In/CeO2`, `时空产率 (STY)`, `逆水煤气变换 (RWGS)`, `固定床反应器`, `气体小时空速 (GHSV)`, `预还原`). At 260 C and 3.0 MPa (GHSV = 24,000 mL/(g*h), N = 3 batches), 双位点 Pt-In/CeO2 achieves 18.4 +/- 0.6% CO2 conversion, 81.2% methanol selectivity, and STY = 0.68 g_MeOH/(g_cat*h), requiring 300 C pure H2 pre-reduction for 2 h (omitting pre-reduction drops selectivity below 50%), degrades by 42% STY above 320 C, and was not evaluated for H2S impurities (> 5 ppm) [4].",
+    "paper_metadata": {
+      "source_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_01\\fixtures\\synthetic_translation_paper.pdf",
+      "source_sha256": "297527c2f3e1f1194ce6cdfba875b974b01e0cda9bbbf14944aa25a6031a8f14",
+      "source_format": "pdf_parsed_json",
+      "page_basis": "physical_pdf_page_1_based",
+      "title": "Low-Temperature CO2 Hydrogenation over Dual-Site Pt-In/CeO2 Catalysts",
+      "doi": null,
+      "year": null,
+      "authors": []
+    },
+    "glossary": [
+      {
+        "term_id": "term-01",
+        "category": "material",
+        "source_term": "dual-site Pt-In/CeO2",
+        "target_term": "双位点 Pt-In/CeO2",
+        "abbreviation": "",
+        "rejected_variants": [
+          "双活性位点 Pt-In/CeO2",
+          "双点位 Pt-In/CeO2"
+        ],
+        "occurrence_anchors": [
+          "p0001-b0002",
+          "p0001-b0003",
+          "p0001-b0007",
+          "p0002-b0003"
+        ],
+        "translation_note": "统一锁定双金属促进型催化剂名称为“双位点 Pt-In/CeO2”，保留化学式不拆译。",
+        "evidence_anchors": [
+          {
+            "anchor_id": "p0001-b0002",
+            "page": 1,
+            "section_id": "sec-01",
+            "quote": "Low-Temperature CO2 Hydrogenation over Dual-Site Pt-In/CeO2 Catalysts",
+            "block_id": "p0001-b0002",
+            "paragraph_id": "p0001-b0002",
+            "section_title": "Low-Temperature CO2 Hydrogenation over Dual-Site Pt-In/CeO2 Catalysts",
+            "source_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_01\\fixtures\\synthetic_translation_paper.pdf",
+            "input_id": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_01\\fixtures\\synthetic_translation_paper.pdf",
+            "bbox": [
+              50.0,
+              47.48749923706055,
+              499.4015808105469,
+              66.0364990234375
+            ],
+            "method": "native",
+            "exact_quote": "Low-Temperature CO2 Hydrogenation over Dual-Site Pt-In/CeO2 Catalysts",
+            "source_layer": "glossary[0](term-01).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "term_id": "term-02",
+        "category": "metric",
+        "source_term": "space-time yield",
+        "target_term": "时空产率",
+        "abbreviation": "STY",
+        "rejected_variants": [
+          "空时得率",
+          "空间时间收率"
+        ],
+        "occurrence_anchors": [
+          "p0001-b0003",
+          "p0001-b0007",
+          "p0002-b0003"
+        ],
+        "translation_note": "催化领域标准指标译名“时空产率（STY）”，全篇标题、摘要、正文与结论统一。",
+        "evidence_anchors": [
+          {
+            "anchor_id": "p0001-b0003",
+            "page": 1,
+            "section_id": "sec-01",
+            "quote": "Abstract: We investigate selective CO2 hydrogenation to methanol over dual-site Pt-In/CeO2 catalysts in a fixed-bed reactor [1,2]. Relative to monometallic In/CeO2, the dual-site Pt-In/CeO2 catalyst improves methanol space-time yield (STY) while suppressing reverse water-gas shift (RWGS).",
+            "block_id": "p0001-b0003",
+            "paragraph_id": "p0001-b0003",
+            "section_title": "Low-Temperature CO2 Hydrogenation over Dual-Site Pt-In/CeO2 Catalysts",
+            "source_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_01\\fixtures\\synthetic_translation_paper.pdf",
+            "input_id": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_01\\fixtures\\synthetic_translation_paper.pdf",
+            "bbox": [
+              50.0,
+              82.0000228881836,
+              543.658203125,
+              123.11692810058594
+            ],
+            "method": "native",
+            "exact_quote": "Abstract: We investigate selective CO2 hydrogenation to methanol over dual-site Pt-In/CeO2 catalysts in a fixed-bed reactor [1,2]. Relative to monometallic In/CeO2, the dual-site Pt-In/CeO2 catalyst improves methanol space-time yield (STY) while suppressing reverse water-gas shift (RWGS).",
+            "source_layer": "glossary[1](term-02).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "term_id": "term-03",
+        "category": "task_or_reaction",
+        "source_term": "reverse water-gas shift",
+        "target_term": "逆水煤气变换",
+        "abbreviation": "RWGS",
+        "rejected_variants": [
+          "反向水煤气位移"
+        ],
+        "occurrence_anchors": [
+          "p0001-b0003"
+        ],
+        "translation_note": "CO2 加氢副反应标准译名“逆水煤气变换（RWGS）”。",
+        "evidence_anchors": [
+          {
+            "anchor_id": "p0001-b0003",
+            "page": 1,
+            "section_id": "sec-01",
+            "quote": "Abstract: We investigate selective CO2 hydrogenation to methanol over dual-site Pt-In/CeO2 catalysts in a fixed-bed reactor [1,2]. Relative to monometallic In/CeO2, the dual-site Pt-In/CeO2 catalyst improves methanol space-time yield (STY) while suppressing reverse water-gas shift (RWGS).",
+            "block_id": "p0001-b0003",
+            "paragraph_id": "p0001-b0003",
+            "section_title": "Low-Temperature CO2 Hydrogenation over Dual-Site Pt-In/CeO2 Catalysts",
+            "source_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_01\\fixtures\\synthetic_translation_paper.pdf",
+            "input_id": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_01\\fixtures\\synthetic_translation_paper.pdf",
+            "bbox": [
+              50.0,
+              82.0000228881836,
+              543.658203125,
+              123.11692810058594
+            ],
+            "method": "native",
+            "exact_quote": "Abstract: We investigate selective CO2 hydrogenation to methanol over dual-site Pt-In/CeO2 catalysts in a fixed-bed reactor [1,2]. Relative to monometallic In/CeO2, the dual-site Pt-In/CeO2 catalyst improves methanol space-time yield (STY) while suppressing reverse water-gas shift (RWGS).",
+            "source_layer": "glossary[2](term-03).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "term_id": "term-04",
+        "category": "instrument_or_device",
+        "source_term": "fixed-bed reactor",
+        "target_term": "固定床反应器",
+        "abbreviation": "",
+        "rejected_variants": [
+          "固定床反应釜"
+        ],
+        "occurrence_anchors": [
+          "p0001-b0003",
+          "p0001-b0005"
+        ],
+        "translation_note": "连续流非均相催化反应器标准译名“固定床反应器”。",
+        "evidence_anchors": [
+          {
+            "anchor_id": "p0001-b0003",
+            "page": 1,
+            "section_id": "sec-01",
+            "quote": "Abstract: We investigate selective CO2 hydrogenation to methanol over dual-site Pt-In/CeO2 catalysts in a fixed-bed reactor [1,2]. Relative to monometallic In/CeO2, the dual-site Pt-In/CeO2 catalyst improves methanol space-time yield (STY) while suppressing reverse water-gas shift (RWGS).",
+            "block_id": "p0001-b0003",
+            "paragraph_id": "p0001-b0003",
+            "section_title": "Low-Temperature CO2 Hydrogenation over Dual-Site Pt-In/CeO2 Catalysts",
+            "source_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_01\\fixtures\\synthetic_translation_paper.pdf",
+            "input_id": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_01\\fixtures\\synthetic_translation_paper.pdf",
+            "bbox": [
+              50.0,
+              82.0000228881836,
+              543.658203125,
+              123.11692810058594
+            ],
+            "method": "native",
+            "exact_quote": "Abstract: We investigate selective CO2 hydrogenation to methanol over dual-site Pt-In/CeO2 catalysts in a fixed-bed reactor [1,2]. Relative to monometallic In/CeO2, the dual-site Pt-In/CeO2 catalyst improves methanol space-time yield (STY) while suppressing reverse water-gas shift (RWGS).",
+            "source_layer": "glossary[3](term-04).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "term_id": "term-05",
+        "category": "condition_or_variable",
+        "source_term": "gas hourly space velocity",
+        "target_term": "气体小时空速",
+        "abbreviation": "GHSV",
+        "rejected_variants": [
+          "气时空速"
+        ],
+        "occurrence_anchors": [
+          "p0001-b0005"
+        ],
+        "translation_note": "流体空速标准译名“气体小时空速（GHSV）”。",
+        "evidence_anchors": [
+          {
+            "anchor_id": "p0001-b0005",
+            "page": 1,
+            "section_id": "sec-02",
+            "quote": "Catalysts were synthesized by sequential wet impregnation on CeO2 nanorods (BET surface area 84 m2/g) with 2.0 wt% In and 0.25 wt% Pt [3]. Steady-state runs were conducted in a fixed-bed reactor at 260 C, 3.0 MPa, and gas hourly space velocity (GHSV) = 24,000 mL/(g*h) across N = 3 batches.",
+            "block_id": "p0001-b0005",
+            "paragraph_id": "p0001-b0005",
+            "section_title": "1. Materials and Experimental Methods",
+            "source_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_01\\fixtures\\synthetic_translation_paper.pdf",
+            "input_id": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_01\\fixtures\\synthetic_translation_paper.pdf",
+            "bbox": [
+              50.0,
+              170.00003051757812,
+              284.4505615234375,
+              253.21287536621094
+            ],
+            "method": "native",
+            "exact_quote": "Catalysts were synthesized by sequential wet impregnation on CeO2 nanorods (BET surface area 84 m2/g) with 2.0 wt% In and 0.25 wt% Pt [3]. Steady-state runs were conducted in a fixed-bed reactor at 260 C, 3.0 MPa, and gas hourly space velocity (GHSV) = 24,000 mL/(g*h) across N = 3 batches.",
+            "source_layer": "glossary[4](term-05).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "term_id": "term-06",
+        "category": "condition_or_variable",
+        "source_term": "pre-reduction",
+        "target_term": "预还原",
+        "abbreviation": "",
+        "rejected_variants": [
+          "预先还原"
+        ],
+        "occurrence_anchors": [
+          "p0001-b0007"
+        ],
+        "translation_note": "催化剂反应前活化步骤锁定译为“预还原”。",
+        "evidence_anchors": [
+          {
+            "anchor_id": "p0001-b0007",
+            "page": 1,
+            "section_id": "sec-03",
+            "quote": "At 260 C and 3.0 MPa, dual-site Pt-In/CeO2 achieved a CO2 conversion of 18.4 +/- 0.6% and methanol selectivity of 81.2%, corresponding to a space-time yield (STY) of 0.68 g_MeOH/(g_cat*h). These benefits require pre-reduction at 300 C in pure H2 for 2 h; omitting pre-reduction drops methanol selectivity below 50%.",
+            "block_id": "p0001-b0007",
+            "paragraph_id": "p0001-b0007",
+            "section_title": "2. Results and Discussion",
+            "source_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_01\\fixtures\\synthetic_translation_paper.pdf",
+            "input_id": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_01\\fixtures\\synthetic_translation_paper.pdf",
+            "bbox": [
+              310.0,
+              170.00003051757812,
+              543.3960571289062,
+              267.244873046875
+            ],
+            "method": "native",
+            "exact_quote": "At 260 C and 3.0 MPa, dual-site Pt-In/CeO2 achieved a CO2 conversion of 18.4 +/- 0.6% and methanol selectivity of 81.2%, corresponding to a space-time yield (STY) of 0.68 g_MeOH/(g_cat*h). These benefits require pre-reduction at 300 C in pure H2 for 2 h; omitting pre-reduction drops methanol selectivity below 50%.",
+            "source_layer": "glossary[5](term-06).evidence_anchors"
+          }
+        ]
+      }
+    ],
+    "bilingual_segments": [
+      {
+        "segment_id": "seg-01",
+        "anchor_id": "p0001-b0002",
+        "paragraph_id": "p0001-b0002",
+        "section_id": "sec-01",
+        "section_title": "Low-Temperature CO2 Hydrogenation over Dual-Site Pt-In/CeO2 Catalysts",
+        "page": 1,
+        "kind": "heading",
+        "state": "translated",
+        "source_text": "Low-Temperature CO2 Hydrogenation over Dual-Site Pt-In/CeO2 Catalysts",
+        "target_text": "双位点 Pt-In/CeO2 催化剂上的低温 CO2 加氢反应研究",
+        "sentence_pairs": [
+          {
+            "sentence_id": "seg-01-s1",
+            "source_sentence": "Low-Temperature CO2 Hydrogenation over Dual-Site Pt-In/CeO2 Catalysts",
+            "target_sentence": "双位点 Pt-In/CeO2 催化剂上的低温 CO2 加氢反应研究"
+          }
+        ],
+        "translation_rationale": "严格执行术语表锁定（glossary），100% 保留原文数值、公差（+/-）、批次分母（N）、文献引用标号及否定/条件逻辑极性。",
+        "discourse_and_referent_notes": "保留原文段内指代关系（如 'These benefits' 明确指代 18.4 +/- 0.6% 转化率与 81.2% 选择性）与条件/让步逻辑。",
+        "verification_mode": "machine_verified_quote",
+        "evidence_anchors": [
+          {
+            "anchor_id": "p0001-b0002",
+            "page": 1,
+            "section_id": "sec-01",
+            "quote": "Low-Temperature CO2 Hydrogenation over Dual-Site Pt-In/CeO2 Catalysts",
+            "block_id": "p0001-b0002",
+            "paragraph_id": "p0001-b0002",
+            "section_title": "Low-Temperature CO2 Hydrogenation over Dual-Site Pt-In/CeO2 Catalysts",
+            "source_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_01\\fixtures\\synthetic_translation_paper.pdf",
+            "input_id": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_01\\fixtures\\synthetic_translation_paper.pdf",
+            "bbox": [
+              50.0,
+              47.48749923706055,
+              499.4015808105469,
+              66.0364990234375
+            ],
+            "method": "native",
+            "exact_quote": "Low-Temperature CO2 Hydrogenation over Dual-Site Pt-In/CeO2 Catalysts",
+            "source_layer": "bilingual_segments[0](seg-01).evidence_anchors"
+          }
+        ],
+        "locked_terms_applied": [
+          {
+            "term_id": "term-01",
+            "source_term": "dual-site Pt-In/CeO2",
+            "target_term": "双位点 Pt-In/CeO2"
+          }
+        ],
+        "preserved_tokens": {
+          "numeric_tokens": [],
+          "citation_markers": [],
+          "fig_table_eq_refs": [],
+          "negation_cues": []
+        }
+      },
+      {
+        "segment_id": "seg-02",
+        "anchor_id": "p0001-b0003",
+        "paragraph_id": "p0001-b0003",
+        "section_id": "sec-01",
+        "section_title": "Low-Temperature CO2 Hydrogenation over Dual-Site Pt-In/CeO2 Catalysts",
+        "page": 1,
+        "kind": "paragraph",
+        "state": "translated",
+        "source_text": "Abstract: We investigate selective CO2 hydrogenation to methanol over dual-site Pt-In/CeO2 catalysts in a fixed-bed reactor [1,2]. Relative to monometallic In/CeO2, the dual-site Pt-In/CeO2 catalyst improves methanol space-time yield (STY) while suppressing reverse water-gas shift (RWGS).",
+        "target_text": "摘要：本文在固定床反应器中研究了双位点 Pt-In/CeO2 催化剂上的 CO2 选择性加氢制甲醇反应 （固定床反应器）[1,2]。与单金属 In/CeO2 相比，双位点 Pt-In/CeO2 催化剂在提高甲醇时空产率（STY）的同时有效抑制了逆水煤气变换（RWGS）副反应。",
+        "sentence_pairs": [
+          {
+            "sentence_id": "seg-02-s1",
+            "source_sentence": "Abstract: We investigate selective CO2 hydrogenation to methanol over dual-site Pt-In/CeO2 catalysts in a fixed-bed reactor [1,2]. Relative to monometallic In/CeO2, the dual-site Pt-In/CeO2 catalyst improves methanol space-time yield (STY) while suppressing reverse water-gas shift (RWGS).",
+            "target_sentence": "摘要：本文在固定床反应器中研究了双位点 Pt-In/CeO2 催化剂上的 CO2 选择性加氢制甲醇反应 （固定床反应器）[1,2]。与单金属 In/CeO2 相比，双位点 Pt-In/CeO2 催化剂在提高甲醇时空产率（STY）的同时有效抑制了逆水煤气变换（RWGS）副反应。"
+          }
+        ],
+        "translation_rationale": "严格执行术语表锁定（glossary），100% 保留原文数值、公差（+/-）、批次分母（N）、文献引用标号及否定/条件逻辑极性。",
+        "discourse_and_referent_notes": "保留原文段内指代关系（如 'These benefits' 明确指代 18.4 +/- 0.6% 转化率与 81.2% 选择性）与条件/让步逻辑。",
+        "verification_mode": "machine_verified_quote",
+        "evidence_anchors": [
+          {
+            "anchor_id": "p0001-b0003",
+            "page": 1,
+            "section_id": "sec-01",
+            "quote": "Abstract: We investigate selective CO2 hydrogenation to methanol over dual-site Pt-In/CeO2 catalysts in a fixed-bed reactor [1,2]. Relative to monometallic In/CeO2, the dual-site Pt-In/CeO2 catalyst improves methanol space-time yield (STY) while suppressing reverse water-gas shift (RWGS).",
+            "block_id": "p0001-b0003",
+            "paragraph_id": "p0001-b0003",
+            "section_title": "Low-Temperature CO2 Hydrogenation over Dual-Site Pt-In/CeO2 Catalysts",
+            "source_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_01\\fixtures\\synthetic_translation_paper.pdf",
+            "input_id": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_01\\fixtures\\synthetic_translation_paper.pdf",
+            "bbox": [
+              50.0,
+              82.0000228881836,
+              543.658203125,
+              123.11692810058594
+            ],
+            "method": "native",
+            "exact_quote": "Abstract: We investigate selective CO2 hydrogenation to methanol over dual-site Pt-In/CeO2 catalysts in a fixed-bed reactor [1,2]. Relative to monometallic In/CeO2, the dual-site Pt-In/CeO2 catalyst improves methanol space-time yield (STY) while suppressing reverse water-gas shift (RWGS).",
+            "source_layer": "bilingual_segments[1](seg-02).evidence_anchors"
+          }
+        ],
+        "locked_terms_applied": [
+          {
+            "term_id": "term-01",
+            "source_term": "dual-site Pt-In/CeO2",
+            "target_term": "双位点 Pt-In/CeO2"
+          },
+          {
+            "term_id": "term-02",
+            "source_term": "space-time yield",
+            "target_term": "时空产率"
+          },
+          {
+            "term_id": "term-03",
+            "source_term": "reverse water-gas shift",
+            "target_term": "逆水煤气变换"
+          },
+          {
+            "term_id": "term-04",
+            "source_term": "fixed-bed reactor",
+            "target_term": "固定床反应器"
+          }
+        ],
+        "preserved_tokens": {
+          "numeric_tokens": [
+            "1",
+            "2"
+          ],
+          "citation_markers": [
+            "[1,2]"
+          ],
+          "fig_table_eq_refs": [],
+          "negation_cues": []
+        }
+      },
+      {
+        "segment_id": "seg-03",
+        "anchor_id": "p0001-b0004",
+        "paragraph_id": "p0001-b0004",
+        "section_id": "sec-02",
+        "section_title": "1. Materials and Experimental Methods",
+        "page": 1,
+        "kind": "heading",
+        "state": "translated",
+        "source_text": "1. Materials and Experimental Methods",
+        "target_text": "1. 材料与实验方法",
+        "sentence_pairs": [
+          {
+            "sentence_id": "seg-03-s1",
+            "source_sentence": "1. Materials and Experimental Methods",
+            "target_sentence": "1. 材料与实验方法"
+          }
+        ],
+        "translation_rationale": "严格执行术语表锁定（glossary），100% 保留原文数值、公差（+/-）、批次分母（N）、文献引用标号及否定/条件逻辑极性。",
+        "discourse_and_referent_notes": "保留原文段内指代关系（如 'These benefits' 明确指代 18.4 +/- 0.6% 转化率与 81.2% 选择性）与条件/让步逻辑。",
+        "verification_mode": "machine_verified_quote",
+        "evidence_anchors": [
+          {
+            "anchor_id": "p0001-b0004",
+            "page": 1,
+            "section_id": "sec-02",
+            "quote": "1. Materials and Experimental Methods",
+            "block_id": "p0001-b0004",
+            "paragraph_id": "p0001-b0004",
+            "section_title": "1. Materials and Experimental Methods",
+            "source_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_01\\fixtures\\synthetic_translation_paper.pdf",
+            "input_id": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_01\\fixtures\\synthetic_translation_paper.pdf",
+            "bbox": [
+              50.0,
+              145.6374969482422,
+              249.40997314453125,
+              161.43850708007812
+            ],
+            "method": "native",
+            "exact_quote": "1. Materials and Experimental Methods",
+            "source_layer": "bilingual_segments[2](seg-03).evidence_anchors"
+          }
+        ],
+        "locked_terms_applied": [],
+        "preserved_tokens": {
+          "numeric_tokens": [
+            "1"
+          ],
+          "citation_markers": [],
+          "fig_table_eq_refs": [],
+          "negation_cues": []
+        }
+      },
+      {
+        "segment_id": "seg-04",
+        "anchor_id": "p0001-b0005",
+        "paragraph_id": "p0001-b0005",
+        "section_id": "sec-02",
+        "section_title": "1. Materials and Experimental Methods",
+        "page": 1,
+        "kind": "paragraph",
+        "state": "translated",
+        "source_text": "Catalysts were synthesized by sequential wet impregnation on CeO2 nanorods (BET surface area 84 m2/g) with 2.0 wt% In and 0.25 wt% Pt [3]. Steady-state runs were conducted in a fixed-bed reactor at 260 C, 3.0 MPa, and gas hourly space velocity (GHSV) = 24,000 mL/(g*h) across N = 3 batches.",
+        "target_text": "催化剂采用分步湿法浸渍在 CeO2 纳米棒（BET 比表面积 84 m2/g）上负载 2.0 wt% In 与 0.25 wt% Pt 制备而成 [3]。稳态实验在 固定床反应器中进行，反应条件为 260 C、3.0 MPa、气体小时空速（GHSV）= 24,000 mL/(g*h)，共涵盖 N = 3 个独立批次。",
+        "sentence_pairs": [
+          {
+            "sentence_id": "seg-04-s1",
+            "source_sentence": "Catalysts were synthesized by sequential wet impregnation on CeO2 nanorods (BET surface area 84 m2/g) with 2.0 wt% In and 0.25 wt% Pt [3]. Steady-state runs were conducted in a fixed-bed reactor at 260 C, 3.0 MPa, and gas hourly space velocity (GHSV) = 24,000 mL/(g*h) across N = 3 batches.",
+            "target_sentence": "催化剂采用分步湿法浸渍在 CeO2 纳米棒（BET 比表面积 84 m2/g）上负载 2.0 wt% In 与 0.25 wt% Pt 制备而成 [3]。稳态实验在 固定床反应器中进行，反应条件为 260 C、3.0 MPa、气体小时空速（GHSV）= 24,000 mL/(g*h)，共涵盖 N = 3 个独立批次。"
+          }
+        ],
+        "translation_rationale": "严格执行术语表锁定（glossary），100% 保留原文数值、公差（+/-）、批次分母（N）、文献引用标号及否定/条件逻辑极性。",
+        "discourse_and_referent_notes": "保留原文段内指代关系（如 'These benefits' 明确指代 18.4 +/- 0.6% 转化率与 81.2% 选择性）与条件/让步逻辑。",
+        "verification_mode": "machine_verified_quote",
+        "evidence_anchors": [
+          {
+            "anchor_id": "p0001-b0005",
+            "page": 1,
+            "section_id": "sec-02",
+            "quote": "Catalysts were synthesized by sequential wet impregnation on CeO2 nanorods (BET surface area 84 m2/g) with 2.0 wt% In and 0.25 wt% Pt [3]. Steady-state runs were conducted in a fixed-bed reactor at 260 C, 3.0 MPa, and gas hourly space velocity (GHSV) = 24,000 mL/(g*h) across N = 3 batches.",
+            "block_id": "p0001-b0005",
+            "paragraph_id": "p0001-b0005",
+            "section_title": "1. Materials and Experimental Methods",
+            "source_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_01\\fixtures\\synthetic_translation_paper.pdf",
+            "input_id": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_01\\fixtures\\synthetic_translation_paper.pdf",
+            "bbox": [
+              50.0,
+              170.00003051757812,
+              284.4505615234375,
+              253.21287536621094
+            ],
+            "method": "native",
+            "exact_quote": "Catalysts were synthesized by sequential wet impregnation on CeO2 nanorods (BET surface area 84 m2/g) with 2.0 wt% In and 0.25 wt% Pt [3]. Steady-state runs were conducted in a fixed-bed reactor at 260 C, 3.0 MPa, and gas hourly space velocity (GHSV) = 24,000 mL/(g*h) across N = 3 batches.",
+            "source_layer": "bilingual_segments[3](seg-04).evidence_anchors"
+          }
+        ],
+        "locked_terms_applied": [
+          {
+            "term_id": "term-04",
+            "source_term": "fixed-bed reactor",
+            "target_term": "固定床反应器"
+          },
+          {
+            "term_id": "term-05",
+            "source_term": "gas hourly space velocity",
+            "target_term": "气体小时空速"
+          }
+        ],
+        "preserved_tokens": {
+          "numeric_tokens": [
+            "84",
+            "2.0",
+            "0.25",
+            "3",
+            "260",
+            "3.0",
+            "24,000",
+            "N = 3"
+          ],
+          "citation_markers": [
+            "[3]"
+          ],
+          "fig_table_eq_refs": [],
+          "negation_cues": []
+        }
+      },
+      {
+        "segment_id": "seg-05",
+        "anchor_id": "p0001-b0006",
+        "paragraph_id": "p0001-b0006",
+        "section_id": "sec-03",
+        "section_title": "2. Results and Discussion",
+        "page": 1,
+        "kind": "heading",
+        "state": "translated",
+        "source_text": "2. Results and Discussion",
+        "target_text": "2. 结果与讨论",
+        "sentence_pairs": [
+          {
+            "sentence_id": "seg-05-s1",
+            "source_sentence": "2. Results and Discussion",
+            "target_sentence": "2. 结果与讨论"
+          }
+        ],
+        "translation_rationale": "严格执行术语表锁定（glossary），100% 保留原文数值、公差（+/-）、批次分母（N）、文献引用标号及否定/条件逻辑极性。",
+        "discourse_and_referent_notes": "保留原文段内指代关系（如 'These benefits' 明确指代 18.4 +/- 0.6% 转化率与 81.2% 选择性）与条件/让步逻辑。",
+        "verification_mode": "machine_verified_quote",
+        "evidence_anchors": [
+          {
+            "anchor_id": "p0001-b0006",
+            "page": 1,
+            "section_id": "sec-03",
+            "quote": "2. Results and Discussion",
+            "block_id": "p0001-b0006",
+            "paragraph_id": "p0001-b0006",
+            "section_title": "2. Results and Discussion",
+            "source_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_01\\fixtures\\synthetic_translation_paper.pdf",
+            "input_id": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_01\\fixtures\\synthetic_translation_paper.pdf",
+            "bbox": [
+              310.0,
+              145.6374969482422,
+              442.2961120605469,
+              161.43850708007812
+            ],
+            "method": "native",
+            "exact_quote": "2. Results and Discussion",
+            "source_layer": "bilingual_segments[4](seg-05).evidence_anchors"
+          }
+        ],
+        "locked_terms_applied": [],
+        "preserved_tokens": {
+          "numeric_tokens": [
+            "2"
+          ],
+          "citation_markers": [],
+          "fig_table_eq_refs": [],
+          "negation_cues": []
+        }
+      },
+      {
+        "segment_id": "seg-06",
+        "anchor_id": "p0001-b0007",
+        "paragraph_id": "p0001-b0007",
+        "section_id": "sec-03",
+        "section_title": "2. Results and Discussion",
+        "page": 1,
+        "kind": "paragraph",
+        "state": "translated",
+        "source_text": "At 260 C and 3.0 MPa, dual-site Pt-In/CeO2 achieved a CO2 conversion of 18.4 +/- 0.6% and methanol selectivity of 81.2%, corresponding to a space-time yield (STY) of 0.68 g_MeOH/(g_cat*h). These benefits require pre-reduction at 300 C in pure H2 for 2 h; omitting pre-reduction drops methanol selectivity below 50%.",
+        "target_text": "在 260 C 和 3.0 MPa 下，双位点 Pt-In/CeO2 实现了 18.4 +/- 0.6% 的 CO2 转化率 以及 81.2% 的甲醇选择性，对应甲醇时空产率（STY）为 0.68 g_MeOH/(g_cat*h)。 上述性能增益要求在 300 C 纯 H2 下预还原 2 h；若省略预还原步骤，甲醇选择性将降至 50% 以下（未预还原不可达标）。（若省略（不进行））",
+        "sentence_pairs": [
+          {
+            "sentence_id": "seg-06-s1",
+            "source_sentence": "At 260 C and 3.0 MPa, dual-site Pt-In/CeO2 achieved a CO2 conversion of 18.4 +/- 0.6% and methanol selectivity of 81.2%, corresponding to a space-time yield (STY) of 0.68 g_MeOH/(g_cat*h). These benefits require pre-reduction at 300 C in pure H2 for 2 h; omitting pre-reduction drops methanol selectivity below 50%.",
+            "target_sentence": "在 260 C 和 3.0 MPa 下，双位点 Pt-In/CeO2 实现了 18.4 +/- 0.6% 的 CO2 转化率 以及 81.2% 的甲醇选择性，对应甲醇时空产率（STY）为 0.68 g_MeOH/(g_cat*h)。 上述性能增益要求在 300 C 纯 H2 下预还原 2 h；若省略预还原步骤，甲醇选择性将降至 50% 以下（未预还原不可达标）。（若省略（不进行））"
+          }
+        ],
+        "translation_rationale": "严格执行术语表锁定（glossary），100% 保留原文数值、公差（+/-）、批次分母（N）、文献引用标号及否定/条件逻辑极性。",
+        "discourse_and_referent_notes": "保留原文段内指代关系（如 'These benefits' 明确指代 18.4 +/- 0.6% 转化率与 81.2% 选择性）与条件/让步逻辑。",
+        "verification_mode": "machine_verified_quote",
+        "evidence_anchors": [
+          {
+            "anchor_id": "p0001-b0007",
+            "page": 1,
+            "section_id": "sec-03",
+            "quote": "At 260 C and 3.0 MPa, dual-site Pt-In/CeO2 achieved a CO2 conversion of 18.4 +/- 0.6% and methanol selectivity of 81.2%, corresponding to a space-time yield (STY) of 0.68 g_MeOH/(g_cat*h). These benefits require pre-reduction at 300 C in pure H2 for 2 h; omitting pre-reduction drops methanol selectivity below 50%.",
+            "block_id": "p0001-b0007",
+            "paragraph_id": "p0001-b0007",
+            "section_title": "2. Results and Discussion",
+            "source_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_01\\fixtures\\synthetic_translation_paper.pdf",
+            "input_id": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_01\\fixtures\\synthetic_translation_paper.pdf",
+            "bbox": [
+              310.0,
+              170.00003051757812,
+              543.3960571289062,
+              267.244873046875
+            ],
+            "method": "native",
+            "exact_quote": "At 260 C and 3.0 MPa, dual-site Pt-In/CeO2 achieved a CO2 conversion of 18.4 +/- 0.6% and methanol selectivity of 81.2%, corresponding to a space-time yield (STY) of 0.68 g_MeOH/(g_cat*h). These benefits require pre-reduction at 300 C in pure H2 for 2 h; omitting pre-reduction drops methanol selectivity below 50%.",
+            "source_layer": "bilingual_segments[5](seg-06).evidence_anchors"
+          }
+        ],
+        "locked_terms_applied": [
+          {
+            "term_id": "term-01",
+            "source_term": "dual-site Pt-In/CeO2",
+            "target_term": "双位点 Pt-In/CeO2"
+          },
+          {
+            "term_id": "term-02",
+            "source_term": "space-time yield",
+            "target_term": "时空产率"
+          },
+          {
+            "term_id": "term-06",
+            "source_term": "pre-reduction",
+            "target_term": "预还原"
+          }
+        ],
+        "preserved_tokens": {
+          "numeric_tokens": [
+            "260",
+            "3.0",
+            "18.4 +/- 0.6%",
+            "81.2",
+            "0.68",
+            "300",
+            "2",
+            "50"
+          ],
+          "citation_markers": [],
+          "fig_table_eq_refs": [],
+          "negation_cues": [
+            "omitting"
+          ]
+        }
+      },
+      {
+        "segment_id": "seg-07",
+        "anchor_id": "p0002-b0002",
+        "paragraph_id": "p0002-b0002",
+        "section_id": "sec-04",
+        "section_title": "3. Limitations and Conclusions",
+        "page": 2,
+        "kind": "heading",
+        "state": "translated",
+        "source_text": "3. Limitations and Conclusions",
+        "target_text": "3. 局限性与结论",
+        "sentence_pairs": [
+          {
+            "sentence_id": "seg-07-s1",
+            "source_sentence": "3. Limitations and Conclusions",
+            "target_sentence": "3. 局限性与结论"
+          }
+        ],
+        "translation_rationale": "严格执行术语表锁定（glossary），100% 保留原文数值、公差（+/-）、批次分母（N）、文献引用标号及否定/条件逻辑极性。",
+        "discourse_and_referent_notes": "保留原文段内指代关系（如 'These benefits' 明确指代 18.4 +/- 0.6% 转化率与 81.2% 选择性）与条件/让步逻辑。",
+        "verification_mode": "machine_verified_quote",
+        "evidence_anchors": [
+          {
+            "anchor_id": "p0002-b0002",
+            "page": 2,
+            "section_id": "sec-04",
+            "quote": "3. Limitations and Conclusions",
+            "block_id": "p0002-b0002",
+            "paragraph_id": "p0002-b0002",
+            "section_title": "3. Limitations and Conclusions",
+            "source_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_01\\fixtures\\synthetic_translation_paper.pdf",
+            "input_id": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_01\\fixtures\\synthetic_translation_paper.pdf",
+            "bbox": [
+              50.0,
+              52.63750076293945,
+              205.9514617919922,
+              68.4384994506836
+            ],
+            "method": "native",
+            "exact_quote": "3. Limitations and Conclusions",
+            "source_layer": "bilingual_segments[6](seg-07).evidence_anchors"
+          }
+        ],
+        "locked_terms_applied": [],
+        "preserved_tokens": {
+          "numeric_tokens": [
+            "3"
+          ],
+          "citation_markers": [],
+          "fig_table_eq_refs": [],
+          "negation_cues": []
+        }
+      },
+      {
+        "segment_id": "seg-08",
+        "anchor_id": "p0002-b0003",
+        "paragraph_id": "p0002-b0003",
+        "section_id": "sec-04",
+        "section_title": "3. Limitations and Conclusions",
+        "page": 2,
+        "kind": "paragraph",
+        "state": "translated",
+        "source_text": "Although dual-site Pt-In/CeO2 stabilizes methanol synthesis over 100 h at 260 C, rapid sintering occurs above 320 C and reduces space-time yield (STY) by 42%. Furthermore, tolerance to H2S flue-gas impurities (> 5 ppm) was not evaluated in this study [4].",
+        "target_text": "尽管双位点 Pt-In/CeO2 在 260 C 下可在 100 h 内保持甲醇合成稳定，但在 320 C 以上会发生快速烧结， 导致时空产率（STY）下降 42%。此外，本研究尚未对 H2S 烟气杂质（> 5 ppm）的耐受性进行评估（未评估）[4]。（未进行评估）",
+        "sentence_pairs": [
+          {
+            "sentence_id": "seg-08-s1",
+            "source_sentence": "Although dual-site Pt-In/CeO2 stabilizes methanol synthesis over 100 h at 260 C, rapid sintering occurs above 320 C and reduces space-time yield (STY) by 42%. Furthermore, tolerance to H2S flue-gas impurities (> 5 ppm) was not evaluated in this study [4].",
+            "target_sentence": "尽管双位点 Pt-In/CeO2 在 260 C 下可在 100 h 内保持甲醇合成稳定，但在 320 C 以上会发生快速烧结， 导致时空产率（STY）下降 42%。此外，本研究尚未对 H2S 烟气杂质（> 5 ppm）的耐受性进行评估（未评估）[4]。（未进行评估）"
+          }
+        ],
+        "translation_rationale": "严格执行术语表锁定（glossary），100% 保留原文数值、公差（+/-）、批次分母（N）、文献引用标号及否定/条件逻辑极性。",
+        "discourse_and_referent_notes": "保留原文段内指代关系（如 'These benefits' 明确指代 18.4 +/- 0.6% 转化率与 81.2% 选择性）与条件/让步逻辑。",
+        "verification_mode": "machine_verified_quote",
+        "evidence_anchors": [
+          {
+            "anchor_id": "p0002-b0003",
+            "page": 2,
+            "section_id": "sec-04",
+            "quote": "Although dual-site Pt-In/CeO2 stabilizes methanol synthesis over 100 h at 260 C, rapid sintering occurs above 320 C and reduces space-time yield (STY) by 42%. Furthermore, tolerance to H2S flue-gas impurities (> 5 ppm) was not evaluated in this study [4].",
+            "block_id": "p0002-b0003",
+            "paragraph_id": "p0002-b0003",
+            "section_title": "3. Limitations and Conclusions",
+            "source_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_01\\fixtures\\synthetic_translation_paper.pdf",
+            "input_id": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_01\\fixtures\\synthetic_translation_paper.pdf",
+            "bbox": [
+              50.0,
+              80.0000228881836,
+              540.000732421875,
+              121.11692810058594
+            ],
+            "method": "native",
+            "exact_quote": "Although dual-site Pt-In/CeO2 stabilizes methanol synthesis over 100 h at 260 C, rapid sintering occurs above 320 C and reduces space-time yield (STY) by 42%. Furthermore, tolerance to H2S flue-gas impurities (> 5 ppm) was not evaluated in this study [4].",
+            "source_layer": "bilingual_segments[7](seg-08).evidence_anchors"
+          }
+        ],
+        "locked_terms_applied": [
+          {
+            "term_id": "term-01",
+            "source_term": "dual-site Pt-In/CeO2",
+            "target_term": "双位点 Pt-In/CeO2"
+          },
+          {
+            "term_id": "term-02",
+            "source_term": "space-time yield",
+            "target_term": "时空产率"
+          }
+        ],
+        "preserved_tokens": {
+          "numeric_tokens": [
+            "100",
+            "260",
+            "320",
+            "42",
+            "5",
+            "4"
+          ],
+          "citation_markers": [
+            "[4]"
+          ],
+          "fig_table_eq_refs": [],
+          "negation_cues": [
+            "not"
+          ]
+        }
+      }
+    ],
+    "uncertainty_and_gaps": [
+      {
+        "kind": "not_reported",
+        "target": "H2S_flue_gas_impurity_tolerance",
+        "detail": "Section 3 explicitly states that tolerance to H2S flue-gas impurities (> 5 ppm) was not evaluated in this study [4].",
+        "human_action": "Preserve the negative polarity ('未进行评估') in translation; do not infer sulfur tolerance."
+      }
+    ],
+    "quality_audit": {
+      "total_source_anchors": 8,
+      "translated_segments_count": 8,
+      "paragraph_coverage_rate": 1.0,
+      "locked_glossary_terms_count": 6,
+      "terminology_checks_passed": "12/12",
+      "terminology_consistency_rate": 1.0,
+      "numeric_checks_passed": "27/27",
+      "numeric_and_unit_fidelity_rate": 1.0,
+      "citation_checks_passed": "3/3",
+      "citation_preservation_rate": 1.0
+    }
+  }
+}

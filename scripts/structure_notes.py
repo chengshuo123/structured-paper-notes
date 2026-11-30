@@ -850,6 +850,106 @@ def render_dump_sections_md(dump_obj: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def extract_initial_verbatim_quote(text: str, max_chars: int = 160) -> str:
+    """Extract a clean verbatim substring from an anchor's text without cutting words or numbers."""
+    raw = normalize_ws(text)
+    if not raw:
+        return ""
+    if len(raw) <= max_chars:
+        return raw
+    # Prefer a sentence boundary if one falls between 30 and max_chars characters
+    for sep in (". ", "; "):
+        pos = raw.find(sep, 30, max_chars)
+        if pos != -1:
+            return raw[: pos + 1].strip()
+    cut = raw.rfind(" ", 30, max_chars)
+    if cut == -1:
+        cut = max_chars
+    return raw[:cut].rstrip(" ,;:")
+
+
+def build_notes_draft_from_scaffold(scaffold: dict[str, Any]) -> dict[str, Any]:
+    """Generate a prefilled structured_notes.json draft carrying exact case_id, paper_metadata,
+    the 6 paper_card slots, and section_notes pre-aligned to scaffold.section_outline."""
+    anchor_map: dict[str, dict[str, Any]] = {
+        str(a["anchor_id"]): a
+        for a in (scaffold.get("anchors") or [])
+        if isinstance(a, dict) and a.get("anchor_id")
+    }
+    outline = [s for s in (scaffold.get("section_outline") or []) if isinstance(s, dict)]
+    section_notes: list[dict[str, Any]] = []
+
+    for sec in outline:
+        sid = str(sec.get("section_id") or "")
+        stitle = str(sec.get("title") or "")
+        sec_anchors = [
+            anchor_map[str(aid)]
+            for aid in (sec.get("anchor_ids") or [])
+            if str(aid) in anchor_map
+        ]
+        if not sec_anchors:
+            continue
+        # Skip front-matter sec-00 when real sections follow and sec-00 only holds short title/front matter
+        if sid == "sec-00" and len(outline) > 1:
+            body_chars = sum(
+                len(str(a.get("text") or ""))
+                for a in sec_anchors
+                if a.get("kind") not in {"heading", "title"}
+            )
+            if body_chars < 120:
+                continue
+
+        chosen = next(
+            (a for a in sec_anchors if a.get("kind") not in {"heading", "title"} and normalize_ws(str(a.get("text") or ""))),
+            sec_anchors[0],
+        )
+        quote = extract_initial_verbatim_quote(str(chosen.get("text") or ""))
+        ev_list = (
+            [
+                {
+                    "anchor_id": chosen["anchor_id"],
+                    "page": chosen.get("page"),
+                    "section_id": sid,
+                    "quote": quote,
+                }
+            ]
+            if quote
+            else []
+        )
+        section_notes.append(
+            {
+                "section_id": sid,
+                "section_title": stitle,
+                "argument_role": "",
+                "purpose": "",
+                "methods_and_conditions": "",
+                "findings": "",
+                "limitations_or_open_issues": "",
+                "evidence_anchors": ev_list,
+            }
+        )
+
+    src_status = str(scaffold.get("source_status") or "success")
+    run_status = src_status if src_status in ALLOWED_RUN_STATUSES else "success"
+    return {
+        "case_id": scaffold.get("case_id"),
+        "status": run_status,
+        "paper_metadata": dict(scaffold.get("paper_metadata") or {}),
+        "paper_card": {
+            slot: {
+                "state": "not_reported",
+                "summary": "",
+                "conditions_or_scope": "",
+                "evidence_anchors": [],
+            }
+            for slot in CARD_REQUIRED_SLOTS
+        },
+        "section_notes": section_notes,
+        "knowledge_points": [],
+        "uncertainty_and_gaps": [],
+    }
+
+
 def verify_quote_in_anchor(quote: str, anchor_text: str) -> bool:
     q = normalize_math_and_ws(quote)
     a = normalize_math_and_ws(anchor_text)
@@ -1373,9 +1473,20 @@ def validate_notes(
                 claim_text=f"{sec.get('findings', '')} {sec.get('methods_and_conditions', '')}",
             )
         if observed_indices != sorted(observed_indices):
-            errors.append(
-                "section_notes order does not follow the paper's original section order in scaffold.section_outline"
-            )
+            if allow_auto_repair:
+                order_lookup = {sid: i for i, sid in enumerate(section_ids_in_scaffold)}
+                sec_notes.sort(
+                    key=lambda item: order_lookup.get(str(item.get("section_id") or ""), len(section_ids_in_scaffold))
+                    if isinstance(item, dict)
+                    else len(section_ids_in_scaffold)
+                )
+                repairs_applied.append(
+                    "section_notes: reordered sections to match scaffold.section_outline"
+                )
+            else:
+                errors.append(
+                    "section_notes order does not follow the paper's original section order in scaffold.section_outline"
+                )
 
     # 3. Check knowledge_points & deduplication
     kps = notes.get("knowledge_points")
@@ -1586,6 +1697,94 @@ def synthesize_executive_summary(notes: dict[str, Any]) -> str:
     return " | ".join(parts)
 
 
+def format_card_slot_text(card: dict[str, Any], slot_key: str) -> str:
+    slot_obj = card.get(slot_key, {}) if isinstance(card.get(slot_key), dict) else {}
+    s = normalize_ws(str(slot_obj.get("summary") or ""))
+    c = normalize_ws(str(slot_obj.get("conditions_or_scope") or ""))
+    if s and c and c.casefold() not in s.casefold():
+        return f"{s} [Scope/Condition: {c}]"
+    return s or c
+
+
+def resolve_top_level_contract_field(
+    key_name: str,
+    prop_schema: Any,
+    notes: dict[str, Any],
+    alias_map: dict[str, Any],
+    card: dict[str, Any],
+    all_evidence: list[dict[str, Any]],
+    exec_summary: str,
+) -> Any:
+    """Resolve top-level output_contract keys using exact alias lookup first, then keyword-aware
+    semantic matching without adding extra keys to child schemas."""
+    if key_name in notes and notes[key_name] not in (None, "", [], {}):
+        return notes[key_name]
+    if key_name in alias_map:
+        return alias_map[key_name]
+    k_norm = key_name.strip().casefold()
+    if k_norm in alias_map:
+        return alias_map[k_norm]
+
+    expected_t = None
+    if isinstance(prop_schema, dict):
+        raw_t = prop_schema.get("type")
+        if isinstance(raw_t, list):
+            expected_t = next((x for x in raw_t if x != "null"), raw_t[0] if raw_t else None)
+        elif isinstance(raw_t, str):
+            expected_t = raw_t
+
+    meta = notes.get("paper_metadata", {}) if isinstance(notes.get("paper_metadata"), dict) else {}
+
+    def slot_val(slot_key: str) -> Any:
+        slot_obj = card.get(slot_key, {}) if isinstance(card.get(slot_key), dict) else {}
+        if expected_t == "object":
+            return slot_obj
+        if expected_t == "array":
+            return slot_obj.get("evidence_anchors", [])
+        return format_card_slot_text(card, slot_key)
+
+    if any(tok in k_norm for tok in ("meta", "biblio", "paper_info", "doc_info", "source_info", "provenance")):
+        return meta
+    if k_norm in {"title", "paper_title", "document_title", "article_title"}:
+        return meta.get("title") or ""
+    if k_norm in {"doi", "paper_doi"}:
+        return meta.get("doi") or ""
+    if "author" in k_norm:
+        return meta.get("authors", [])
+    if any(tok in k_norm for tok in ("card", "six_slot", "standardized_slot")):
+        return card
+    if any(tok in k_norm for tok in ("question", "problem", "objective", "aim", "goal", "hypothesis", "motivation")):
+        return slot_val("research_question")
+    if any(tok in k_norm for tok in ("data", "material", "dataset", "sample", "cohort", "corpus", "denominator")):
+        return slot_val("data_and_materials")
+    if any(tok in k_norm for tok in ("method", "protocol", "setup", "experiment", "baseline", "procedure")):
+        return slot_val("methodology_and_conditions")
+    if any(tok in k_norm for tok in ("finding", "result", "conclusion", "contribution", "outcome", "takeaway", "metric", "performance")):
+        return slot_val("key_findings")
+    if any(tok in k_norm for tok in ("premise", "assumption", "prerequisite", "regime", "condition", "scope")):
+        return slot_val("premises_and_assumptions")
+    if any(tok in k_norm for tok in ("limit", "caveat", "weakness", "drawback", "shortcoming", "boundary", "future_work", "open_issue")):
+        return slot_val("limitations_and_scope")
+    if any(tok in k_norm for tok in ("section", "chapter", "outline", "progression", "flow", "structure")):
+        return notes.get("section_notes", [])
+    if any(tok in k_norm for tok in ("knowledge", "concept", "term", "entity", "entities", "variable", "glossary", "point", "claim", "kp", "acronym")):
+        return notes.get("knowledge_points", [])
+    if any(tok in k_norm for tok in ("evidence", "anchor", "quote", "citation", "source", "locator", "grounding", "reference", "support")):
+        return all_evidence
+    if any(tok in k_norm for tok in ("uncertain", "gap", "missing", "unreported", "conflict", "discrepanc", "audit", "human_confirm", "warning")):
+        return notes.get("uncertainty_and_gaps", [])
+    if any(tok in k_norm for tok in ("summary", "abstract", "overview", "synthesis", "digest", "report", "response", "answer", "note")):
+        if expected_t == "array":
+            return notes.get("section_notes", [])
+        if expected_t == "object":
+            return card
+        return exec_summary
+
+    if key_name in notes:
+        return notes[key_name]
+    return default_value_for_schema(prop_schema if isinstance(prop_schema, dict) else {}, key_name)
+
+
 def compile_to_contract(notes: dict[str, Any], case_obj: dict[str, Any]) -> dict[str, Any]:
     case_id = case_obj.get("case_id")
     contract = case_obj.get("output_contract")
@@ -1614,22 +1813,26 @@ def compile_to_contract(notes: dict[str, Any], case_obj: dict[str, Any]) -> dict
         "uncertainty": notes.get("uncertainty_and_gaps", []),
         "uncertainties": notes.get("uncertainty_and_gaps", []),
         "gaps": notes.get("uncertainty_and_gaps", []),
-        "limitations": card.get("limitations_and_scope", {}).get("summary", ""),
-        "research_question": card.get("research_question", {}).get("summary", ""),
-        "data_and_materials": card.get("data_and_materials", {}).get("summary", ""),
-        "dataset": card.get("data_and_materials", {}).get("summary", ""),
-        "methodology_and_conditions": card.get("methodology_and_conditions", {}).get("summary", ""),
-        "methods": card.get("methodology_and_conditions", {}).get("summary", ""),
-        "methodology": card.get("methodology_and_conditions", {}).get("summary", ""),
-        "key_findings": card.get("key_findings", {}).get("summary", ""),
-        "findings": card.get("key_findings", {}).get("summary", ""),
-        "results": card.get("key_findings", {}).get("summary", ""),
-        "premises_and_assumptions": card.get("premises_and_assumptions", {}).get("summary", ""),
-        "conditions": card.get("premises_and_assumptions", {}).get("summary", ""),
+        "limitations": format_card_slot_text(card, "limitations_and_scope"),
+        "limitations_and_scope": format_card_slot_text(card, "limitations_and_scope"),
+        "research_question": format_card_slot_text(card, "research_question"),
+        "data_and_materials": format_card_slot_text(card, "data_and_materials"),
+        "dataset": format_card_slot_text(card, "data_and_materials"),
+        "methodology_and_conditions": format_card_slot_text(card, "methodology_and_conditions"),
+        "methods": format_card_slot_text(card, "methodology_and_conditions"),
+        "methodology": format_card_slot_text(card, "methodology_and_conditions"),
+        "key_findings": format_card_slot_text(card, "key_findings"),
+        "findings": format_card_slot_text(card, "key_findings"),
+        "results": format_card_slot_text(card, "key_findings"),
+        "premises_and_assumptions": format_card_slot_text(card, "premises_and_assumptions"),
+        "conditions": format_card_slot_text(card, "premises_and_assumptions"),
         "summary": exec_summary,
+        "paper_summary": exec_summary,
+        "executive_summary": exec_summary,
         "answer": exec_summary,
         "task_response": exec_summary,
         "notes": notes.get("section_notes", []),
+        "structured_notes": notes.get("section_notes", []),
         "evidence": all_evidence,
         "evidence_anchors": all_evidence,
         "sources": all_evidence,
@@ -1648,16 +1851,14 @@ def compile_to_contract(notes: dict[str, Any], case_obj: dict[str, Any]) -> dict
             for k, v in notes.items():
                 compiled[k] = v
         for k in target_keys:
-            if k in notes:
-                val = notes[k]
-            elif k in alias_map:
-                val = alias_map[k]
-            else:
-                val = default_value_for_schema(props.get(k, {}), k)
-
             prop_schema = props.get(k)
+            val = resolve_top_level_contract_field(
+                k, prop_schema, notes, alias_map, card, all_evidence, exec_summary
+            )
             if isinstance(prop_schema, dict):
                 expected_t = prop_schema.get("type")
+                if isinstance(expected_t, list):
+                    expected_t = next((x for x in expected_t if x != "null"), expected_t[0] if expected_t else None)
                 if expected_t == "string" and not isinstance(val, str):
                     val = json.dumps(val, ensure_ascii=False)
                 elif expected_t == "array" and not isinstance(val, list):
@@ -1679,11 +1880,15 @@ def compile_to_contract(notes: dict[str, Any], case_obj: dict[str, Any]) -> dict
     if isinstance(contract, list):
         for k in contract:
             if isinstance(k, str) and k not in compiled_generic:
-                compiled_generic[k] = alias_map.get(k)
+                compiled_generic[k] = resolve_top_level_contract_field(
+                    k, None, notes, alias_map, card, all_evidence, exec_summary
+                )
     elif isinstance(contract, dict) and isinstance(contract.get("required_fields"), list):
         for k in contract["required_fields"]:
             if isinstance(k, str) and k not in compiled_generic:
-                compiled_generic[k] = alias_map.get(k)
+                compiled_generic[k] = resolve_top_level_contract_field(
+                    k, None, notes, alias_map, card, all_evidence, exec_summary
+                )
     return compiled_generic
 
 
@@ -1710,6 +1915,11 @@ def main() -> int:
     p_scaf.add_argument("input", help="Path to input file")
     p_scaf.add_argument("--out", required=True, help="Output path for scaffold.json")
     p_scaf.add_argument("--case-id", default=None, help="Optional case_id to record in scaffold")
+    p_scaf.add_argument(
+        "--init-notes",
+        default=None,
+        help="Optional path to write a prefilled structured_notes.json draft with ordered section_notes skeleton",
+    )
 
     p_search = sub.add_parser("search", help="Lexical search across extracted source anchors")
     p_search.add_argument("scaffold", help="Path to scaffold.json")
@@ -1728,6 +1938,11 @@ def main() -> int:
     p_dump.add_argument("scaffold", help="Path to scaffold.json")
     p_dump.add_argument("--section", default=None, help="Optional comma-separated section_ids to filter (e.g., sec-01,sec-02)")
     p_dump.add_argument("--out-md", default=None, help="Optional path to write full section-by-section Markdown reading pack")
+    p_dump.add_argument(
+        "--init-notes",
+        default=None,
+        help="Optional path to write a prefilled structured_notes.json draft with ordered section_notes skeleton",
+    )
 
     p_val = sub.add_parser(
         "validate",
@@ -1765,10 +1980,13 @@ def main() -> int:
         if args.command == "scaffold":
             scaf = build_scaffold(args.input, case_id=args.case_id)
             write_json(args.out, scaf)
+            if args.init_notes:
+                write_json(args.init_notes, build_notes_draft_from_scaffold(scaf))
             emit(
                 {
                     "status": "ok",
                     "out": str(args.out),
+                    "init_notes": str(args.init_notes) if args.init_notes else None,
                     "source_status": scaf["source_status"],
                     "source_format": scaf["paper_metadata"]["source_format"],
                     "page_basis": scaf["paper_metadata"]["page_basis"],
@@ -1801,6 +2019,8 @@ def main() -> int:
         if args.command == "dump-sections":
             scaf = load_json(args.scaffold)
             dumped = dump_sections_for_reading(scaf, section_filter=args.section)
+            if args.init_notes:
+                write_json(args.init_notes, build_notes_draft_from_scaffold(scaf))
             if args.out_md:
                 md_pack = render_dump_sections_md(dumped)
                 out_p = Path(args.out_md)
@@ -1810,6 +2030,7 @@ def main() -> int:
                     {
                         "status": "ok",
                         "out_md": str(args.out_md),
+                        "init_notes": str(args.init_notes) if args.init_notes else None,
                         "total_sections_returned": dumped["total_sections_returned"],
                     }
                 )

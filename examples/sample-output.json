@@ -14,7 +14,7 @@
     "case_id": "synthetic-notes-example-01",
     "status": "success",
     "paper_metadata": {
-      "source_path": "C:\\Users\\sure1\\AppData\\Roaming\\CherryStudio\\Data\\Agents\\system\\2026-11-28\\3b183e36-04b4-47c6-a8bb-e95532511957\\tests_work\\fixtures\\synthetic_catalysis_paper.pdf",
+      "source_path": "synthetic_catalysis_paper.pdf",
       "source_sha256": "e6ece838d7ef4b3d255fe2f3ce7b61c75dda9022a063749a9f8da4d3b82d619c",
       "source_format": "pdf_parsed_json",
       "page_basis": "physical_pdf_page_1_based",

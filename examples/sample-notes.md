@@ -4,7 +4,7 @@
 
 - **Case ID**: `synthetic-notes-example-01`
 - **Status**: `success`
-- **Source Path**: `C:\Users\sure1\AppData\Roaming\CherryStudio\Data\Agents\system\2026-11-28\3b183e36-04b4-47c6-a8bb-e95532511957\tests_work\fixtures\synthetic_catalysis_paper.pdf`
+- **Source Path**: `synthetic_catalysis_paper.pdf`
 - **Source Format & Page Basis**: `pdf_parsed_json` (`physical_pdf_page_1_based`)
 - **Source SHA-256**: `e6ece838d7ef4b3d255fe2f3ce7b61c75dda9022a063749a9f8da4d3b82d619c`
 - **Validation Summary**: `valid=True`, `verified_evidence_refs=14`, `errors=0`, `warnings=1`

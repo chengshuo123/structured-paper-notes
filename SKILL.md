@@ -66,15 +66,17 @@ python /skills/weekly-skill/scripts/structure_notes.py scaffold /app/work/parsed
 
 ## 3. Retrieve Evidence & Author the Structured Notes
 
-Use `dump-sections` to export the **full, untruncated text** of all sections and anchors grouped in original section order into `/app/work/sections_full.md` (or inspect specific sections with `--section sec-01,sec-02`), and use `search` / `anchor --context 1` for targeted lookups of variables, baselines, sample denominators (`N`), cross-page table continuations (`continuation_of`), or limitations:
+Use `dump-sections` to export the **full, untruncated text** of all sections and anchors grouped in original section order into `/app/work/sections_full.md` while simultaneously pre-generating a section-aligned draft `/app/work/structured_notes.json` (`--init-notes /app/work/structured_notes.json`), and use `search` / `anchor --context 1` for targeted lookups of variables, baselines, sample denominators (`N`), cross-page table continuations (`continuation_of`), or limitations:
 
 ```sh
-python /skills/weekly-skill/scripts/structure_notes.py dump-sections /app/work/scaffold.json --out-md /app/work/sections_full.md
+python /skills/weekly-skill/scripts/structure_notes.py dump-sections /app/work/scaffold.json \
+  --out-md /app/work/sections_full.md \
+  --init-notes /app/work/structured_notes.json
 python /skills/weekly-skill/scripts/structure_notes.py search /app/work/scaffold.json --query "limitation" --limit 12
 python /skills/weekly-skill/scripts/structure_notes.py anchor /app/work/scaffold.json --id p0001-b0007 --context 1
 ```
 
-Following `templates/note-template.json` and `references/note-schema.md`, author `/app/work/structured_notes.json` with:
+`--init-notes /app/work/structured_notes.json` automatically pre-fills `case_id`, `paper_metadata`, the 6 `paper_card` slots, and `section_notes` pre-ordered along `scaffold.section_outline` (with each section's `section_id`, `section_title`, and initial verbatim anchor). Following `templates/note-template.json` and `references/note-schema.md`, complete `/app/work/structured_notes.json` with:
 1. **`paper_card`**: All 6 mandatory slots (`research_question`, `data_and_materials`, `methodology_and_conditions`, `key_findings`, `premises_and_assumptions`, `limitations_and_scope`), each with `state`, `summary`, explicit `conditions_or_scope`, and `evidence_anchors`.
 2. **`section_notes`**: Ordered strictly along `scaffold.section_outline`, recording `section_id`, `section_title`, `argument_role`, `purpose`, `methods_and_conditions`, `findings`, `limitations_or_open_issues`, and `evidence_anchors`.
 3. **`knowledge_points`**: Atomic, deduplicated entries (`concept`, `variable`, `method`, `dataset`, `finding`, `limitation`) with unique `canonical_term`, `aliases`, `statement`, `condition_or_scope`, `verification_mode` (`machine_verified_quote` vs. `requires_human_confirmation`), and `evidence_anchors`.

@@ -934,6 +934,33 @@ def enrich_evidence_anchor_dict(
     return out
 
 
+def find_dehyphenated_verbatim_span(quote: str, anchor_text: str) -> str | None:
+    """If quote differs from anchor_text only by PDF line-break hyphenation (e.g., 'cata- lyst' or
+    'fixed- bed' vs 'catalyst' / 'fixed-bed') or minor whitespace around hyphens/slashes, return the
+    exact corresponding verbatim substring from anchor_text."""
+    q_raw = normalize_ws(quote)
+    a_raw = normalize_ws(anchor_text)
+    if not q_raw or not a_raw or len(q_raw) < 10:
+        return None
+    q_norm = normalize_math_and_ws(q_raw)
+    a_norm = normalize_math_and_ws(a_raw)
+    if q_norm in a_norm or q_norm.casefold() in a_norm.casefold():
+        return None
+    # Build a regex from q_norm tokens where each character or hyphen junction allows optional hyphen+space
+    tokens = [re.escape(tok) for tok in q_norm.split() if tok]
+    if len(tokens) < 2:
+        return None
+    # Allow optional soft-hyphen / line-break hyphen between adjacent tokens or inside hyphenated words
+    pat_str = r"[\s\-]*".join(tokens)
+    try:
+        m = re.search(pat_str, a_norm, flags=re.IGNORECASE)
+    except re.error:
+        return None
+    if m and (m.end() - m.start()) >= 8:
+        return a_raw[m.start() : m.end()]
+    return None
+
+
 def auto_repair_evidence_anchor(
     ev: dict[str, Any],
     anchor_index: dict[str, dict[str, Any]],
@@ -949,6 +976,11 @@ def auto_repair_evidence_anchor(
             ev["quote"] = expanded
             ev["exact_quote"] = expanded
             return src, f"Expanded ellipsis quote in {aid!r} to continuous verbatim substring"
+        dehyph = find_dehyphenated_verbatim_span(quote, src.get("text", ""))
+        if dehyph:
+            ev["quote"] = dehyph
+            ev["exact_quote"] = dehyph
+            return src, f"Aligned hyphenated/whitespace quote in {aid!r} to exact verbatim span"
         return src, None
     if not quote or len(quote) < 10:
         return src, None
@@ -966,6 +998,11 @@ def auto_repair_evidence_anchor(
         if expanded:
             ev["quote"] = expanded
             ev["exact_quote"] = expanded
+        else:
+            dehyph = find_dehyphenated_verbatim_span(quote, matched.get("text", ""))
+            if dehyph:
+                ev["quote"] = dehyph
+                ev["exact_quote"] = dehyph
         return matched, f"Auto-aligned anchor_id {old_aid!r} -> {new_aid!r} by unique verbatim quote match"
     return src, None
 
@@ -1393,8 +1430,18 @@ def validate_notes(
                 errors.append(f"{context_label}[{idx}]: anchor {aid} is missing a verbatim quote")
                 continue
             if not verify_quote_in_anchor(quote, src_anchor.get("text", "")):
+                candidate_aids = [
+                    str(c["anchor_id"])
+                    for c in anchor_index.values()
+                    if verify_quote_in_anchor(quote, c.get("text", ""))
+                ]
+                hint = (
+                    f" (found in anchor(s) {candidate_aids[:3]}; run validate --auto-repair or update anchor_id)"
+                    if candidate_aids
+                    else f" (anchor {aid} actual text: {normalize_ws(str(src_anchor.get('text', '')))[:140]!r})"
+                )
                 errors.append(
-                    f"{context_label}[{idx}]: quote {quote[:60]!r} not found verbatim in source anchor {aid}"
+                    f"{context_label}[{idx}]: quote {quote[:60]!r} not found verbatim in source anchor {aid}{hint}"
                 )
             else:
                 verified_refs += 1
@@ -2005,6 +2052,7 @@ def main() -> int:
             if args.scaffold and Path(args.scaffold).is_file():
                 scaf = load_json(args.scaffold)
                 validate_notes(scaf, notes, case_obj=None, allow_auto_repair=True)
+                write_json(args.notes, notes)
             case_obj = load_json(args.case)
             compiled = compile_to_contract(notes, case_obj)
             write_json(args.out, compiled)

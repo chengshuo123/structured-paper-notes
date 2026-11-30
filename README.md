@@ -36,10 +36,8 @@ python scripts/parse_pdf.py paper.pdf --out work/parsed --ocr auto --time-budget
 python scripts/structure_notes.py scaffold work/parsed/document.json \
   --out work/scaffold.json --case-id "synthetic-demo-01"
 
-# 3. Export the 100% untruncated section-by-section anchor pack and prefill the section-aligned notes draft
-python scripts/structure_notes.py dump-sections work/scaffold.json \
-  --out-md work/sections_full.md \
-  --init-notes work/structured_notes.json
+# 3. Export the 100% untruncated section-by-section anchor pack or search specific anchors
+python scripts/structure_notes.py dump-sections work/scaffold.json --out-md work/sections_full.md
 python scripts/structure_notes.py search work/scaffold.json --query "temperature" --limit 10
 python scripts/structure_notes.py anchor work/scaffold.json --id p0001-b0007 --context 1
 

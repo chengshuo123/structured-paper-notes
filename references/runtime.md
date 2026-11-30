@@ -20,9 +20,7 @@ Platform evaluation cases provide an `output_contract` inside `/input/case.json`
 
 2. **Full Section Reading, Authoring & Validation (`dump-sections` + `validate --auto-repair`)**:
    ```sh
-   python /skills/weekly-skill/scripts/structure_notes.py dump-sections /app/work/scaffold.json \
-     --out-md /app/work/sections_full.md \
-     --init-notes /app/work/structured_notes.json
+   python /skills/weekly-skill/scripts/structure_notes.py dump-sections /app/work/scaffold.json --out-md /app/work/sections_full.md
    python /skills/weekly-skill/scripts/structure_notes.py validate \
      --scaffold /app/work/scaffold.json \
      --notes /app/work/structured_notes.json \
@@ -32,7 +30,7 @@ Platform evaluation cases provide an `output_contract` inside `/input/case.json`
      --out-tsv /app/output/structured_notes.tsv \
      --report /app/output/validation_report.json
    ```
-   Read `/app/work/sections_full.md` to inspect 100% untruncated section anchors in original order, populate the pre-aligned `/app/work/structured_notes.json` draft using the canonical 3-layer structure (`paper_card`, `section_notes`, `knowledge_points`, `uncertainty_and_gaps`), and run `validate --auto-repair` to align any off-by-one `anchor_id`s, enrich all locator fields, and emit `/app/output/structured_notes.md` and `/app/output/structured_notes.tsv`.
+   Read `/app/work/sections_full.md` to inspect 100% untruncated section anchors in original order, author `/app/work/structured_notes.json` using the canonical 3-layer structure (`paper_card`, `section_notes`, `knowledge_points`, `uncertainty_and_gaps`), and run `validate --auto-repair` to align any off-by-one `anchor_id`s, enrich all locator fields, and emit `/app/output/structured_notes.md` and `/app/output/structured_notes.tsv`.
 
 3. **Contract Projection (`compile --scaffold`)**:
    ```sh

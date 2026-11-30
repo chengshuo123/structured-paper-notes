@@ -1,0 +1,58 @@
+{
+  "case_id": "synthetic-intro-related-example-01",
+  "synthetic_example_only": true,
+  "note": "Illustrative interface example only; not an official platform evaluation case or paper result.",
+  "task_summary": "Draft a publication-ready Introduction and Related Work section from a supplied 4-paper catalysis literature package and the current paper's experimental summary, grouping prior work into comparative technical routes, deriving concrete research gaps from cited limitations, mapping contributions 1-to-1 to experimental tables/metrics, and verifying closed-world citation provenance.",
+  "output_contract": {
+    "type": "object",
+    "required": [
+      "case_id",
+      "status",
+      "manuscript_text",
+      "research_background",
+      "related_work_taxonomy",
+      "research_gaps",
+      "contributions",
+      "citation_registry",
+      "uncertainty_and_gaps"
+    ],
+    "properties": {
+      "case_id": {
+        "type": "string",
+        "const": "synthetic-intro-related-example-01"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "success",
+          "partial",
+          "unreadable",
+          "missing_material",
+          "conflicting",
+          "error"
+        ]
+      },
+      "manuscript_text": {
+        "type": "object"
+      },
+      "research_background": {
+        "type": "object"
+      },
+      "related_work_taxonomy": {
+        "type": "array"
+      },
+      "research_gaps": {
+        "type": "array"
+      },
+      "contributions": {
+        "type": "array"
+      },
+      "citation_registry": {
+        "type": "array"
+      },
+      "uncertainty_and_gaps": {
+        "type": "array"
+      }
+    }
+  }
+}

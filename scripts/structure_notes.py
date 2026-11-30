@@ -851,20 +851,22 @@ def render_dump_sections_md(dump_obj: dict[str, Any]) -> str:
 
 
 def expand_ellipsis_quote_in_anchor(quote: str, anchor_text: str) -> str | None:
-    """If quote contains ellipsis ('...' or '…') bridging verbatim segments from the same
-    anchor_text in chronological order, return the continuous verbatim span from anchor_text."""
+    """If quote contains ellipsis ('...', '…', '[...]') bridging verbatim segments from the same
+    anchor_text in chronological order (or leading/trailing ellipsis), return the continuous
+    verbatim span from anchor_text."""
     q_raw = normalize_ws(quote)
     a_raw = normalize_ws(anchor_text)
     if not q_raw or not a_raw:
         return None
     if "..." not in q_raw and "…" not in q_raw:
         return None
+    ellipsis_pat = r"\s*(?:\[\s*(?:\.{3,}|…+)\s*\]|\(\s*(?:\.{3,}|…+)\s*\)|\.{3,}|…+)\s*"
     parts = [
         p.strip(" ,;:")
-        for p in re.split(r"\s*(?:\.{3,}|…+)\s*", q_raw)
+        for p in re.split(ellipsis_pat, q_raw)
         if len(p.strip(" ,;:")) >= 6
     ]
-    if len(parts) < 2:
+    if not parts:
         return None
     a_norm = normalize_math_and_ws(a_raw).casefold()
     pos = 0
@@ -1306,6 +1308,28 @@ def validate_notes(
                     errors.append(f"result.{req}: required field missing from required_fields")
 
     status = notes.get("status")
+    if status not in ALLOWED_RUN_STATUSES and allow_auto_repair:
+        s_fold = str(status or "").strip().casefold()
+        status_map = {
+            "ok": "success",
+            "completed": "success",
+            "complete": "success",
+            "done": "success",
+            "valid": "success",
+            "reported": "success",
+            "incomplete": "partial",
+            "pending": "partial",
+            "in_progress": "partial",
+            "missing": "missing_material",
+            "conflict": "conflicting",
+            "failed": "error",
+            "fail": "error",
+        }
+        mapped_status = status_map.get(s_fold, "success" if s_fold in ALLOWED_RUN_STATUSES else None)
+        if mapped_status in ALLOWED_RUN_STATUSES:
+            notes["status"] = mapped_status
+            status = mapped_status
+            repairs_applied.append(f"Normalized notes.status to {mapped_status!r}")
     if status not in ALLOWED_RUN_STATUSES:
         errors.append(
             f"notes.status must be one of {ALLOWED_RUN_STATUSES}; got {status!r}"
@@ -1393,12 +1417,47 @@ def validate_notes(
                 continue
             entry = card[slot]
             state = entry.get("state")
+            summary = normalize_ws(str(entry.get("summary") or ""))
+            cond = normalize_ws(str(entry.get("conditions_or_scope") or ""))
+            if allow_auto_repair:
+                st_fold = str(state or "").strip().casefold()
+                state_map = {
+                    "ok": "reported",
+                    "present": "reported",
+                    "found": "reported",
+                    "complete": "reported",
+                    "unreported": "not_reported",
+                    "not_mentioned": "not_reported",
+                    "not mentioned": "not_reported",
+                    "not_stated": "not_reported",
+                    "none": "not_reported",
+                    "n/a": "not_reported",
+                    "na": "not_reported",
+                    "unknown": "not_reported",
+                    "missing": "missing_material",
+                    "conflict": "conflicting",
+                }
+                if state not in ALLOWED_SLOT_STATES and st_fold in state_map:
+                    entry["state"] = state_map[st_fold]
+                    state = entry["state"]
+                    repairs_applied.append(f"paper_card.{slot}: normalized state to {state!r}")
+                elif state not in ALLOWED_SLOT_STATES and st_fold in ALLOWED_SLOT_STATES:
+                    entry["state"] = st_fold
+                    state = st_fold
+                if state == "reported" and not (entry.get("evidence_anchors") or []):
+                    if not summary or any(
+                        kw in summary.casefold()
+                        for kw in ("not reported", "not mentioned", "not stated", "not evaluated", "unreported", "未报告", "未提及")
+                    ):
+                        entry["state"] = "not_reported"
+                        state = "not_reported"
+                        repairs_applied.append(
+                            f"paper_card.{slot}: adjusted state from 'reported' (with 0 anchors) to 'not_reported'"
+                        )
             if state not in ALLOWED_SLOT_STATES:
                 errors.append(
                     f"paper_card.{slot}.state must be in {ALLOWED_SLOT_STATES}; got {state!r}"
                 )
-            summary = normalize_ws(str(entry.get("summary") or ""))
-            cond = normalize_ws(str(entry.get("conditions_or_scope") or ""))
             if state in {"reported", "conflicting"} and not summary:
                 errors.append(f"paper_card.{slot}: state={state} requires a non-empty summary")
             check_evidence_list(
@@ -1464,21 +1523,40 @@ def validate_notes(
                 errors.append(f"knowledge_points[{idx}]({kid}): canonical_term is empty")
             else:
                 if cterm in seen_terms:
-                    errors.append(
-                        f"knowledge_points[{idx}]({kid}): duplicate canonical_term or alias {term!r} "
-                        f"(already claimed by {seen_terms[cterm]})"
-                    )
+                    if allow_auto_repair:
+                        disambig_term = f"{term} ({kp.get('category') or kid})"
+                        kp["canonical_term"] = disambig_term
+                        cterm = canonical_term(disambig_term)
+                        seen_terms[cterm] = kid
+                        repairs_applied.append(
+                            f"knowledge_points[{idx}]({kid}): disambiguated duplicate canonical_term {term!r} -> {disambig_term!r}"
+                        )
+                    else:
+                        errors.append(
+                            f"knowledge_points[{idx}]({kid}): duplicate canonical_term or alias {term!r} "
+                            f"(already claimed by {seen_terms[cterm]})"
+                        )
                 else:
                     seen_terms[cterm] = kid
-            for alias in kp.get("aliases", []) or []:
+            raw_aliases = kp.get("aliases", []) or []
+            kept_aliases: list[Any] = []
+            for alias in raw_aliases:
                 calias = canonical_term(str(alias))
                 if calias:
                     if calias in seen_terms and seen_terms[calias] != kid:
+                        if allow_auto_repair:
+                            repairs_applied.append(
+                                f"knowledge_points[{idx}]({kid}): dropped colliding alias {alias!r} (already claimed by {seen_terms[calias]})"
+                            )
+                            continue
                         errors.append(
                             f"knowledge_points[{idx}]({kid}): alias {alias!r} collides with {seen_terms[calias]}"
                         )
                     else:
                         seen_terms[calias] = kid
+                kept_aliases.append(alias)
+            if allow_auto_repair and len(kept_aliases) != len(raw_aliases):
+                kp["aliases"] = kept_aliases
             stmt = normalize_ws(str(kp.get("statement") or ""))
             if not stmt:
                 errors.append(f"knowledge_points[{idx}]({kid}): statement cannot be empty")

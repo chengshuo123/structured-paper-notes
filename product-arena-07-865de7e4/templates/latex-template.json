@@ -1,0 +1,100 @@
+{
+  "case_id": "<copy_exact_case_id_from_input_case_json>",
+  "status": "success",
+  "latex_source": {
+    "main_tex_filename": "main.tex",
+    "main_tex_content": "\\documentclass[11pt]{article}\n\\usepackage{amsmath,amssymb}\n\\usepackage{booktabs}\n\\usepackage{graphicx}\n\\usepackage{hyperref}\n\\title{...}\n\\author{...}\n\\begin{document}\n\\maketitle\n...\n\\end{document}",
+    "bib_filename": "references.bib",
+    "bib_content": "@article{key2025,\n  author = {...},\n  title = {...},\n  journal = {...},\n  year = {2025}\n}"
+  },
+  "build_manifest": {
+    "tex_engine": "pdflatex",
+    "compile_sequence": [
+      "pdflatex -interaction=nonstopmode -halt-on-error main.tex",
+      "bibtex main",
+      "pdflatex -interaction=nonstopmode -halt-on-error main.tex",
+      "pdflatex -interaction=nonstopmode -halt-on-error main.tex"
+    ],
+    "pass_count": 4,
+    "documentclass": "article",
+    "loaded_packages": [
+      "amsmath",
+      "amssymb",
+      "booktabs",
+      "graphicx",
+      "hyperref"
+    ]
+  },
+  "element_verification": {
+    "equations": [
+      {
+        "eq_id": "eq-01",
+        "label": "eq:sty",
+        "latex_snippet": "\\begin{equation}\\label{eq:sty} ... \\end{equation}",
+        "symbol_and_meaning_alignment": "<confirmation that symbols, subscripts, and units match source prose>",
+        "evidence_anchors": [
+          {
+            "anchor_id": "<exact_anchor_id_from_scaffold>",
+            "page": null,
+            "quote": "<verbatim_quote_from_supplied_source>"
+          }
+        ]
+      }
+    ],
+    "tables_and_floats": [
+      {
+        "float_id": "tab-01",
+        "label": "tab:catal",
+        "caption": "<exact table caption>",
+        "column_spec": "lcccr",
+        "no_overflow_verified": true,
+        "evidence_anchors": [
+          {
+            "anchor_id": "<exact_anchor_id_from_scaffold>",
+            "page": null,
+            "quote": "<verbatim_quote_from_supplied_source>"
+          }
+        ]
+      }
+    ],
+    "cross_references_and_citations": {
+      "defined_labels": [
+        "eq:sty",
+        "tab:catal"
+      ],
+      "referenced_labels": [
+        "eq:sty",
+        "tab:catal"
+      ],
+      "unresolved_refs": [],
+      "cited_keys": [
+        "key2025"
+      ],
+      "defined_bib_keys": [
+        "key2025"
+      ],
+      "unresolved_citations": [],
+      "all_converged": true
+    }
+  },
+  "error_diagnosis_and_fixes": [
+    {
+      "fix_id": "fix-01",
+      "file_or_anchor": "main.tex (src-01-b0002)",
+      "error_category": "unescaped_special_character | unclosed_environment_or_brace | undefined_label_or_citation | math_mode_or_alignment_error | table_column_or_width_overflow | package_clash_or_load_order",
+      "symptom": "<compiler error or static diagnostic message>",
+      "root_cause": "<why the original LaTeX failed or violated template constraints>",
+      "fix_applied": "<exact surgical fix applied>",
+      "original_snippet": "<verbatim broken snippet>",
+      "repaired_snippet": "<compilable repaired snippet>",
+      "evidence_anchors": [
+        {
+          "anchor_id": "<exact_anchor_id_from_scaffold>",
+          "page": null,
+          "quote": "<verbatim_quote_from_supplied_source>"
+        }
+      ]
+    }
+  ],
+  "uncertainty_and_gaps": []
+}

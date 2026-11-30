@@ -1,0 +1,214 @@
+{
+  "synthetic_example_only": true,
+  "official_case": false,
+  "official_score": null,
+  "note": "Actual validated LaTeX project repair & compilation output produced by running scripts/latex_toolkit.py scaffold and validate --auto-repair on the synthetic catalysis LaTeX fixture.",
+  "validation_summary": {
+    "valid": true,
+    "syntax_valid": true,
+    "defined_labels_count": 2,
+    "unresolved_refs_count": 0,
+    "defined_bib_keys_count": 2,
+    "unresolved_citations_count": 0,
+    "pdf_compiled": true,
+    "pdf_page_count": 1,
+    "preview_png_count": 1,
+    "errors": []
+  },
+  "result": {
+    "case_id": "synthetic-latex-example-01",
+    "status": "success",
+    "latex_source": {
+      "main_tex_filename": "main.tex",
+      "main_tex_content": "\\documentclass[11pt]{article}\n\\usepackage{amsmath,amssymb}\n\\usepackage{booktabs}\n\\usepackage{graphicx}\n\\usepackage{hyperref}\n\\title{Low-Temperature CO2 Hydrogenation over Dual-Site Pt-In/CeO2 Catalysts}\n\\author{Lin Chen \\and Mei Zhao}\n\\begin{document}\n\\maketitle\n\n\\begin{abstract}\nWe investigate selective CO2 hydrogenation to methanol over dual-site Pt-In/CeO2 catalysts in a fixed-bed reactor at 260 C and 3.0 MPa \\cite{chen2025,gomez2026}.\n\\end{abstract}\n\n\\section{Kinetic Model and Space-Time Yield}\nThe methanol space-time yield (STY) is defined in Eq.~\\eqref{eq:sty}:\n\\begin{equation}\\label{eq:sty}\n\\mathrm{STY} = \\frac{F_{\\mathrm{CO_2}} \\cdot X_{\\mathrm{CO_2}} \\cdot S_{\\mathrm{MeOH}} \\cdot M_{\\mathrm{MeOH}}}{m_{\\mathrm{cat}}}\n\\end{equation}\n\n\\section{Catalytic Results}\nAs summarized in Table~\\ref{tab:catal}, dual-site Pt-In/CeO2 achieves 18.4 $\\pm$ 0.6\\% CO2 conversion and 81.2\\% methanol selectivity (STY = 0.68 g/(g$\\cdot$h)) across $N = 3$ batches, outperforming baseline In/CeO2 (9.1\\% conversion, 64.5\\% selectivity, STY = 0.27 g/(g$\\cdot$h)).\n\n\\begin{table}[htbp]\n\\centering\n\\caption{Catalytic performance at 260 C, 3.0 MPa, GHSV = 24,000 mL/(g$\\cdot$h) ($N = 3$).}\n\\label{tab:catal}\n\\begin{tabular}{lccc}\n\\toprule\nCatalyst & CO2 Conversion (\\%) & MeOH Selectivity (\\%) & STY (g/(g$\\cdot$h)) \\\\\n\\midrule\nDual-site Pt-In/CeO2 & 18.4 $\\pm$ 0.6 & 81.2 & 0.68 \\\\\nMonometallic In/CeO2 & 9.1 $\\pm$ 0.4 & 64.5 & 0.27 \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n\n\\bibliographystyle{plain}\n\\bibliography{references}\n\\end{document}\n",
+      "bib_filename": "references.bib",
+      "bib_content": "@article{chen2025,\n  author = {Chen, Lin and Zhao, Mei},\n  title = {Low-Temperature CO2 Hydrogenation over Dual-Site Pt-In/CeO2 Nanorods},\n  journal = {Journal of Catalysis Benchmarks},\n  year = {2025},\n  volume = {412},\n  pages = {101--115}\n}\n\n@article{gomez2026,\n  author = {Gomez, Victor and Park, Hannah},\n  title = {High-Temperature CO2 Conversion on Monometallic In/CeO2 Nanocubes},\n  journal = {Catalysis Science \\& Technology},\n  year = {2026},\n  volume = {16},\n  pages = {208--220}\n}\n"
+    },
+    "build_manifest": {
+      "tex_engine": "pymupdf_renderer",
+      "compile_mode": "pymupdf_typeset_fallback",
+      "compile_sequence": [
+        "pdflatex main.tex",
+        "bibtex main",
+        "pdflatex main.tex",
+        "pdflatex main.tex"
+      ],
+      "pass_count": 4,
+      "documentclass": "article",
+      "loaded_packages": [
+        "amsmath",
+        "amssymb",
+        "booktabs",
+        "graphicx",
+        "hyperref"
+      ],
+      "output_tex_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_07\\output_artifacts\\main.tex",
+      "output_bib_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_07\\output_artifacts\\references.bib",
+      "output_pdf_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_07\\output_artifacts\\main.pdf",
+      "pdf_page_count": 1,
+      "preview_png_paths": [
+        "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_07\\output_artifacts\\preview_page_0001.png"
+      ]
+    },
+    "element_verification": {
+      "equations": [
+        {
+          "eq_id": "eq-01",
+          "label": "eq:sty",
+          "latex_snippet": "\\begin{equation}\\label{eq:sty} \\mathrm{STY} = \\frac{F_{\\mathrm{CO_2}} \\cdot X_{\\mathrm{CO_2}} \\cdot S_{\\mathrm{MeOH}} \\cdot M_{\\mathrm{MeOH}}}{m_{\\mathrm{cat}}} \\end{equation}",
+          "symbol_and_meaning_alignment": "Closed the equation environment with \\end{equation} and preserved upright chemical subscripts and fraction structure.",
+          "evidence_anchors": [
+            {
+              "anchor_id": "src-01-b0003",
+              "page": null,
+              "quote": "\\mathrm{STY} = \\frac{F_{\\mathrm{CO_2}} \\cdot X_{\\mathrm{CO_2}} \\cdot S_{\\mathrm{MeOH}} \\cdot M_{\\mathrm{MeOH}}}{m_{\\mathrm{cat}}}",
+              "block_id": "src-01-b0003",
+              "paragraph_id": "src-01-b0003",
+              "source_id": "src-01",
+              "section_id": "src-01:sec-01",
+              "source_path": "broken_main.tex",
+              "input_id": "broken_main.tex",
+              "method": "latex_source_index",
+              "exact_quote": "\\mathrm{STY} = \\frac{F_{\\mathrm{CO_2}} \\cdot X_{\\mathrm{CO_2}} \\cdot S_{\\mathrm{MeOH}} \\cdot M_{\\mathrm{MeOH}}}{m_{\\mathrm{cat}}}",
+              "source_layer": "element_verification.equations[0].evidence_anchors"
+            }
+          ]
+        }
+      ],
+      "tables_and_floats": [
+        {
+          "float_id": "tab-01",
+          "label": "tab:catal",
+          "caption": "Catalytic performance at 260 C, 3.0 MPa, GHSV = 24,000 mL/(g*h) (N = 3).",
+          "column_spec": "lccc",
+          "no_overflow_verified": true,
+          "evidence_anchors": [
+            {
+              "anchor_id": "src-01-b0005",
+              "page": null,
+              "quote": "Dual-site Pt-In/CeO2 & 18.4 $\\pm$ 0.6 & 81.2 & 0.68 \\\\",
+              "block_id": "src-01-b0005",
+              "paragraph_id": "src-01-b0005",
+              "source_id": "src-01",
+              "section_id": "src-01:sec-01",
+              "source_path": "broken_main.tex",
+              "input_id": "broken_main.tex",
+              "method": "latex_source_index",
+              "exact_quote": "Dual-site Pt-In/CeO2 & 18.4 $\\pm$ 0.6 & 81.2 & 0.68 \\\\",
+              "source_layer": "element_verification.tables_and_floats[0].evidence_anchors"
+            }
+          ]
+        }
+      ],
+      "cross_references_and_citations": {
+        "defined_labels": [
+          "eq:sty",
+          "tab:catal"
+        ],
+        "referenced_labels": [
+          "eq:sty",
+          "tab:catal"
+        ],
+        "unresolved_refs": [],
+        "cited_keys": [
+          "chen2025",
+          "gomez2026"
+        ],
+        "defined_bib_keys": [
+          "chen2025",
+          "gomez2026"
+        ],
+        "unresolved_citations": [],
+        "all_converged": true
+      }
+    },
+    "error_diagnosis_and_fixes": [
+      {
+        "fix_id": "fix-01",
+        "file_or_anchor": "broken_main.tex (src-01-b0003)",
+        "error_category": "unclosed_environment_or_brace",
+        "symptom": "! LaTeX Error: \\begin{equation} on line 14 ended by \\end{document}.",
+        "root_cause": "Eq. (eq:sty) opened \\begin{equation} without a matching \\end{equation} before \\section{Catalytic Results}.",
+        "fix_applied": "Inserted \\end{equation} immediately after the STY fraction formula.",
+        "original_snippet": "\\begin{equation}\\label{eq:sty} \\mathrm{STY} = ...",
+        "repaired_snippet": "\\begin{equation}\\label{eq:sty} \\mathrm{STY} = ... \\end{equation}",
+        "evidence_anchors": [
+          {
+            "anchor_id": "src-01-b0003",
+            "page": null,
+            "quote": "The methanol space-time yield (STY) is defined in Eq.~\\eqref{eq:sty}:",
+            "block_id": "src-01-b0003",
+            "paragraph_id": "src-01-b0003",
+            "source_id": "src-01",
+            "section_id": "src-01:sec-01",
+            "source_path": "broken_main.tex",
+            "input_id": "broken_main.tex",
+            "method": "latex_source_index",
+            "exact_quote": "The methanol space-time yield (STY) is defined in Eq.~\\eqref{eq:sty}:",
+            "source_layer": "error_diagnosis_and_fixes[0].evidence_anchors"
+          }
+        ]
+      },
+      {
+        "fix_id": "fix-02",
+        "file_or_anchor": "broken_main.tex (src-01-b0005)",
+        "error_category": "unescaped_special_character",
+        "symptom": "Extra alignment tab has been changed to \\cr / missing table header columns.",
+        "root_cause": "Unescaped '%' in 'CO2 Conversion (%)' commented out the remaining header cells and row terminator '\\\\'.",
+        "fix_applied": "Escaped the percent sign as 'CO2 Conversion (\\%)' inside the booktabs header row.",
+        "original_snippet": "Catalyst & CO2 Conversion (%)",
+        "repaired_snippet": "Catalyst & CO2 Conversion (\\%) & MeOH Selectivity (\\%) & STY (g/(g$\\cdot$h)) \\\\",
+        "evidence_anchors": [
+          {
+            "anchor_id": "src-01-b0005",
+            "page": null,
+            "quote": "\\caption{Catalytic performance at 260 C, 3.0 MPa, GHSV = 24,000 mL/(g$\\cdot$h) ($N = 3$).}",
+            "block_id": "src-01-b0005",
+            "paragraph_id": "src-01-b0005",
+            "source_id": "src-01",
+            "section_id": "src-01:sec-01",
+            "source_path": "broken_main.tex",
+            "input_id": "broken_main.tex",
+            "method": "latex_source_index",
+            "exact_quote": "\\caption{Catalytic performance at 260 C, 3.0 MPa, GHSV = 24,000 mL/(g$\\cdot$h) ($N = 3$).}",
+            "source_layer": "error_diagnosis_and_fixes[1].evidence_anchors"
+          }
+        ]
+      },
+      {
+        "fix_id": "fix-03",
+        "file_or_anchor": "broken_main.tex (src-01-b0004) & references.bib",
+        "error_category": "undefined_label_or_citation",
+        "symptom": "LaTeX Warning: Reference `tab:catal' undefined; Citation `gomez2026' undefined.",
+        "root_cause": "Table 1 omitted \\label{tab:catal} after \\caption, and references.bib lacked the @article{gomez2026,...} entry.",
+        "fix_applied": "Added \\label{tab:catal} inside the table float and added the complete @article{gomez2026,...} BibTeX entry.",
+        "original_snippet": "As summarized in Table~\\ref{tab:catal}",
+        "repaired_snippet": "\\caption{...}\\label{tab:catal} + @article{gomez2026,...}",
+        "evidence_anchors": [
+          {
+            "anchor_id": "src-01-b0004",
+            "page": null,
+            "quote": "As summarized in Table~\\ref{tab:catal}, dual-site Pt-In/CeO2 achieves 18.4 $\\pm$ 0.6\\% CO2 conversion",
+            "block_id": "src-01-b0004",
+            "paragraph_id": "src-01-b0004",
+            "source_id": "src-01",
+            "section_id": "src-01:sec-01",
+            "source_path": "broken_main.tex",
+            "input_id": "broken_main.tex",
+            "method": "latex_source_index",
+            "exact_quote": "As summarized in Table~\\ref{tab:catal}, dual-site Pt-In/CeO2 achieves 18.4 $\\pm$ 0.6\\% CO2 conversion",
+            "source_layer": "error_diagnosis_and_fixes[2].evidence_anchors"
+          }
+        ]
+      }
+    ],
+    "uncertainty_and_gaps": [],
+    "paper_metadata": {
+      "source_id": "src-01",
+      "source_path": "broken_main.tex",
+      "source_sha256": "d96878a5e9bbf9005c8f7730dc6ed49777d44db2576dcc2b4d78d816dffcc21e",
+      "source_format": "tex",
+      "page_basis": "unpaginated"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "case_id": "synthetic-latex-example-01",
+  "synthetic_example_only": true,
+  "note": "Illustrative interface example only; not an official platform evaluation case or paper result.",
+  "task_summary": "Diagnose and repair a broken scientific LaTeX manuscript (fixing unescaped % in a booktabs table, closing an unclosed equation environment, resolving an undefined \\ref{tab:catal} and missing BibTeX entry, and compiling to main.pdf + PNG page preview while preserving all experimental numbers).",
+  "output_contract": {
+    "type": "object",
+    "required": [
+      "case_id",
+      "status",
+      "latex_source",
+      "build_manifest",
+      "element_verification",
+      "error_diagnosis_and_fixes",
+      "uncertainty_and_gaps"
+    ],
+    "properties": {
+      "case_id": {
+        "type": "string",
+        "const": "synthetic-latex-example-01"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "success",
+          "partial",
+          "unreadable",
+          "missing_material",
+          "conflicting",
+          "error"
+        ]
+      },
+      "latex_source": {
+        "type": "object"
+      },
+      "build_manifest": {
+        "type": "object"
+      },
+      "element_verification": {
+        "type": "object"
+      },
+      "error_diagnosis_and_fixes": {
+        "type": "array"
+      },
+      "uncertainty_and_gaps": {
+        "type": "array"
+      }
+    }
+  }
+}

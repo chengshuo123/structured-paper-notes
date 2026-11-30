@@ -1,0 +1,54 @@
+{
+  "case_id": "synthetic-nanopub-example-01",
+  "synthetic_example_only": true,
+  "note": "Illustrative interface example only; not an official platform evaluation case or paper result.",
+  "task_summary": "Decompose a synthetic two-page catalytic conversion paper into atomic Nanopublications (assertion + provenance + publication_info) with controlled predicates, minimal verbatim evidence quotes, deduplicated entity glossary, and explicit unreported/boundary audits.",
+  "output_contract": {
+    "type": "object",
+    "required": [
+      "case_id",
+      "status",
+      "question_or_focus",
+      "direct_answer",
+      "paper_metadata",
+      "nanopublications",
+      "entity_glossary",
+      "uncertainty_and_gaps"
+    ],
+    "properties": {
+      "case_id": {
+        "type": "string",
+        "const": "synthetic-nanopub-example-01"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "success",
+          "partial",
+          "unreadable",
+          "missing_material",
+          "conflicting",
+          "error"
+        ]
+      },
+      "question_or_focus": {
+        "type": "string"
+      },
+      "direct_answer": {
+        "type": "string"
+      },
+      "paper_metadata": {
+        "type": "object"
+      },
+      "nanopublications": {
+        "type": "array"
+      },
+      "entity_glossary": {
+        "type": "array"
+      },
+      "uncertainty_and_gaps": {
+        "type": "array"
+      }
+    }
+  }
+}

@@ -1,0 +1,501 @@
+{
+  "synthetic_example_only": true,
+  "official_case": false,
+  "official_score": null,
+  "note": "Actual validated Nanopublication output produced by running scripts/parse_pdf.py, scripts/nanopub_extract.py scaffold, and scripts/nanopub_extract.py validate --auto-repair on the synthetic 2-page dual-column catalysis fixture.",
+  "validation_summary": {
+    "valid": true,
+    "total_nanopublications": 7,
+    "verified_evidence_refs": 9,
+    "total_scaffold_sections": 5,
+    "total_scaffold_anchors": 16,
+    "errors": []
+  },
+  "result": {
+    "case_id": "synthetic-nanopub-example-01",
+    "status": "success",
+    "question_or_focus": "Decompose the key catalytic performance findings, synthesis conditions, pre-reduction prerequisites, and thermal/impurity limitations of dual-site Pt-In/CeO2 into atomic Nanopublications with verbatim evidence anchors.",
+    "direct_answer": "Dual-site Pt-In/CeO2 (0.25 wt% Pt, 2.0 wt% In on CeO2 nanorods, BET 84 m2/g) achieves 18.4 +/- 0.6% CO2 conversion, 81.2% methanol selectivity, and STY = 0.68 g_MeOH/(g_cat*h) at 260 C and 3.0 MPa [np-01, np-03], outperforming baseline In/CeO2 (9.1% conversion, 64.5% selectivity, STY = 0.27 g_MeOH/(g_cat*h)) [np-04]. This performance requires 300 C H2 pre-reduction for 2 h (omission drops selectivity below 50%) [np-05], degrades by 42% STY above 320 C due to InOx encapsulation [np-06], and was not evaluated for H2S/SO2 flue-gas impurities (>5 ppm S) [np-07].",
+    "paper_metadata": {
+      "source_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_09\\fixtures\\synthetic_catalysis_paper.pdf",
+      "source_sha256": "0453f3dbb940964effbcd9052485b7bf5e14a08e2e4476c2b3b0276f0b59a2e4",
+      "source_format": "pdf_parsed_json",
+      "page_basis": "physical_pdf_page_1_based",
+      "title": "Low-Temperature CO2 Hydrogenation over Dual-Site Pt-In/CeO2 Catalysts",
+      "doi": null,
+      "year": null,
+      "authors": [],
+      "version_or_stage": "published_or_supplied_source"
+    },
+    "nanopublications": [
+      {
+        "nanopub_id": "np-01",
+        "assertion": {
+          "assertion_id": "asrt-01",
+          "state": "reported",
+          "statement": "Dual-site Pt-In/CeO2 catalyst is synthesized by sequential wet impregnation of 2.0 wt% In and 0.25 wt% Pt onto CeO2 nanorods with a BET surface area of 84 m2/g.",
+          "subject": "Dual-Site Pt-In/CeO2 Catalyst",
+          "predicate": "synthesized_by",
+          "object": "Sequential wet impregnation on CeO2 nanorods (BET 84 m2/g) with 2.0 wt% In and 0.25 wt% Pt",
+          "polarity": "positive",
+          "conditions_or_scope": "Evaluated across N = 3 independent catalyst batches.",
+          "uncertainty_or_boundary": "Laboratory sequential wet impregnation synthesis."
+        },
+        "provenance": {
+          "support_type": "methodological_premise",
+          "verification_mode": "machine_verified_quote",
+          "confidence": "high",
+          "confidence_rationale": "Explicitly reported in Section 2 Materials and Experimental Methods.",
+          "evidence_anchors": [
+            {
+              "anchor_id": "p0001-b0007",
+              "page": 1,
+              "section_id": "sec-03",
+              "quote": "Catalysts were synthesized by sequential wet impregnation on CeO2 nanorods (BET surface area 84 m2/g) with 2.0 wt% In and 0.25 wt% Pt.",
+              "block_id": "p0001-b0007",
+              "paragraph_id": "p0001-b0007",
+              "section_title": "2. Materials and Experimental Methods",
+              "source_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_09\\fixtures\\synthetic_catalysis_paper.pdf",
+              "input_id": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_09\\fixtures\\synthetic_catalysis_paper.pdf",
+              "bbox": [
+                50.0,
+                320.0,
+                282.33203125,
+                403.212890625
+              ],
+              "method": "native",
+              "exact_quote": "Catalysts were synthesized by sequential wet impregnation on CeO2 nanorods (BET surface area 84 m2/g) with 2.0 wt% In and 0.25 wt% Pt.",
+              "source_layer": "nanopublications[0](np-01).provenance.evidence_anchors"
+            }
+          ]
+        },
+        "publication_info": {
+          "title": "Low-Temperature CO2 Hydrogenation over Dual-Site Pt-In/CeO2 Catalysts",
+          "authors": [],
+          "year": null,
+          "doi": null,
+          "source_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_09\\fixtures\\synthetic_catalysis_paper.pdf",
+          "source_sha256": "0453f3dbb940964effbcd9052485b7bf5e14a08e2e4476c2b3b0276f0b59a2e4",
+          "page_basis": "physical_pdf_page_1_based",
+          "version_or_stage": "published_or_supplied_source",
+          "extraction_method": "nanopub-extractor/v2.5"
+        }
+      },
+      {
+        "nanopub_id": "np-02",
+        "assertion": {
+          "assertion_id": "asrt-02",
+          "state": "reported",
+          "statement": "Steady-state CO2 hydrogenation kinetic runs operate at 220-300 C, 3.0 MPa total pressure, H2/CO2 molar ratio = 3:1, and GHSV = 24,000 mL/(g*h) across N = 3 batches.",
+          "subject": "Steady-State Fixed-Bed Kinetic Protocol",
+          "predicate": "operated_at",
+          "object": "220-300 C, 3.0 MPa, H2/CO2 = 3:1, GHSV = 24,000 mL/(g*h) across N = 3 independent catalyst batches",
+          "polarity": "positive",
+          "conditions_or_scope": "Stainless-steel fixed-bed reactor, N = 3 batches.",
+          "uncertainty_or_boundary": "Clean synthetic H2/CO2 feed."
+        },
+        "provenance": {
+          "support_type": "methodological_premise",
+          "verification_mode": "machine_verified_quote",
+          "confidence": "high",
+          "confidence_rationale": "Directly specifies temperature, pressure, molar ratio, GHSV, and batch denominator N = 3.",
+          "evidence_anchors": [
+            {
+              "anchor_id": "p0001-b0007",
+              "page": 1,
+              "section_id": "sec-03",
+              "quote": "220-300 C, 3.0 MPa total pressure, H2/CO2 molar ratio = 3:1",
+              "block_id": "p0001-b0007",
+              "paragraph_id": "p0001-b0007",
+              "section_title": "2. Materials and Experimental Methods",
+              "source_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_09\\fixtures\\synthetic_catalysis_paper.pdf",
+              "input_id": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_09\\fixtures\\synthetic_catalysis_paper.pdf",
+              "bbox": [
+                50.0,
+                320.0,
+                282.33203125,
+                403.212890625
+              ],
+              "method": "native",
+              "exact_quote": "220-300 C, 3.0 MPa total pressure, H2/CO2 molar ratio = 3:1",
+              "source_layer": "nanopublications[1](np-02).provenance.evidence_anchors"
+            },
+            {
+              "anchor_id": "p0001-b0008",
+              "page": 1,
+              "section_id": "sec-03",
+              "quote": "velocity (GHSV) = 24,000 mL/(g*h) across N = 3",
+              "block_id": "p0001-b0008",
+              "paragraph_id": "p0001-b0008",
+              "section_title": "2. Materials and Experimental Methods",
+              "source_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_09\\fixtures\\synthetic_catalysis_paper.pdf",
+              "input_id": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_09\\fixtures\\synthetic_catalysis_paper.pdf",
+              "bbox": [
+                50.0,
+                404.1918640136719,
+                252.73951721191406,
+                417.244873046875
+              ],
+              "method": "native",
+              "exact_quote": "velocity (GHSV) = 24,000 mL/(g*h) across N = 3",
+              "source_layer": "nanopublications[1](np-02).provenance.evidence_anchors"
+            }
+          ]
+        },
+        "publication_info": {
+          "title": "Low-Temperature CO2 Hydrogenation over Dual-Site Pt-In/CeO2 Catalysts",
+          "authors": [],
+          "year": null,
+          "doi": null,
+          "source_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_09\\fixtures\\synthetic_catalysis_paper.pdf",
+          "source_sha256": "0453f3dbb940964effbcd9052485b7bf5e14a08e2e4476c2b3b0276f0b59a2e4",
+          "page_basis": "physical_pdf_page_1_based",
+          "version_or_stage": "published_or_supplied_source",
+          "extraction_method": "nanopub-extractor/v2.5"
+        }
+      },
+      {
+        "nanopub_id": "np-03",
+        "assertion": {
+          "assertion_id": "asrt-03",
+          "state": "reported",
+          "statement": "Dual-site Pt-In/CeO2 achieves 18.4 +/- 0.6% CO2 conversion, 81.2% methanol selectivity, and a methanol space-time yield (STY) of 0.68 g_MeOH/(g_cat*h) at 260 C and 3.0 MPa.",
+          "subject": "Dual-Site Pt-In/CeO2 Catalyst",
+          "predicate": "achieves_value",
+          "object": "CO2 conversion 18.4 +/- 0.6%, methanol selectivity 81.2%, and STY 0.68 g_MeOH/(g_cat*h)",
+          "polarity": "positive",
+          "conditions_or_scope": "260 C, 3.0 MPa, H2/CO2 = 3:1, GHSV = 24,000 mL/(g*h), N = 3 batches after 300 C H2 pre-reduction for 2 h.",
+          "uncertainty_or_boundary": "Error bar +/- 0.6% across N = 3 batches."
+        },
+        "provenance": {
+          "support_type": "direct_evidence",
+          "verification_mode": "machine_verified_quote",
+          "confidence": "high",
+          "confidence_rationale": "Exact quantitative conversion, selectivity, and STY reported verbatim in Section 3.",
+          "evidence_anchors": [
+            {
+              "anchor_id": "p0001-b0011",
+              "page": 1,
+              "section_id": "sec-04",
+              "quote": "At 260 C and 3.0 MPa, dual-site Pt-In/CeO2 achieved a CO2 conversion of 18.4 +/- 0.6% and methanol selectivity of 81.2%, corresponding to a methanol space-time yield (STY) of 0.68 g_MeOH/(g_cat*h).",
+              "block_id": "p0001-b0011",
+              "paragraph_id": "p0001-b0011",
+              "section_title": "3. Results and Discussion",
+              "source_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_09\\fixtures\\synthetic_catalysis_paper.pdf",
+              "input_id": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_09\\fixtures\\synthetic_catalysis_paper.pdf",
+              "bbox": [
+                310.0,
+                170.00003051757812,
+                543.3960571289062,
+                253.21287536621094
+              ],
+              "method": "native",
+              "exact_quote": "At 260 C and 3.0 MPa, dual-site Pt-In/CeO2 achieved a CO2 conversion of 18.4 +/- 0.6% and methanol selectivity of 81.2%, corresponding to a methanol space-time yield (STY) of 0.68 g_MeOH/(g_cat*h).",
+              "source_layer": "nanopublications[2](np-03).provenance.evidence_anchors"
+            }
+          ]
+        },
+        "publication_info": {
+          "title": "Low-Temperature CO2 Hydrogenation over Dual-Site Pt-In/CeO2 Catalysts",
+          "authors": [],
+          "year": null,
+          "doi": null,
+          "source_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_09\\fixtures\\synthetic_catalysis_paper.pdf",
+          "source_sha256": "0453f3dbb940964effbcd9052485b7bf5e14a08e2e4476c2b3b0276f0b59a2e4",
+          "page_basis": "physical_pdf_page_1_based",
+          "version_or_stage": "published_or_supplied_source",
+          "extraction_method": "nanopub-extractor/v2.5"
+        }
+      },
+      {
+        "nanopub_id": "np-04",
+        "assertion": {
+          "assertion_id": "asrt-04",
+          "state": "reported",
+          "statement": "Dual-site Pt-In/CeO2 outperforms monometallic baseline In/CeO2, which reaches only 9.1% CO2 conversion, 64.5% methanol selectivity, and STY = 0.27 g_MeOH/(g_cat*h) under identical conditions.",
+          "subject": "Dual-Site Pt-In/CeO2 Catalyst",
+          "predicate": "outperforms",
+          "object": "Monometallic In/CeO2 Baseline (9.1% CO2 conversion, 64.5% methanol selectivity, STY = 0.27 g_MeOH/(g_cat*h))",
+          "polarity": "positive",
+          "conditions_or_scope": "Identical reaction conditions at 260 C, 3.0 MPa, H2/CO2 = 3:1, GHSV = 24,000 mL/(g*h).",
+          "uncertainty_or_boundary": "2.52x improvement in methanol space-time yield."
+        },
+        "provenance": {
+          "support_type": "direct_evidence",
+          "verification_mode": "machine_verified_quote",
+          "confidence": "high",
+          "confidence_rationale": "Direct baseline comparison under identical conditions reported in the same paragraph.",
+          "evidence_anchors": [
+            {
+              "anchor_id": "p0001-b0011",
+              "page": 1,
+              "section_id": "sec-04",
+              "quote": "Under identical conditions, baseline In/CeO2 reached only 9.1% CO2 conversion and 64.5% methanol",
+              "block_id": "p0001-b0011",
+              "paragraph_id": "p0001-b0011",
+              "section_title": "3. Results and Discussion",
+              "source_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_09\\fixtures\\synthetic_catalysis_paper.pdf",
+              "input_id": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_09\\fixtures\\synthetic_catalysis_paper.pdf",
+              "bbox": [
+                310.0,
+                170.00003051757812,
+                543.3960571289062,
+                253.21287536621094
+              ],
+              "method": "native",
+              "exact_quote": "Under identical conditions, baseline In/CeO2 reached only 9.1% CO2 conversion and 64.5% methanol",
+              "source_layer": "nanopublications[3](np-04).provenance.evidence_anchors"
+            },
+            {
+              "anchor_id": "p0001-b0012",
+              "page": 1,
+              "section_id": "sec-04",
+              "quote": "selectivity (STY = 0.27 g_MeOH/(g_cat*h)).",
+              "block_id": "p0001-b0012",
+              "paragraph_id": "p0001-b0012",
+              "section_title": "3. Results and Discussion",
+              "source_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_09\\fixtures\\synthetic_catalysis_paper.pdf",
+              "input_id": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_09\\fixtures\\synthetic_catalysis_paper.pdf",
+              "bbox": [
+                310.0,
+                254.19186401367188,
+                492.4096374511719,
+                267.244873046875
+              ],
+              "method": "native",
+              "exact_quote": "selectivity (STY = 0.27 g_MeOH/(g_cat*h)).",
+              "source_layer": "nanopublications[3](np-04).provenance.evidence_anchors"
+            }
+          ]
+        },
+        "publication_info": {
+          "title": "Low-Temperature CO2 Hydrogenation over Dual-Site Pt-In/CeO2 Catalysts",
+          "authors": [],
+          "year": null,
+          "doi": null,
+          "source_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_09\\fixtures\\synthetic_catalysis_paper.pdf",
+          "source_sha256": "0453f3dbb940964effbcd9052485b7bf5e14a08e2e4476c2b3b0276f0b59a2e4",
+          "page_basis": "physical_pdf_page_1_based",
+          "version_or_stage": "published_or_supplied_source",
+          "extraction_method": "nanopub-extractor/v2.5"
+        }
+      },
+      {
+        "nanopub_id": "np-05",
+        "assertion": {
+          "assertion_id": "asrt-05",
+          "state": "reported",
+          "statement": "Achieving high methanol selectivity on Pt-In/CeO2 requires pre-reduction at 300 C in pure H2 for 2 h; omitting pre-reduction drops methanol selectivity below 50%.",
+          "subject": "Dual-Site Pt-In/CeO2 Catalyst",
+          "predicate": "requires_condition",
+          "object": "Pre-reduction at 300 C in pure H2 for 2 h (omitting pre-reduction drops methanol selectivity below 50%)",
+          "polarity": "positive",
+          "conditions_or_scope": "Pre-activation protocol prior to 260 C CO2 hydrogenation.",
+          "uncertainty_or_boundary": "Mandatory activation premise."
+        },
+        "provenance": {
+          "support_type": "methodological_premise",
+          "verification_mode": "machine_verified_quote",
+          "confidence": "high",
+          "confidence_rationale": "Explicitly states the required pretreatment condition and the quantitative consequence of omitting it.",
+          "evidence_anchors": [
+            {
+              "anchor_id": "p0001-b0015",
+              "page": 1,
+              "section_id": "sec-04",
+              "quote": "These benefits require pre-reduction at 300 C in pure H2 for 2 h; omitting pre-reduction drops methanol selectivity below 50%.",
+              "block_id": "p0001-b0015",
+              "paragraph_id": "p0001-b0015",
+              "section_title": "3. Results and Discussion",
+              "source_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_09\\fixtures\\synthetic_catalysis_paper.pdf",
+              "input_id": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_09\\fixtures\\synthetic_catalysis_paper.pdf",
+              "bbox": [
+                310.0,
+                382.095947265625,
+                540.7457275390625,
+                437.244873046875
+              ],
+              "method": "native",
+              "exact_quote": "These benefits require pre-reduction at 300 C in pure H2 for 2 h; omitting pre-reduction drops methanol selectivity below 50%.",
+              "source_layer": "nanopublications[4](np-05).provenance.evidence_anchors"
+            }
+          ]
+        },
+        "publication_info": {
+          "title": "Low-Temperature CO2 Hydrogenation over Dual-Site Pt-In/CeO2 Catalysts",
+          "authors": [],
+          "year": null,
+          "doi": null,
+          "source_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_09\\fixtures\\synthetic_catalysis_paper.pdf",
+          "source_sha256": "0453f3dbb940964effbcd9052485b7bf5e14a08e2e4476c2b3b0276f0b59a2e4",
+          "page_basis": "physical_pdf_page_1_based",
+          "version_or_stage": "published_or_supplied_source",
+          "extraction_method": "nanopub-extractor/v2.5"
+        }
+      },
+      {
+        "nanopub_id": "np-06",
+        "assertion": {
+          "assertion_id": "asrt-06",
+          "state": "reported",
+          "statement": "Pt-In/CeO2 maintains stable methanol synthesis for 100 h at 260 C but undergoes rapid sintering above 320 C where InOx migration encapsulates Pt sites and reduces STY by 42%.",
+          "subject": "Dual-Site Pt-In/CeO2 Catalyst",
+          "predicate": "degrades_under",
+          "object": "Thermal excursion above 320 C via InOx migration encapsulating Pt sites (reducing STY by 42%)",
+          "polarity": "positive",
+          "conditions_or_scope": "Stable for 100 h time-on-stream at 260 C; upper thermal stability threshold 320 C.",
+          "uncertainty_or_boundary": "Do not operate above 320 C."
+        },
+        "provenance": {
+          "support_type": "boundary_limitation",
+          "verification_mode": "machine_verified_quote",
+          "confidence": "high",
+          "confidence_rationale": "Directly states both the 100 h stability window at 260 C and the 42% STY degradation mechanism above 320 C.",
+          "evidence_anchors": [
+            {
+              "anchor_id": "p0002-b0003",
+              "page": 2,
+              "section_id": "sec-05",
+              "quote": "Although Pt-In/CeO2 stabilizes methanol synthesis over 100 h time-on-stream at 260 C, rapid sintering occurs above 320 C where InOx migration encapsulates Pt sites and reduces STY by 42%.",
+              "block_id": "p0002-b0003",
+              "paragraph_id": "p0002-b0003",
+              "section_title": "4. Limitations and Conclusions",
+              "source_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_09\\fixtures\\synthetic_catalysis_paper.pdf",
+              "input_id": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_09\\fixtures\\synthetic_catalysis_paper.pdf",
+              "bbox": [
+                50.0,
+                80.0000228881836,
+                539.9817504882812,
+                121.11692810058594
+              ],
+              "method": "native",
+              "exact_quote": "Although Pt-In/CeO2 stabilizes methanol synthesis over 100 h time-on-stream at 260 C, rapid sintering occurs above 320 C where InOx migration encapsulates Pt sites and reduces STY by 42%.",
+              "source_layer": "nanopublications[5](np-06).provenance.evidence_anchors"
+            }
+          ]
+        },
+        "publication_info": {
+          "title": "Low-Temperature CO2 Hydrogenation over Dual-Site Pt-In/CeO2 Catalysts",
+          "authors": [],
+          "year": null,
+          "doi": null,
+          "source_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_09\\fixtures\\synthetic_catalysis_paper.pdf",
+          "source_sha256": "0453f3dbb940964effbcd9052485b7bf5e14a08e2e4476c2b3b0276f0b59a2e4",
+          "page_basis": "physical_pdf_page_1_based",
+          "version_or_stage": "published_or_supplied_source",
+          "extraction_method": "nanopub-extractor/v2.5"
+        }
+      },
+      {
+        "nanopub_id": "np-07",
+        "assertion": {
+          "assertion_id": "asrt-07",
+          "state": "not_reported",
+          "statement": "Tolerance of dual-site Pt-In/CeO2 to H2S or SO2 flue-gas impurities (> 5 ppm S) was not evaluated in this study.",
+          "subject": "Dual-Site Pt-In/CeO2 Catalyst",
+          "predicate": "not_evaluated_for",
+          "object": "Tolerance to H2S or SO2 flue-gas sulfur impurities (> 5 ppm S)",
+          "polarity": "neutral",
+          "conditions_or_scope": "Flue-gas impurity poisoning matrix not tested prior to pilot scale-up.",
+          "uncertainty_or_boundary": "Requires dedicated sulfur-poisoning tests before industrial flue-gas deployment."
+        },
+        "provenance": {
+          "support_type": "boundary_limitation",
+          "verification_mode": "machine_verified_quote",
+          "confidence": "high",
+          "confidence_rationale": "Authors explicitly note in Section 3 and Section 4 that sulfur impurity tolerance was not evaluated.",
+          "evidence_anchors": [
+            {
+              "anchor_id": "p0002-b0003",
+              "page": 2,
+              "section_id": "sec-05",
+              "quote": "Furthermore, tolerance to H2S or SO2 flue-gas impurities was not evaluated in this study and remains an open requirement prior to pilot scale-up.",
+              "block_id": "p0002-b0003",
+              "paragraph_id": "p0002-b0003",
+              "section_title": "4. Limitations and Conclusions",
+              "source_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_09\\fixtures\\synthetic_catalysis_paper.pdf",
+              "input_id": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_09\\fixtures\\synthetic_catalysis_paper.pdf",
+              "bbox": [
+                50.0,
+                80.0000228881836,
+                539.9817504882812,
+                121.11692810058594
+              ],
+              "method": "native",
+              "exact_quote": "Furthermore, tolerance to H2S or SO2 flue-gas impurities was not evaluated in this study and remains an open requirement prior to pilot scale-up.",
+              "source_layer": "nanopublications[6](np-07).provenance.evidence_anchors"
+            }
+          ]
+        },
+        "publication_info": {
+          "title": "Low-Temperature CO2 Hydrogenation over Dual-Site Pt-In/CeO2 Catalysts",
+          "authors": [],
+          "year": null,
+          "doi": null,
+          "source_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_09\\fixtures\\synthetic_catalysis_paper.pdf",
+          "source_sha256": "0453f3dbb940964effbcd9052485b7bf5e14a08e2e4476c2b3b0276f0b59a2e4",
+          "page_basis": "physical_pdf_page_1_based",
+          "version_or_stage": "published_or_supplied_source",
+          "extraction_method": "nanopub-extractor/v2.5"
+        }
+      }
+    ],
+    "entity_glossary": [
+      {
+        "entity_id": "ent-01",
+        "category": "material",
+        "canonical_name": "Dual-Site Pt-In/CeO2 Catalyst",
+        "aliases": [
+          "Pt-In/CeO2",
+          "0.25 wt% Pt - 2.0 wt% In/CeO2"
+        ],
+        "definition_or_role": "Promoted bimetallic oxide catalyst evaluated for low-temperature CO2 hydrogenation to methanol."
+      },
+      {
+        "entity_id": "ent-02",
+        "category": "material",
+        "canonical_name": "Monometallic In/CeO2 Baseline",
+        "aliases": [
+          "In/CeO2",
+          "baseline In/CeO2"
+        ],
+        "definition_or_role": "Unpromoted reference catalyst compared against Pt-In/CeO2 under identical fixed-bed conditions."
+      },
+      {
+        "entity_id": "ent-03",
+        "category": "metric",
+        "canonical_name": "Methanol Space-Time Yield",
+        "aliases": [
+          "STY"
+        ],
+        "definition_or_role": "Mass of methanol produced per gram of catalyst per hour (g_MeOH/(g_cat*h))."
+      },
+      {
+        "entity_id": "ent-04",
+        "category": "reaction",
+        "canonical_name": "Reverse Water-Gas Shift",
+        "aliases": [
+          "RWGS"
+        ],
+        "definition_or_role": "Competing endothermic side reaction forming CO during CO2 hydrogenation."
+      },
+      {
+        "entity_id": "ent-05",
+        "category": "variable",
+        "canonical_name": "Gas Hourly Space Velocity",
+        "aliases": [
+          "GHSV"
+        ],
+        "definition_or_role": "Volumetric reactant flow rate per unit catalyst mass (fixed at 24,000 mL/(g*h))."
+      }
+    ],
+    "uncertainty_and_gaps": [
+      {
+        "kind": "not_reported",
+        "target": "flue_gas_sulfur_tolerance",
+        "detail": "Tolerance to H2S or SO2 impurities (>5 ppm S) was explicitly not evaluated in Section 3 and Section 4.",
+        "human_action": "Do not extrapolate catalyst lifetime to unpurified industrial flue-gas feeds without sulfur-tolerance experiments."
+      }
+    ]
+  }
+}

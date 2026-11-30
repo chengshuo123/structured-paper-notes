@@ -1,0 +1,77 @@
+{
+  "case_id": "<copy_exact_case_id_from_input_case_json>",
+  "status": "success",
+  "question_or_focus": "<research question or extraction goal from /input/task.md or case.json>",
+  "direct_answer": "<concise evidence-backed answer synthesizing the extracted Nanopublications with [np-XX / anchor_id] citations>",
+  "paper_metadata": {
+    "source_path": "<actual_input_filename>",
+    "source_sha256": "<64_hex_sha256_from_scaffold>",
+    "source_format": "pdf_parsed_json | publisher_paragraph_json | jats_xml | docx | markdown_text",
+    "page_basis": "physical_pdf_page_1_based | publisher_reported_page | unpaginated",
+    "title": "<exact_paper_title_from_source>",
+    "doi": "<doi_or_null>",
+    "year": null,
+    "authors": [],
+    "version_or_stage": "published_or_supplied_source"
+  },
+  "nanopublications": [
+    {
+      "nanopub_id": "np-01",
+      "assertion": {
+        "assertion_id": "asrt-01",
+        "state": "reported",
+        "statement": "<single atomic, independently verifiable scientific claim (1-2 sentences max, <=360 chars)>",
+        "subject": "<canonical subject entity, material, or intervention>",
+        "predicate": "achieves_value | increases | decreases | outperforms | causes | requires_condition | stabilizes | degrades_under | limited_by | not_evaluated_for | synthesized_by | operated_at | correlates_with | conflicts_with",
+        "object": "<canonical target metric, value with units/error bars, or affected phenomenon>",
+        "polarity": "positive | negative | neutral | refuted | uncertain",
+        "conditions_or_scope": "<exact experimental regime: temperature, pressure, space velocity, sample denominator N, pretreatment>",
+        "uncertainty_or_boundary": "<operating limits or scope boundaries under which this assertion holds>"
+      },
+      "provenance": {
+        "support_type": "direct_evidence | indirect_inference | methodological_premise | boundary_limitation | conflicting_evidence",
+        "verification_mode": "machine_verified_quote | requires_human_confirmation",
+        "confidence": "high | medium | low",
+        "confidence_rationale": "<why the evidence snippet supports this assertion (e.g., direct measurement across N=3 batches with explicit error bar)>",
+        "evidence_anchors": [
+          {
+            "anchor_id": "<exact_anchor_id_from_scaffold>",
+            "page": 1,
+            "section_id": "sec-01",
+            "quote": "<minimal_sufficient_verbatim_substring_copied_from_anchor_text>"
+          }
+        ]
+      },
+      "publication_info": {
+        "title": "<exact_paper_title_from_source>",
+        "authors": [],
+        "year": null,
+        "doi": null,
+        "source_path": "<actual_input_filename>",
+        "source_sha256": "<64_hex_sha256_from_scaffold>",
+        "page_basis": "physical_pdf_page_1_based | publisher_reported_page | unpaginated",
+        "version_or_stage": "published_or_supplied_source",
+        "extraction_method": "nanopub-extractor/v2.5"
+      }
+    }
+  ],
+  "entity_glossary": [
+    {
+      "entity_id": "ent-01",
+      "category": "material | variable | metric | reaction | condition",
+      "canonical_name": "<normalized primary entity name>",
+      "aliases": [
+        "<abbreviation_or_synonym>"
+      ],
+      "definition_or_role": "<concise role in the paper>"
+    }
+  ],
+  "uncertainty_and_gaps": [
+    {
+      "kind": "not_reported | unreadable | missing_material | conflicting | visual_figure_boundary",
+      "target": "<field_or_parameter_name>",
+      "detail": "<precise explanation of what is missing, unreadable, or conflicting and which sections were searched>",
+      "human_action": "<recommended human verification action>"
+    }
+  ]
+}

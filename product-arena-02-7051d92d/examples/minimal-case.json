@@ -1,0 +1,62 @@
+{
+  "case_id": "synthetic-polish-example-01",
+  "synthetic_example_only": true,
+  "note": "Illustrative interface example only; not an official platform evaluation case or manuscript result.",
+  "task_summary": "Polish a synthetic multi-section catalysis manuscript draft containing grammatical errors, Chinglish nominalizations, terminology drift across sections, and tentative hedging claims, producing the complete polished text, a unified terminology glossary, and a sentence-level edit rationale log while conserving all numeric values, citations, and hedge levels.",
+  "output_contract": {
+    "type": "object",
+    "required": [
+      "case_id",
+      "status",
+      "target_genre_and_style",
+      "polished_full_text",
+      "paper_metadata",
+      "terminology_glossary",
+      "polished_segments",
+      "change_log",
+      "quality_audit",
+      "uncertainty_and_gaps"
+    ],
+    "properties": {
+      "case_id": {
+        "type": "string",
+        "const": "synthetic-polish-example-01"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "success",
+          "partial",
+          "unreadable",
+          "missing_material",
+          "conflicting",
+          "error"
+        ]
+      },
+      "target_genre_and_style": {
+        "type": "object"
+      },
+      "polished_full_text": {
+        "type": "string"
+      },
+      "paper_metadata": {
+        "type": "object"
+      },
+      "terminology_glossary": {
+        "type": "array"
+      },
+      "polished_segments": {
+        "type": "array"
+      },
+      "change_log": {
+        "type": "array"
+      },
+      "quality_audit": {
+        "type": "object"
+      },
+      "uncertainty_and_gaps": {
+        "type": "array"
+      }
+    }
+  }
+}

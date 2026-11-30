@@ -1,0 +1,556 @@
+{
+  "synthetic_example_only": true,
+  "official_case": false,
+  "official_score": null,
+  "note": "Actual validated academic language polishing output produced by running scripts/polish_manuscript.py scaffold and validate --auto-repair on the synthetic 4-section catalysis draft fixture.",
+  "validation_summary": {
+    "valid": true,
+    "total_scaffold_anchors": 8,
+    "total_polished_segments": 8,
+    "total_sentence_edits": 6,
+    "total_glossary_terms": 3,
+    "terminology_consistency_rate": 1.0,
+    "numeric_and_unit_conservation_rate": 1.0,
+    "citation_and_ref_conservation_rate": 1.0,
+    "hedge_and_polarity_conservation_rate": 1.0,
+    "errors": []
+  },
+  "result": {
+    "case_id": "synthetic-polish-example-01",
+    "status": "success",
+    "target_genre_and_style": {
+      "target_genre": "journal_article",
+      "language_and_register": "Formal peer-reviewed catalysis journal English",
+      "minimal_edit_policy": "Eliminate Chinglish nominalizations, dangling modifiers, colloquialisms, and cross-section terminology drift while 100% conserving epistemic hedges, numeric bounds, units, sample sizes (N), and citations."
+    },
+    "polished_full_text": "1. Abstract\n\nWe investigated selective CO2 hydrogenation to methanol over dual-site Pt-In/CeO2 catalysts in a fixed-bed reactor [1,2]. Compared with monometallic In/CeO2, the dual-site Pt-In/CeO2 catalyst achieves a substantial improvement in methanol space-time yield (STY) while suppressing the reverse water-gas shift (RWGS) side reaction.\n\n2. Materials and Experimental Methods\n\nThe dual-site Pt-In/CeO2 catalysts were synthesized via sequential wet impregnation on CeO2 nanorods (BET surface area 84 m2/g) with 2.0 wt% In and 0.25 wt% Pt [3]. After the catalysts were pre-reduced at 300 C in pure H2 for 2 h, steady-state kinetic runs were conducted in a fixed-bed reactor at 260 C, 3.0 MPa, and a gas hourly space velocity (GHSV) of 24,000 mL/(g*h) across N = 3 independent batches.\n\n3. Results and Discussion\n\nAt 260 C and 3.0 MPa, the dual-site Pt-In/CeO2 catalyst achieved a CO2 conversion of 18.4 +/- 0.6% and a methanol selectivity of 81.2%, corresponding to a space-time yield (STY) of 0.68 g_MeOH/(g_cat*h). In situ DRIFTS observations suggest that atomic Pt promotion may partially lower the H2 dissociation barrier without accelerating RWGS. Omitting the 300 C H2 pre-reduction step reduces methanol selectivity to below 50%.\n\n4. Limitations and Conclusions\n\nAlthough dual-site Pt-In/CeO2 maintains stable methanol synthesis over 100 h at 260 C, rapid sintering occurs above 320 C, where InOx migration appears to partially encapsulate the Pt sites and reduces the space-time yield (STY) by 42%. Furthermore, tolerance to H2S flue-gas impurities (> 5 ppm) was not evaluated in this study [4].",
+    "paper_metadata": {
+      "source_path": "raw_manuscript.md",
+      "source_sha256": "f38768306cba3bd4d365a530883e5911e0a55b40ebe035db8dae9dd61567464c",
+      "source_format": "md",
+      "page_basis": "unpaginated",
+      "title": "1. Abstract",
+      "doi": null,
+      "year": null,
+      "authors": []
+    },
+    "terminology_glossary": [
+      {
+        "term_id": "term-01",
+        "canonical_term": "dual-site Pt-In/CeO2",
+        "bilingual_equivalent": "双位点 Pt-In/CeO2 催化剂",
+        "abbreviation": "",
+        "first_mention_format": "dual-site Pt-In/CeO2",
+        "first_mention_anchor_id": "md-p0002",
+        "rejected_variants": [
+          "double-point Pt-In/CeO2",
+          "twin-site Pt-In/CeO2"
+        ],
+        "occurrence_anchors": [
+          "md-p0002",
+          "md-p0004",
+          "md-p0006",
+          "md-p0008"
+        ],
+        "policy_note": "Unify 'double-point Pt-In/CeO2' to canonical catalysis terminology 'dual-site Pt-In/CeO2' across all sections.",
+        "evidence_anchors": [
+          {
+            "anchor_id": "md-p0002",
+            "page": null,
+            "section_id": "sec-01",
+            "quote": "selective CO2 hydrogenation to methanol over dual-site Pt-In/CeO2 catalysts",
+            "block_id": "md-p0002",
+            "paragraph_id": "md-p0002",
+            "section_title": "1. Abstract",
+            "source_path": "raw_manuscript.md",
+            "input_id": "raw_manuscript.md",
+            "method": "markdown_text",
+            "exact_quote": "selective CO2 hydrogenation to methanol over dual-site Pt-In/CeO2 catalysts",
+            "source_layer": "terminology_glossary[0](term-01).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "term_id": "term-02",
+        "canonical_term": "space-time yield",
+        "bilingual_equivalent": "时空产率 (STY)",
+        "abbreviation": "STY",
+        "first_mention_format": "space-time yield (STY)",
+        "first_mention_anchor_id": "md-p0002",
+        "rejected_variants": [
+          "space time yield"
+        ],
+        "occurrence_anchors": [
+          "md-p0002",
+          "md-p0006",
+          "md-p0008"
+        ],
+        "policy_note": "Hyphenate 'space-time yield (STY)' consistently.",
+        "evidence_anchors": [
+          {
+            "anchor_id": "md-p0002",
+            "page": null,
+            "section_id": "sec-01",
+            "quote": "methanol space time yield (STY) while suppressing reverse water-gas shift (RWGS).",
+            "block_id": "md-p0002",
+            "paragraph_id": "md-p0002",
+            "section_title": "1. Abstract",
+            "source_path": "raw_manuscript.md",
+            "input_id": "raw_manuscript.md",
+            "method": "markdown_text",
+            "exact_quote": "methanol space time yield (STY) while suppressing reverse water-gas shift (RWGS).",
+            "source_layer": "terminology_glossary[1](term-02).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "term_id": "term-03",
+        "canonical_term": "fixed-bed reactor",
+        "bilingual_equivalent": "固定床反应器",
+        "abbreviation": "",
+        "first_mention_format": "fixed-bed reactor",
+        "first_mention_anchor_id": "md-p0002",
+        "rejected_variants": [
+          "fixed bed reactor"
+        ],
+        "occurrence_anchors": [
+          "md-p0002",
+          "md-p0004"
+        ],
+        "policy_note": "Hyphenate compound modifier 'fixed-bed reactor' consistently.",
+        "evidence_anchors": [
+          {
+            "anchor_id": "md-p0004",
+            "page": null,
+            "section_id": "sec-02",
+            "quote": "steady-state runs were conducted in a fixed-bed reactor at 260 C, 3.0 MPa",
+            "block_id": "md-p0004",
+            "paragraph_id": "md-p0004",
+            "section_title": "2. Materials and Experimental Methods",
+            "source_path": "raw_manuscript.md",
+            "input_id": "raw_manuscript.md",
+            "method": "markdown_text",
+            "exact_quote": "steady-state runs were conducted in a fixed-bed reactor at 260 C, 3.0 MPa",
+            "source_layer": "terminology_glossary[2](term-03).evidence_anchors"
+          }
+        ]
+      }
+    ],
+    "polished_segments": [
+      {
+        "segment_id": "seg-01",
+        "anchor_id": "md-p0001",
+        "paragraph_id": "md-p0001",
+        "section_id": "sec-01",
+        "section_title": "1. Abstract",
+        "page": null,
+        "kind": "heading",
+        "state": "unchanged_already_optimal",
+        "original_text": "1. Abstract",
+        "polished_text": "1. Abstract",
+        "hedge_and_claim_conservation": "Unchanged section heading.",
+        "sentence_edits": [],
+        "evidence_anchors": [
+          {
+            "anchor_id": "md-p0001",
+            "page": null,
+            "section_id": "sec-01",
+            "quote": "1. Abstract",
+            "block_id": "md-p0001",
+            "paragraph_id": "md-p0001",
+            "section_title": "1. Abstract",
+            "source_path": "raw_manuscript.md",
+            "input_id": "raw_manuscript.md",
+            "method": "markdown_text",
+            "exact_quote": "1. Abstract",
+            "source_layer": "polished_segments[0](seg-01).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "segment_id": "seg-02",
+        "anchor_id": "md-p0002",
+        "paragraph_id": "md-p0002",
+        "section_id": "sec-01",
+        "section_title": "1. Abstract",
+        "page": null,
+        "kind": "paragraph",
+        "state": "polished",
+        "original_text": "We made a deep investigation on selective CO2 hydrogenation to methanol over dual-site Pt-In/CeO2 catalysts in a fixed bed reactor [1,2]. Compare with monometallic In/CeO2, the double-point Pt-In/CeO2 catalyst gets a very huge improvement in methanol space time yield (STY) while suppressing reverse water-gas shift (RWGS).",
+        "polished_text": "We investigated selective CO2 hydrogenation to methanol over dual-site Pt-In/CeO2 catalysts in a fixed-bed reactor [1,2]. Compared with monometallic In/CeO2, the dual-site Pt-In/CeO2 catalyst achieves a substantial improvement in methanol space-time yield (STY) while suppressing the reverse water-gas shift (RWGS) side reaction.",
+        "hedge_and_claim_conservation": "Conserved citations [1,2] and comparative scope while eliminating Chinglish nominalization ('made a deep investigation on'), colloquial booster ('very huge'), and terminology drift ('double-point Pt-In/CeO2').",
+        "sentence_edits": [
+          {
+            "edit_id": "seg-02-e01",
+            "anchor_id": "md-p0002",
+            "original_span": "We made a deep investigation on selective CO2 hydrogenation to methanol over dual-site Pt-In/CeO2 catalysts in a fixed bed reactor [1,2].",
+            "polished_span": "We investigated selective CO2 hydrogenation to methanol over dual-site Pt-In/CeO2 catalysts in a fixed-bed reactor [1,2].",
+            "edit_types": [
+              "chinglish_de_nominalization",
+              "punctuation_and_formatting",
+              "citation_and_symbol_protection"
+            ],
+            "rationale": "Replaced redundant Chinglish nominalization ('made a deep investigation on') with the direct academic verb 'investigated' and hyphenated 'fixed-bed reactor' while preserving [1,2].",
+            "meaning_and_hedge_preserved": true
+          },
+          {
+            "edit_id": "seg-02-e02",
+            "anchor_id": "md-p0002",
+            "original_span": "Compare with monometallic In/CeO2, the double-point Pt-In/CeO2 catalyst gets a very huge improvement in methanol space time yield (STY) while suppressing reverse water-gas shift (RWGS).",
+            "polished_span": "Compared with monometallic In/CeO2, the dual-site Pt-In/CeO2 catalyst achieves a substantial improvement in methanol space-time yield (STY) while suppressing the reverse water-gas shift (RWGS) side reaction.",
+            "edit_types": [
+              "grammar_syntax",
+              "terminology_unification",
+              "academic_register_tone"
+            ],
+            "rationale": "Corrected participial phrase ('Compare with' -> 'Compared with'), unified 'double-point Pt-In/CeO2' to locked term 'dual-site Pt-In/CeO2', hyphenated 'space-time yield (STY)', and replaced colloquial 'gets a very huge improvement' with 'achieves a substantial improvement'.",
+            "meaning_and_hedge_preserved": true
+          }
+        ],
+        "evidence_anchors": [
+          {
+            "anchor_id": "md-p0002",
+            "page": null,
+            "section_id": "sec-01",
+            "quote": "We made a deep investigation on selective CO2 hydrogenation to methanol over dual-site Pt-In/CeO2 catalysts in a fixed bed reactor [1,2]. Compare with monometallic In/CeO2, the double-point Pt-In/CeO2 catalyst gets a very huge improvement in methanol space time yield (STY) while suppressing reverse water-gas shift (RWGS).",
+            "block_id": "md-p0002",
+            "paragraph_id": "md-p0002",
+            "section_title": "1. Abstract",
+            "source_path": "raw_manuscript.md",
+            "input_id": "raw_manuscript.md",
+            "method": "markdown_text",
+            "exact_quote": "We made a deep investigation on selective CO2 hydrogenation to methanol over dual-site Pt-In/CeO2 catalysts in a fixed bed reactor [1,2]. Compare with monometallic In/CeO2, the double-point Pt-In/CeO2 catalyst gets a very huge improvement in methanol space time yield (STY) while suppressing reverse water-gas shift (RWGS).",
+            "source_layer": "polished_segments[1](seg-02).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "segment_id": "seg-03",
+        "anchor_id": "md-p0003",
+        "paragraph_id": "md-p0003",
+        "section_id": "sec-02",
+        "section_title": "2. Materials and Experimental Methods",
+        "page": null,
+        "kind": "heading",
+        "state": "unchanged_already_optimal",
+        "original_text": "2. Materials and Experimental Methods",
+        "polished_text": "2. Materials and Experimental Methods",
+        "hedge_and_claim_conservation": "Unchanged section heading.",
+        "sentence_edits": [],
+        "evidence_anchors": [
+          {
+            "anchor_id": "md-p0003",
+            "page": null,
+            "section_id": "sec-02",
+            "quote": "2. Materials and Experimental Methods",
+            "block_id": "md-p0003",
+            "paragraph_id": "md-p0003",
+            "section_title": "2. Materials and Experimental Methods",
+            "source_path": "raw_manuscript.md",
+            "input_id": "raw_manuscript.md",
+            "method": "markdown_text",
+            "exact_quote": "2. Materials and Experimental Methods",
+            "source_layer": "polished_segments[2](seg-03).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "segment_id": "seg-04",
+        "anchor_id": "md-p0004",
+        "paragraph_id": "md-p0004",
+        "section_id": "sec-02",
+        "section_title": "2. Materials and Experimental Methods",
+        "page": null,
+        "kind": "paragraph",
+        "state": "polished",
+        "original_text": "The dual-site Pt-In/CeO2 catalysts were synthesized by sequential wet impregnation on CeO2 nanorods (BET surface area 84 m2/g) with 2.0 wt% In and 0.25 wt% Pt [3]. Having pre-reduced at 300 C in pure H2 for 2 h, steady-state runs were conducted in a fixed-bed reactor at 260 C, 3.0 MPa, and gas hourly space velocity (GHSV) = 24,000 mL/(g*h) across N = 3 batches.",
+        "polished_text": "The dual-site Pt-In/CeO2 catalysts were synthesized via sequential wet impregnation on CeO2 nanorods (BET surface area 84 m2/g) with 2.0 wt% In and 0.25 wt% Pt [3]. After the catalysts were pre-reduced at 300 C in pure H2 for 2 h, steady-state kinetic runs were conducted in a fixed-bed reactor at 260 C, 3.0 MPa, and a gas hourly space velocity (GHSV) of 24,000 mL/(g*h) across N = 3 independent batches.",
+        "hedge_and_claim_conservation": "Conserved all synthesis loadings (84 m2/g, 2.0 wt% In, 0.25 wt% Pt), citation [3], pretreatment parameters (300 C, 2 h), and operating conditions (260 C, 3.0 MPa, GHSV = 24,000 mL/(g*h), N = 3).",
+        "sentence_edits": [
+          {
+            "edit_id": "seg-04-e01",
+            "anchor_id": "md-p0004",
+            "original_span": "Having pre-reduced at 300 C in pure H2 for 2 h, steady-state runs were conducted in a fixed-bed reactor at 260 C, 3.0 MPa, and gas hourly space velocity (GHSV) = 24,000 mL/(g*h) across N = 3 batches.",
+            "polished_span": "After the catalysts were pre-reduced at 300 C in pure H2 for 2 h, steady-state kinetic runs were conducted in a fixed-bed reactor at 260 C, 3.0 MPa, and a gas hourly space velocity (GHSV) of 24,000 mL/(g*h) across N = 3 independent batches.",
+            "edit_types": [
+              "grammar_syntax",
+              "academic_register_tone"
+            ],
+            "rationale": "Resolved the dangling modifier ('Having pre-reduced..., steady-state runs were conducted' implied the runs were pre-reduced) by introducing an explicit passive temporal clause ('After the catalysts were pre-reduced...').",
+            "meaning_and_hedge_preserved": true
+          }
+        ],
+        "evidence_anchors": [
+          {
+            "anchor_id": "md-p0004",
+            "page": null,
+            "section_id": "sec-02",
+            "quote": "The dual-site Pt-In/CeO2 catalysts were synthesized by sequential wet impregnation on CeO2 nanorods (BET surface area 84 m2/g) with 2.0 wt% In and 0.25 wt% Pt [3]. Having pre-reduced at 300 C in pure H2 for 2 h, steady-state runs were conducted in a fixed-bed reactor at 260 C, 3.0 MPa, and gas hourly space velocity (GHSV) = 24,000 mL/(g*h) across N = 3 batches.",
+            "block_id": "md-p0004",
+            "paragraph_id": "md-p0004",
+            "section_title": "2. Materials and Experimental Methods",
+            "source_path": "raw_manuscript.md",
+            "input_id": "raw_manuscript.md",
+            "method": "markdown_text",
+            "exact_quote": "The dual-site Pt-In/CeO2 catalysts were synthesized by sequential wet impregnation on CeO2 nanorods (BET surface area 84 m2/g) with 2.0 wt% In and 0.25 wt% Pt [3]. Having pre-reduced at 300 C in pure H2 for 2 h, steady-state runs were conducted in a fixed-bed reactor at 260 C, 3.0 MPa, and gas hourly space velocity (GHSV) = 24,000 mL/(g*h) across N = 3 batches.",
+            "source_layer": "polished_segments[3](seg-04).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "segment_id": "seg-05",
+        "anchor_id": "md-p0005",
+        "paragraph_id": "md-p0005",
+        "section_id": "sec-03",
+        "section_title": "3. Results and Discussion",
+        "page": null,
+        "kind": "heading",
+        "state": "unchanged_already_optimal",
+        "original_text": "3. Results and Discussion",
+        "polished_text": "3. Results and Discussion",
+        "hedge_and_claim_conservation": "Unchanged section heading.",
+        "sentence_edits": [],
+        "evidence_anchors": [
+          {
+            "anchor_id": "md-p0005",
+            "page": null,
+            "section_id": "sec-03",
+            "quote": "3. Results and Discussion",
+            "block_id": "md-p0005",
+            "paragraph_id": "md-p0005",
+            "section_title": "3. Results and Discussion",
+            "source_path": "raw_manuscript.md",
+            "input_id": "raw_manuscript.md",
+            "method": "markdown_text",
+            "exact_quote": "3. Results and Discussion",
+            "source_layer": "polished_segments[4](seg-05).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "segment_id": "seg-06",
+        "anchor_id": "md-p0006",
+        "paragraph_id": "md-p0006",
+        "section_id": "sec-03",
+        "section_title": "3. Results and Discussion",
+        "page": null,
+        "kind": "paragraph",
+        "state": "polished",
+        "original_text": "At 260 C and 3.0 MPa, the double-point Pt-In/CeO2 achieved a CO2 conversion of 18.4 +/- 0.6% and methanol selectivity of 81.2%, corresponding to a space-time yield (STY) of 0.68 g_MeOH/(g_cat*h). In-situ DRIFTS observations suggest that atomic Pt promotion may partially lower the H2 dissociation barrier without accelerating RWGS. Omitting the 300 C H2 pre-reduction step makes methanol selectivity drop below 50%.",
+        "polished_text": "At 260 C and 3.0 MPa, the dual-site Pt-In/CeO2 catalyst achieved a CO2 conversion of 18.4 +/- 0.6% and a methanol selectivity of 81.2%, corresponding to a space-time yield (STY) of 0.68 g_MeOH/(g_cat*h). In situ DRIFTS observations suggest that atomic Pt promotion may partially lower the H2 dissociation barrier without accelerating RWGS. Omitting the 300 C H2 pre-reduction step reduces methanol selectivity to below 50%.",
+        "hedge_and_claim_conservation": "Strictly conserved the tentative epistemic hedges ('suggest that', 'may partially lower') for the DRIFTS mechanistic hypothesis, negation ('without', 'Omitting'), and exact metrics (18.4 +/- 0.6%, 81.2%, 0.68 g_MeOH/(g_cat*h), 300 C, 50%).",
+        "sentence_edits": [
+          {
+            "edit_id": "seg-06-e01",
+            "anchor_id": "md-p0006",
+            "original_span": "At 260 C and 3.0 MPa, the double-point Pt-In/CeO2 achieved a CO2 conversion of 18.4 +/- 0.6% and methanol selectivity of 81.2%, corresponding to a space-time yield (STY) of 0.68 g_MeOH/(g_cat*h).",
+            "polished_span": "At 260 C and 3.0 MPa, the dual-site Pt-In/CeO2 catalyst achieved a CO2 conversion of 18.4 +/- 0.6% and a methanol selectivity of 81.2%, corresponding to a space-time yield (STY) of 0.68 g_MeOH/(g_cat*h).",
+            "edit_types": [
+              "terminology_unification",
+              "grammar_syntax"
+            ],
+            "rationale": "Unified drifting term 'double-point Pt-In/CeO2' to locked 'dual-site Pt-In/CeO2 catalyst' and added parallel indefinite article 'a methanol selectivity'.",
+            "meaning_and_hedge_preserved": true
+          },
+          {
+            "edit_id": "seg-06-e02",
+            "anchor_id": "md-p0006",
+            "original_span": "In-situ DRIFTS observations suggest that atomic Pt promotion may partially lower the H2 dissociation barrier without accelerating RWGS. Omitting the 300 C H2 pre-reduction step makes methanol selectivity drop below 50%.",
+            "polished_span": "In situ DRIFTS observations suggest that atomic Pt promotion may partially lower the H2 dissociation barrier without accelerating RWGS. Omitting the 300 C H2 pre-reduction step reduces methanol selectivity to below 50%.",
+            "edit_types": [
+              "hedge_and_modality_conservation",
+              "academic_register_tone"
+            ],
+            "rationale": "Standardized Latin phrase 'In situ' (unhyphenated), preserved tentative mechanistic hedging ('suggest that... may partially lower'), and replaced informal causative 'makes methanol selectivity drop' with 'reduces methanol selectivity to'.",
+            "meaning_and_hedge_preserved": true
+          }
+        ],
+        "evidence_anchors": [
+          {
+            "anchor_id": "md-p0006",
+            "page": null,
+            "section_id": "sec-03",
+            "quote": "At 260 C and 3.0 MPa, the double-point Pt-In/CeO2 achieved a CO2 conversion of 18.4 +/- 0.6% and methanol selectivity of 81.2%, corresponding to a space-time yield (STY) of 0.68 g_MeOH/(g_cat*h). In-situ DRIFTS observations suggest that atomic Pt promotion may partially lower the H2 dissociation barrier without accelerating RWGS. Omitting the 300 C H2 pre-reduction step makes methanol selectivity drop below 50%.",
+            "block_id": "md-p0006",
+            "paragraph_id": "md-p0006",
+            "section_title": "3. Results and Discussion",
+            "source_path": "raw_manuscript.md",
+            "input_id": "raw_manuscript.md",
+            "method": "markdown_text",
+            "exact_quote": "At 260 C and 3.0 MPa, the double-point Pt-In/CeO2 achieved a CO2 conversion of 18.4 +/- 0.6% and methanol selectivity of 81.2%, corresponding to a space-time yield (STY) of 0.68 g_MeOH/(g_cat*h). In-situ DRIFTS observations suggest that atomic Pt promotion may partially lower the H2 dissociation barrier without accelerating RWGS. Omitting the 300 C H2 pre-reduction step makes methanol selectivity drop below 50%.",
+            "source_layer": "polished_segments[5](seg-06).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "segment_id": "seg-07",
+        "anchor_id": "md-p0007",
+        "paragraph_id": "md-p0007",
+        "section_id": "sec-04",
+        "section_title": "4. Limitations and Conclusions",
+        "page": null,
+        "kind": "heading",
+        "state": "unchanged_already_optimal",
+        "original_text": "4. Limitations and Conclusions",
+        "polished_text": "4. Limitations and Conclusions",
+        "hedge_and_claim_conservation": "Unchanged section heading.",
+        "sentence_edits": [],
+        "evidence_anchors": [
+          {
+            "anchor_id": "md-p0007",
+            "page": null,
+            "section_id": "sec-04",
+            "quote": "4. Limitations and Conclusions",
+            "block_id": "md-p0007",
+            "paragraph_id": "md-p0007",
+            "section_title": "4. Limitations and Conclusions",
+            "source_path": "raw_manuscript.md",
+            "input_id": "raw_manuscript.md",
+            "method": "markdown_text",
+            "exact_quote": "4. Limitations and Conclusions",
+            "source_layer": "polished_segments[6](seg-07).evidence_anchors"
+          }
+        ]
+      },
+      {
+        "segment_id": "seg-08",
+        "anchor_id": "md-p0008",
+        "paragraph_id": "md-p0008",
+        "section_id": "sec-04",
+        "section_title": "4. Limitations and Conclusions",
+        "page": null,
+        "kind": "paragraph",
+        "state": "polished",
+        "original_text": "Although dual-site Pt-In/CeO2 maintains stable methanol synthesis over 100 h at 260 C, rapid sintering occurs above 320 C where InOx migration appears to partially encapsulate Pt sites and reduces space-time yield (STY) by 42%. Furthermore, tolerance to H2S flue-gas impurities (> 5 ppm) was not evaluated in this study [4].",
+        "polished_text": "Although dual-site Pt-In/CeO2 maintains stable methanol synthesis over 100 h at 260 C, rapid sintering occurs above 320 C, where InOx migration appears to partially encapsulate the Pt sites and reduces the space-time yield (STY) by 42%. Furthermore, tolerance to H2S flue-gas impurities (> 5 ppm) was not evaluated in this study [4].",
+        "hedge_and_claim_conservation": "Conserved concessive boundary ('Although... over 100 h at 260 C'), thermal failure threshold ('above 320 C'), tentative encapsulation hedge ('appears to partially encapsulate'), 42% STY drop, negation ('was not evaluated'), and citation [4].",
+        "sentence_edits": [
+          {
+            "edit_id": "seg-08-e01",
+            "anchor_id": "md-p0008",
+            "original_span": "Although dual-site Pt-In/CeO2 maintains stable methanol synthesis over 100 h at 260 C, rapid sintering occurs above 320 C where InOx migration appears to partially encapsulate Pt sites and reduces space-time yield (STY) by 42%.",
+            "polished_span": "Although dual-site Pt-In/CeO2 maintains stable methanol synthesis over 100 h at 260 C, rapid sintering occurs above 320 C, where InOx migration appears to partially encapsulate the Pt sites and reduces the space-time yield (STY) by 42%.",
+            "edit_types": [
+              "punctuation_and_formatting",
+              "grammar_syntax",
+              "hedge_and_modality_conservation"
+            ],
+            "rationale": "Added non-restrictive comma before 'where', inserted definite articles ('the Pt sites', 'the space-time yield (STY)'), and strictly conserved the tentative modifier 'appears to partially encapsulate'.",
+            "meaning_and_hedge_preserved": true
+          }
+        ],
+        "evidence_anchors": [
+          {
+            "anchor_id": "md-p0008",
+            "page": null,
+            "section_id": "sec-04",
+            "quote": "Although dual-site Pt-In/CeO2 maintains stable methanol synthesis over 100 h at 260 C, rapid sintering occurs above 320 C where InOx migration appears to partially encapsulate Pt sites and reduces space-time yield (STY) by 42%. Furthermore, tolerance to H2S flue-gas impurities (> 5 ppm) was not evaluated in this study [4].",
+            "block_id": "md-p0008",
+            "paragraph_id": "md-p0008",
+            "section_title": "4. Limitations and Conclusions",
+            "source_path": "raw_manuscript.md",
+            "input_id": "raw_manuscript.md",
+            "method": "markdown_text",
+            "exact_quote": "Although dual-site Pt-In/CeO2 maintains stable methanol synthesis over 100 h at 260 C, rapid sintering occurs above 320 C where InOx migration appears to partially encapsulate Pt sites and reduces space-time yield (STY) by 42%. Furthermore, tolerance to H2S flue-gas impurities (> 5 ppm) was not evaluated in this study [4].",
+            "source_layer": "polished_segments[7](seg-08).evidence_anchors"
+          }
+        ]
+      }
+    ],
+    "change_log": [
+      {
+        "edit_id": "seg-02-e01",
+        "anchor_id": "md-p0002",
+        "original_span": "We made a deep investigation on selective CO2 hydrogenation to methanol over dual-site Pt-In/CeO2 catalysts in a fixed bed reactor [1,2].",
+        "polished_span": "We investigated selective CO2 hydrogenation to methanol over dual-site Pt-In/CeO2 catalysts in a fixed-bed reactor [1,2].",
+        "edit_types": [
+          "chinglish_de_nominalization",
+          "punctuation_and_formatting",
+          "citation_and_symbol_protection"
+        ],
+        "rationale": "Replaced redundant Chinglish nominalization ('made a deep investigation on') with the direct academic verb 'investigated' and hyphenated 'fixed-bed reactor' while preserving [1,2].",
+        "meaning_and_hedge_preserved": true
+      },
+      {
+        "edit_id": "seg-02-e02",
+        "anchor_id": "md-p0002",
+        "original_span": "Compare with monometallic In/CeO2, the double-point Pt-In/CeO2 catalyst gets a very huge improvement in methanol space time yield (STY) while suppressing reverse water-gas shift (RWGS).",
+        "polished_span": "Compared with monometallic In/CeO2, the dual-site Pt-In/CeO2 catalyst achieves a substantial improvement in methanol space-time yield (STY) while suppressing the reverse water-gas shift (RWGS) side reaction.",
+        "edit_types": [
+          "grammar_syntax",
+          "terminology_unification",
+          "academic_register_tone"
+        ],
+        "rationale": "Corrected participial phrase ('Compare with' -> 'Compared with'), unified 'double-point Pt-In/CeO2' to locked term 'dual-site Pt-In/CeO2', hyphenated 'space-time yield (STY)', and replaced colloquial 'gets a very huge improvement' with 'achieves a substantial improvement'.",
+        "meaning_and_hedge_preserved": true
+      },
+      {
+        "edit_id": "seg-04-e01",
+        "anchor_id": "md-p0004",
+        "original_span": "Having pre-reduced at 300 C in pure H2 for 2 h, steady-state runs were conducted in a fixed-bed reactor at 260 C, 3.0 MPa, and gas hourly space velocity (GHSV) = 24,000 mL/(g*h) across N = 3 batches.",
+        "polished_span": "After the catalysts were pre-reduced at 300 C in pure H2 for 2 h, steady-state kinetic runs were conducted in a fixed-bed reactor at 260 C, 3.0 MPa, and a gas hourly space velocity (GHSV) of 24,000 mL/(g*h) across N = 3 independent batches.",
+        "edit_types": [
+          "grammar_syntax",
+          "academic_register_tone"
+        ],
+        "rationale": "Resolved the dangling modifier ('Having pre-reduced..., steady-state runs were conducted' implied the runs were pre-reduced) by introducing an explicit passive temporal clause ('After the catalysts were pre-reduced...').",
+        "meaning_and_hedge_preserved": true
+      },
+      {
+        "edit_id": "seg-06-e01",
+        "anchor_id": "md-p0006",
+        "original_span": "At 260 C and 3.0 MPa, the double-point Pt-In/CeO2 achieved a CO2 conversion of 18.4 +/- 0.6% and methanol selectivity of 81.2%, corresponding to a space-time yield (STY) of 0.68 g_MeOH/(g_cat*h).",
+        "polished_span": "At 260 C and 3.0 MPa, the dual-site Pt-In/CeO2 catalyst achieved a CO2 conversion of 18.4 +/- 0.6% and a methanol selectivity of 81.2%, corresponding to a space-time yield (STY) of 0.68 g_MeOH/(g_cat*h).",
+        "edit_types": [
+          "terminology_unification",
+          "grammar_syntax"
+        ],
+        "rationale": "Unified drifting term 'double-point Pt-In/CeO2' to locked 'dual-site Pt-In/CeO2 catalyst' and added parallel indefinite article 'a methanol selectivity'.",
+        "meaning_and_hedge_preserved": true
+      },
+      {
+        "edit_id": "seg-06-e02",
+        "anchor_id": "md-p0006",
+        "original_span": "In-situ DRIFTS observations suggest that atomic Pt promotion may partially lower the H2 dissociation barrier without accelerating RWGS. Omitting the 300 C H2 pre-reduction step makes methanol selectivity drop below 50%.",
+        "polished_span": "In situ DRIFTS observations suggest that atomic Pt promotion may partially lower the H2 dissociation barrier without accelerating RWGS. Omitting the 300 C H2 pre-reduction step reduces methanol selectivity to below 50%.",
+        "edit_types": [
+          "hedge_and_modality_conservation",
+          "academic_register_tone"
+        ],
+        "rationale": "Standardized Latin phrase 'In situ' (unhyphenated), preserved tentative mechanistic hedging ('suggest that... may partially lower'), and replaced informal causative 'makes methanol selectivity drop' with 'reduces methanol selectivity to'.",
+        "meaning_and_hedge_preserved": true
+      },
+      {
+        "edit_id": "seg-08-e01",
+        "anchor_id": "md-p0008",
+        "original_span": "Although dual-site Pt-In/CeO2 maintains stable methanol synthesis over 100 h at 260 C, rapid sintering occurs above 320 C where InOx migration appears to partially encapsulate Pt sites and reduces space-time yield (STY) by 42%.",
+        "polished_span": "Although dual-site Pt-In/CeO2 maintains stable methanol synthesis over 100 h at 260 C, rapid sintering occurs above 320 C, where InOx migration appears to partially encapsulate the Pt sites and reduces the space-time yield (STY) by 42%.",
+        "edit_types": [
+          "punctuation_and_formatting",
+          "grammar_syntax",
+          "hedge_and_modality_conservation"
+        ],
+        "rationale": "Added non-restrictive comma before 'where', inserted definite articles ('the Pt sites', 'the space-time yield (STY)'), and strictly conserved the tentative modifier 'appears to partially encapsulate'.",
+        "meaning_and_hedge_preserved": true
+      }
+    ],
+    "uncertainty_and_gaps": [
+      {
+        "kind": "ambiguous_author_intent",
+        "target": "md-p0008",
+        "detail": "Tolerance to H2S flue-gas impurities (> 5 ppm) was explicitly not evaluated in the author's draft [4]; negative polarity was strictly conserved.",
+        "human_action": "Confirm whether future sulfur-poisoning test plans should be mentioned in the outlook."
+      }
+    ],
+    "quality_audit": {
+      "total_source_anchors": 8,
+      "polished_segments_count": 8,
+      "total_sentence_edits": 6,
+      "locked_glossary_terms_count": 3,
+      "terminology_consistency_rate": 1.0,
+      "numeric_and_unit_conservation_rate": 1.0,
+      "citation_and_ref_conservation_rate": 1.0,
+      "hedge_and_polarity_conservation_rate": 1.0
+    }
+  }
+}

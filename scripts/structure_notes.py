@@ -361,6 +361,13 @@ def extract_anchors_from_jats_xml(
             meta["title"] = normalize_ws("".join(elem.itertext()))
         elif ln == "article-id" and elem.attrib.get("pub-id-type") == "doi" and not meta["doi"]:
             meta["doi"] = normalize_ws("".join(elem.itertext()))
+        elif ln == "pub-date" and not meta["year"]:
+            for sub in elem.iter():
+                if local_name(sub.tag) == "year":
+                    y_txt = normalize_ws("".join(sub.itertext()))
+                    if re.fullmatch(r"\d{4}", y_txt):
+                        meta["year"] = int(y_txt)
+                        break
         elif ln == "contrib" and elem.attrib.get("contrib-type", "author") == "author":
             surname = ""
             given = ""
@@ -412,37 +419,88 @@ def extract_anchors_from_jats_xml(
         )
 
     p_counter = 0
+    seen_elems: set[int] = set()
+
+    def walk_sec(sec_elem: ET.Element, parent_title: str = "") -> None:
+        nonlocal p_counter
+        title_el = next((c for c in sec_elem if local_name(c.tag) == "title"), None)
+        own_title = normalize_ws("".join(title_el.itertext())) if title_el is not None else ""
+        if parent_title and own_title:
+            sec_title = f"{parent_title} / {own_title}"
+        else:
+            sec_title = own_title or parent_title or "Section"
+        for child in sec_elem:
+            cln = local_name(child.tag)
+            if cln == "sec":
+                walk_sec(child, sec_title)
+            elif cln == "p":
+                seen_elems.add(id(child))
+                txt = normalize_ws("".join(child.itertext()))
+                if txt:
+                    p_counter += 1
+                    aid = child.attrib.get("id") or f"jats-p{p_counter:04d}"
+                    register_anchor(aid, sec_title, "paragraph", txt)
+            elif cln == "fig":
+                seen_elems.add(id(child))
+                txt = normalize_ws("".join(child.itertext()))
+                if txt:
+                    p_counter += 1
+                    aid = child.attrib.get("id") or f"jats-fig-{p_counter:04d}"
+                    register_anchor(aid, sec_title, "caption", txt)
+            elif cln == "table-wrap":
+                seen_elems.add(id(child))
+                txt = normalize_ws("".join(child.itertext()))
+                if txt:
+                    p_counter += 1
+                    aid = child.attrib.get("id") or f"jats-tbl-{p_counter:04d}"
+                    register_anchor(aid, sec_title, "table", txt)
+            elif cln in {"list", "boxed-text", "disp-quote", "supplementary-material", "app"}:
+                for sub_p in child.iter():
+                    if local_name(sub_p.tag) == "p" and id(sub_p) not in seen_elems:
+                        seen_elems.add(id(sub_p))
+                        txt = normalize_ws("".join(sub_p.itertext()))
+                        if txt:
+                            p_counter += 1
+                            aid = sub_p.attrib.get("id") or f"jats-p{p_counter:04d}"
+                            register_anchor(aid, sec_title, "paragraph", txt)
+
     for elem in root.iter():
-        ln = local_name(elem.tag)
-        if ln == "abstract":
-            abs_text = normalize_ws("".join(elem.itertext()))
-            if abs_text:
-                p_counter += 1
-                aid = elem.attrib.get("id") or f"jats-abs-{p_counter:02d}"
-                register_anchor(aid, "Abstract", "paragraph", abs_text)
-        elif ln == "sec":
-            title_el = next((c for c in elem if local_name(c.tag) == "title"), None)
-            sec_title = normalize_ws("".join(title_el.itertext())) if title_el is not None else "Section"
-            for child in elem:
+        if local_name(elem.tag) == "abstract" and id(elem) not in seen_elems:
+            seen_elems.add(id(elem))
+            abs_ps = [c for c in elem.iter() if local_name(c.tag) == "p"]
+            if len(abs_ps) > 1:
+                for ap in abs_ps:
+                    seen_elems.add(id(ap))
+                    txt = normalize_ws("".join(ap.itertext()))
+                    if txt:
+                        p_counter += 1
+                        aid = ap.attrib.get("id") or f"jats-abs-{p_counter:02d}"
+                        register_anchor(aid, "Abstract", "paragraph", txt)
+            else:
+                abs_text = normalize_ws("".join(elem.itertext()))
+                if abs_text:
+                    p_counter += 1
+                    aid = elem.attrib.get("id") or f"jats-abs-{p_counter:02d}"
+                    register_anchor(aid, "Abstract", "paragraph", abs_text)
+
+    for top in root:
+        tln = local_name(top.tag)
+        if tln in {"body", "back"}:
+            for child in top:
                 cln = local_name(child.tag)
-                if cln == "p":
+                if cln == "sec":
+                    walk_sec(child)
+                elif cln == "app-group":
+                    for app in child:
+                        if local_name(app.tag) in {"app", "sec"}:
+                            walk_sec(app, "Appendix")
+                elif cln == "p" and id(child) not in seen_elems:
+                    seen_elems.add(id(child))
                     txt = normalize_ws("".join(child.itertext()))
                     if txt:
                         p_counter += 1
                         aid = child.attrib.get("id") or f"jats-p{p_counter:04d}"
-                        register_anchor(aid, sec_title, "paragraph", txt)
-                elif cln == "fig":
-                    txt = normalize_ws("".join(child.itertext()))
-                    if txt:
-                        p_counter += 1
-                        aid = child.attrib.get("id") or f"jats-fig-{p_counter:04d}"
-                        register_anchor(aid, sec_title, "caption", txt)
-                elif cln == "table-wrap":
-                    txt = normalize_ws("".join(child.itertext()))
-                    if txt:
-                        p_counter += 1
-                        aid = child.attrib.get("id") or f"jats-tbl-{p_counter:04d}"
-                        register_anchor(aid, sec_title, "table", txt)
+                        register_anchor(aid, "Main Body", "paragraph", txt)
 
     if not anchors:
         for elem in root.iter():
@@ -935,8 +993,9 @@ def enrich_evidence_anchor_dict(
 def auto_repair_evidence_anchor(
     ev: dict[str, Any],
     anchor_index: dict[str, dict[str, Any]],
+    ordered_anchors: list[dict[str, Any]] | None = None,
 ) -> tuple[dict[str, Any] | None, str | None]:
-    """If an anchor_id has a typo or the quote belongs to an adjacent anchor, locate the unique
+    """If an anchor_id has a typo or the quote belongs to an adjacent anchor, locate the
     anchor in anchor_index containing the verbatim quote and return its anchor record."""
     aid = str(ev.get("anchor_id") or "")
     quote = str(ev.get("quote") or ev.get("exact_quote") or "").strip()
@@ -948,13 +1007,32 @@ def auto_repair_evidence_anchor(
             ev["exact_quote"] = expanded
             return src, f"Expanded ellipsis quote in {aid!r} to continuous verbatim substring"
         return src, None
-    if not quote or len(quote) < 10:
+    if not quote or len(quote) < 6:
         return src, None
     matching_anchors = [
         cand for cand in anchor_index.values() if verify_quote_in_anchor(quote, cand.get("text", ""))
     ]
+    matched: dict[str, Any] | None = None
     if len(matching_anchors) == 1:
         matched = matching_anchors[0]
+    elif len(matching_anchors) > 1:
+        # Disambiguate multiple matches by section_id, page, and proximity in ordered_anchors
+        target_sec = str(ev.get("section_id") or (src.get("section_id") if src else "") or "")
+        target_page = ev.get("page") if ev.get("page") is not None else (src.get("page") if src else None)
+        idx_map = {str(a["anchor_id"]): i for i, a in enumerate(ordered_anchors or []) if a.get("anchor_id")}
+        orig_pos = idx_map.get(aid)
+
+        def rank_candidate(cand: dict[str, Any]) -> tuple[int, int, int]:
+            sec_penalty = 0 if (target_sec and cand.get("section_id") == target_sec) else 1
+            page_penalty = 0 if (target_page is not None and cand.get("page") == target_page) else 1
+            c_pos = idx_map.get(str(cand.get("anchor_id")), 999999)
+            dist = abs(c_pos - orig_pos) if orig_pos is not None else c_pos
+            return (sec_penalty, page_penalty, dist)
+
+        matching_anchors.sort(key=rank_candidate)
+        matched = matching_anchors[0]
+
+    if matched is not None:
         old_aid = aid or "<missing>"
         new_aid = str(matched["anchor_id"])
         ev["anchor_id"] = new_aid
@@ -964,7 +1042,41 @@ def auto_repair_evidence_anchor(
         if expanded:
             ev["quote"] = expanded
             ev["exact_quote"] = expanded
-        return matched, f"Auto-aligned anchor_id {old_aid!r} -> {new_aid!r} by unique verbatim quote match"
+        return matched, f"Auto-aligned anchor_id {old_aid!r} -> {new_aid!r} by verbatim quote match"
+
+    # Cross-block boundary quote check: if quote spans two consecutive blocks in reading order
+    if ordered_anchors and len(quote) >= 12:
+        for i in range(len(ordered_anchors) - 1):
+            a1 = ordered_anchors[i]
+            a2 = ordered_anchors[i + 1]
+            combined = f"{a1.get('text', '')} {a2.get('text', '')}"
+            if verify_quote_in_anchor(quote, combined):
+                target = a1 if (aid == a1.get("anchor_id") or aid != a2.get("anchor_id")) else a2
+                t_text = normalize_ws(str(target.get("text") or ""))
+                # Trim quote to the verbatim overlap inside target anchor
+                words = normalize_ws(quote).split()
+                trimmed = ""
+                if target is a1:
+                    for k in range(len(words), 1, -1):
+                        cand_q = " ".join(words[:k])
+                        if verify_quote_in_anchor(cand_q, t_text):
+                            trimmed = cand_q
+                            break
+                else:
+                    for k in range(len(words)):
+                        cand_q = " ".join(words[k:])
+                        if verify_quote_in_anchor(cand_q, t_text):
+                            trimmed = cand_q
+                            break
+                if trimmed and len(trimmed) >= 8:
+                    old_aid = aid or "<missing>"
+                    new_aid = str(target["anchor_id"])
+                    ev["anchor_id"] = new_aid
+                    ev["page"] = target.get("page")
+                    ev["section_id"] = target.get("section_id")
+                    ev["quote"] = trimmed
+                    ev["exact_quote"] = trimmed
+                    return target, f"Trimmed cross-block boundary quote to verbatim span in {new_aid!r} (from {old_aid!r})"
     return src, None
 
 
@@ -1332,7 +1444,9 @@ def validate_notes(
             aid = str(ev.get("anchor_id") or "")
             src_anchor = anchor_index.get(aid)
             if allow_auto_repair:
-                src_anchor, repair_msg = auto_repair_evidence_anchor(ev, anchor_index)
+                src_anchor, repair_msg = auto_repair_evidence_anchor(
+                    ev, anchor_index, ordered_anchors=scaffold.get("anchors") or []
+                )
                 aid = str(ev.get("anchor_id") or "")
                 if repair_msg:
                     repairs_applied.append(f"{context_label}[{idx}]: {repair_msg}")
@@ -1368,8 +1482,18 @@ def validate_notes(
                 errors.append(f"{context_label}[{idx}]: anchor {aid} is missing a verbatim quote")
                 continue
             if not verify_quote_in_anchor(quote, src_anchor.get("text", "")):
+                candidate_aids = [
+                    str(c["anchor_id"])
+                    for c in anchor_index.values()
+                    if verify_quote_in_anchor(quote, c.get("text", ""))
+                ]
+                hint = (
+                    f" (found in anchor(s) {candidate_aids[:3]}; run validate --auto-repair or update anchor_id)"
+                    if candidate_aids
+                    else f" (anchor {aid} actual text: {normalize_ws(str(src_anchor.get('text', '')))[:140]!r})"
+                )
                 errors.append(
-                    f"{context_label}[{idx}]: quote {quote[:60]!r} not found verbatim in source anchor {aid}"
+                    f"{context_label}[{idx}]: quote {quote[:60]!r} not found verbatim in source anchor {aid}{hint}"
                 )
             else:
                 verified_refs += 1

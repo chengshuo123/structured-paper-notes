@@ -1,53 +1,52 @@
-# Introduction and Related Work Writer — v3.0
+# Introduction and Related Work Writer v3.1
 
-A reusable Skill for 写作08｜引言与相关工作写作 (`product-arena-04-4b82ad21`). It turns supplied literature and current-study records into editable Introduction/Related Work prose, a comparative literature map, scoped gap reasoning, bounded contributions and a claim-level citation audit.
+Scientific writing Skill for product-arena-04-4b82ad21. Public source: https://github.com/chengshuo123/structured-paper-notes/tree/main/product-arena-04-4b82ad21
 
-Public source: https://github.com/chengshuo123/structured-paper-notes/tree/main/product-arena-04-4b82ad21
+The Agent writes coherent Introduction/Related Work prose from actual supplied literature and study records. It compares routes, derives bounded gaps, aligns contributions and retains checkable sources. The actual task's language, audience, length, citation format and output contract take priority.
 
-## Install and invoke
+## Quick use
 
-Use Python 3.10+ and install `requirements.txt` in the local runtime: PyMuPDF >=1.24,<1.27 and jsonschema >=4,<5. OCR is optional and needs the runtime's Tesseract/language packs. No model API key or external retrieval endpoint is used by these scripts. Load `SKILL.md` in an Agent and ask it to write or revise an introduction/related-work section from actual supplied materials.
+Load SKILL.md, read the case and attachments, then write the requested manuscript and result.json directly. case.json may itself contain literature or current-study facts: read it fully.
+
+Optional helpers:
 
 ```sh
-python scripts/write_intro_related.py init-partial --case /input/case.json --out /app/output/result.json
-python scripts/write_intro_related.py scaffold /input --case-id ACTUAL_CASE_ID --out /app/work/scaffold.json
-python scripts/write_intro_related.py dump-sections /app/work/scaffold.json --out-md /app/work/sections_full.md
-# Agent reads the full pack and writes /app/work/intro_related.json from actual evidence.
-python scripts/write_intro_related.py finish --scaffold /app/work/scaffold.json --draft /app/work/intro_related.json --case /input/case.json --auto-repair --out /app/output/result.json
+python scripts/writing_runtime.py prepare --case /input/case.json --input /input --work /app/work
+# Read case_full.md AND sources_full.md; Agent authors result and manuscript.
+python scripts/writing_runtime.py deliver --case /input/case.json --result /app/output/result.json --manuscript /app/output/manuscript.md --audit /app/output/writing_audit.json --scaffold /app/work/scaffold.json --out /app/output
 ```
 
-A complete synthetic interface packet is in `examples/`; it is not an official case. The external regression script demonstrates a reproducible call without a model, using a labeled synthetic draft. The manuscript itself is authored by the Agent at runtime.
+Supports nested PDF, JATS XML/JSON, DOCX, Markdown/text/LaTeX source text and BibTeX/RIS metadata. Python 3.10+; requirements.txt contains PyMuPDF and jsonschema. OCR additionally requires runtime Tesseract/language packs. No model API key is needed. Use available runtime document tools or direct reading if a helper fails.
 
-## Methods
+## Architecture
 
-1. Recursively index actual PDF/JATS XML/JSON/DOCX/Markdown/text/LaTeX material and BibTeX/RIS metadata. Namespace all anchors so equal paragraph IDs in different papers cannot collide. Distinguish source text from candidate citation metadata. Do not invent missing metadata from a filename or task label.
-2. Read the full untruncated evidence pack. Build a literature matrix and classify prior work versus current-study methods/results.
-3. Compare works on explicit scientific axes, preserve conditions, reason from documented premises to bounded gaps, and map contributions to actual current-study evidence.
-4. Save cohesive prose before elaborating the audit. Review factual clauses separately against their source quotes and keep each citation beside the supported claim.
-5. Check exact quotes/locators, reference identity and ownership, local numeric tokens, gap/contribution links and the real output contract. Unknown required fields fail visibly; direct `contract_result` supports case-specific nested structures.
+- SKILL.md: concise scientific writing workflow, evidence discipline and early delivery.
+- scripts/writing_runtime.py: complete case plus attachment reading pack, direct contract/evidence check, preservation of actual work.
+- scripts/source_index.py and parse_pdf.py: namespaced multi-format source indexing and column-aware PDF extraction.
+- scripts/contract_io.py: JSON Schema and field-description normalization. Native output is authored directly, avoiding brittle alias projection.
+- scripts/write_intro_related.py: legacy advanced validator. Its private draft schema is optional and is not on the v3.1 required execution path.
+- references/writing-playbook.md: comparison, gap inference, contribution and editorial checks.
+- references/runtime.md and intro-related-schema.md: runtime, recovery and compact evidence audit.
+- examples/: fictional interface data and illustrative outputs only; not official case answers.
 
-`finish` emits `result.json`, `manuscript.md`, `writing_audit.json/.md`, `claim_evidence.csv`, `citation_coverage.csv`, `related_work_taxonomy.csv` and `validation_report.json`. If validation fails, it saves `result_candidate.json` while retaining the last result checkpoint. The audit reports its scientific verification limits.
+## What changed after v3.0
 
-## Files
+The previous official attempt scored 53.6667, below v2.5's 62.6667; local engineering passes did not prove writing quality. v3.1 addresses reproducible design risks without asserting access to hidden execution logs:
 
-- `SKILL.md`: actual runtime instructions, failure handling and budget.
-- `scripts/write_intro_related.py`: workflow CLI, exact provenance and writing-audit checks.
-- `scripts/source_index.py`: multi-format/source index and complete reading pack.
-- `scripts/contract_io.py`: conservative schema projection and validation.
-- `scripts/parse_pdf.py`: reused column-aware parser from the supplied reference package; physical page/bbox and table extraction.
-- `references/writing-playbook.md`: paragraph design, fair comparison, gap inference, contribution and editorial review.
-- `references/intro-related-schema.md`: working audit interface.
-- `references/runtime.md`: real-case contract and recovery.
-- `references/evaluation-rubric.md`: 12 review criteria, local tests and explicit limits.
-- `templates/intro-related-template.json`: empty reusable working structure.
-- `examples/`: explicitly synthetic input, contract, invocation and illustrative manuscript/audit.
+1. Read embedded case materials as well as attachments; preserve the complete actual case in the reading pack.
+2. Save populated manuscript/result early, and retain actual work even when advisory validation reports an issue.
+3. Remove compulsory duplicate sentence audits and private-draft-schema publication gates from the default flow.
+4. Spend the budget on coherent synthesis, full relevant literature coverage, gap premises and substantive evidence-backed contributions.
+5. Normalize common field-description contract wrappers, and treat audit completeness separately from scientific run status.
 
-## Compatibility and limitations
+These are engineering/design changes, not a promised score gain. Only the platform evaluation can establish improvement.
 
-Chinese and English prose, numeric or author-year citations, scientific disciplines with supplied evidence. The helpers check provenance and structure, not scientific novelty, causal interpretation, metric comparability or stylistic quality. LaTeX is indexed as text, not semantically compiled; Office/LaTeX exports and actual previews use external runtime tools only if requested. Complex scans, malformed files, unmatched bibliographies and missing study records require honest partial results. A metadata-only bibliography cannot justify a scientific claim.
+## Boundaries
 
-This revision repairs v2.5's disconnected PDF indexing, source-ID collisions, weak citation identity checks and empty-field contract coercion. No official score or baseline gain is claimed for v3.0 before platform evaluation. Tests and evaluation reports live outside the submitted Skill; only reusable code and labeled interface examples are bundled.
+Exact quotes do not prove entailment. Numeric equality does not prove comparable units, denominators or protocols. Missing evidence does not establish a field-wide gap. Metadata-only records cannot support findings. No software check certifies scientific novelty, causal interpretation or prose quality; the Agent performs a separate source-reading editorial review.
 
-## Maintenance
+Chinese/English prose and common citation formats are supported. Unknown journal style uses a consistent disclosed convention. Missing results produce bounded objectives, not invented gains. Conflicts preserve both source accounts. Requested rendered Office/LaTeX outputs require actual runtime render tools.
 
-Version 3.0. Preserve original evidence when upgrading a parser. Add regression cases for new formats and contract variants. Recheck schema projection and source ownership after every change. The public repository records revision history; this package introduces no additional license grant for third-party scientific materials.
+## Reproduction
+
+The external test_writing08_v31.py exercises embedded-case input, preservation under advisory errors, direct strict schemas, native locators, state preservation and scientific notation without heuristic false publication blocks. Synthetic examples are clearly labeled. Test workspaces, traces and formal evaluation outputs are not bundled as Skill resources. Prior-version regressions remain separate and do not imply official performance.

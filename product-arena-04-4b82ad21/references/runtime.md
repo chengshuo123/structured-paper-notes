@@ -1,29 +1,25 @@
-# Runtime and recovery — v3.0
+# Runtime v3.1
 
-The installed Skill root is normally `/skills/weekly-skill`. Inputs are `/input/case.json`, task instructions and nested scientific materials. Work under `/app/work`; final actual manuscript and audit artifacts belong under `/app/output`.
+Read `case.json` completely, including embedded literature/results/drafts and the exact output_contract. The mandatory outcome is usable prose and the directly authored case result, not a private audit schema.
 
-1. Read the actual case identity, audience/language/style/length and output contract. Run `init-partial` early. The checkpoint may be incomplete with respect to minItems/minLength; do not claim final schema success for empty evidence.
-2. Run `scaffold /input` directly. It discovers supported files recursively, namespaces anchors, invokes the PDF parser for original PDFs, and indexes structured metadata separately from text. Read warnings and make source-derived metadata corrections only where actual front matter/bibliography supports them.
-3. Export the entire reading pack with `dump-sections --out-md`, then read it in bounded windows. Never truncate the source pack to a top-N summary. Search is supplementary retrieval, not a substitute for reading the relevant sources.
-4. Save the editable manuscript early. Build the sentence-level audit and fill `contract_result` directly when the contract uses unfamiliar fields. Read `writing-playbook.md` for scientific comparison and inference rules.
-5. Run `finish --scaffold S --draft D --case C --auto-repair --out /app/output/result.json`. An invalid candidate is saved separately, with errors; it does not replace the last checkpoint. Fix the content or contract mapping and rerun. `validate` checks without publishing, `compile` publishes without companion export.
+Optional preparation:
 
-## Partial cases
+```sh
+python scripts/writing_runtime.py prepare --case /input/case.json --input /input --work /app/work
+```
 
-- Missing full text: abstract-only claims must remain within the abstract, and bibliographic-only records cannot support a scientific finding.
-- Empty library: deliver an evidence-limited outline and missing-material record. Do not invent references.
-- Missing current-study results: describe the objective/proposal; leave demonstrated contributions pending.
-- Conflicting sources: cite both and preserve the incompatible conditions or values.
-- Unreadable PDFs: continue with other readable sources, mark the loss, and report a partial output if it affects the requested scope.
-- Unknown format: choose a conventional consistent style and record the choice; obey any later explicit target style.
-- Missing rendering software for requested Office/LaTeX: preserve editable source and report the absent preview. Never create a fake success record.
+This produces complete case_full.md, sources_full.md and a multi-format scaffold. Read both text files in bounded windows. Plain JSON/text can also be read directly. PDF extraction shares a 180-second package budget; absent/failed extraction is explicitly reported and other material remains usable.
 
-## Budget
+Write manuscript.md, result.json and a compact writing_audit.json directly under /app/output. Follow the actual required field names. Keep the four writing components and source mappings aligned; avoid redundant mandatory sentence-by-sentence JSON copies.
 
-64 model requests, 900 seconds, 16384 tokens per response including reasoning. Aim for 25–35 calls total. Keep source reads and file writes bounded, save useful prose by half the budget, and reserve time for source-reading review and actual contract validation. The parser shares a 180-second PDF extraction budget across the literature package. No helper calls a model endpoint or requests a secret.
+Optional final check:
 
-## Contract semantics
+```sh
+python scripts/writing_runtime.py deliver --case /input/case.json --result /app/output/result.json --manuscript /app/output/manuscript.md --audit /app/output/writing_audit.json --scaffold /app/work/scaffold.json --out /app/output
+```
 
-`contract_io.py` uses jsonschema when installed; validation without it reports its limitations and cannot certify unsupported constraints. Remote schema references are not fetched. Unknown required fields cause errors instead of silent empty values. Dict-to-JSON-string coercion, arbitrary enum substitution and success upgrades are prohibited. The case identity comes from the original case.
+The helper saves actual work before reporting schema/evidence issues. Correct reported scientific or schema errors; native page/paragraph/reference locators are accepted even without generated anchor IDs. An optional audit's shape must not suppress a valid result. No status is inferred from audit completeness. Only the author can decide honest success versus partial from the task's actual completion.
 
-`contract_result` must express the same final claims and status as the manuscript/audit. Mechanical schema validity cannot establish scientific correctness. Reopen result and manuscript after publication and inspect their consistency. Only platform-run evaluation establishes actual quality gain.
+If helpers fail, deliver direct source-supported writing and disclose any real limitation. Preserve evidence fidelity: advisory checking never authorizes invented references, changed values or unsupported novelty. The old write_intro_related.py validator remains available for advanced users, but is not on the required runtime path.
+
+Aim for 12–24 requests, persist a populated result by the first third of the 900-second budget, and reserve time for one scientific editorial pass. Write in short chunks. Source conflicts, missing input, absent reporting and unreadable files remain distinct. Office/LaTeX previews must be actually rendered when requested.

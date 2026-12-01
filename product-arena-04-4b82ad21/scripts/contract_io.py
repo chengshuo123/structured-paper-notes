@@ -105,8 +105,13 @@ def _fields_schema(fields: Any) -> dict:
         for key, spec in fields.items():
             if not isinstance(key, str):
                 raise ValueError("contract field names must be strings")
-            properties[key] = _field_schema(spec)
-            required.append(key)
+            optional = isinstance(spec, dict) and spec.get("required") is False
+            normalized = deepcopy(spec)
+            if isinstance(normalized, dict) and isinstance(normalized.get("required"), bool):
+                normalized.pop("required")
+            properties[key] = _field_schema(normalized)
+            if not optional:
+                required.append(key)
     elif isinstance(fields, list):
         for entry in fields:
             if isinstance(entry, str):
@@ -145,6 +150,8 @@ def _contract(case: dict) -> Any:
         return _fields_schema(contract)
     if not isinstance(contract, dict):
         raise ValueError("unsupported output_contract format")
+    if "fields" in contract and isinstance(contract["fields"], (list, dict)):
+        return _fields_schema(contract["fields"])
     if "required_fields" in contract:
         schema = _fields_schema(contract["required_fields"])
         for key, value in contract.items():

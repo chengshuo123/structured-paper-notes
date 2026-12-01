@@ -19,7 +19,7 @@ These are quality criteria and synthetic engineering tests, not official scores 
 
 ## Local verification
 
-The external `test_product-arena-04-4b82ad21.py` exercises synthetic multi-source parsing, strict nested schema, raw PDF, duplicate source paragraph IDs, metadata tampering, wrong-paper evidence, missing gap links, numeric drift, ambiguous quote repair and publication failure behavior. Tests validate engineering invariants. Passing them does not establish that a paragraph is convincing or that a gap is scientifically novel.
+The v3.1 external `test_writing08_v31.py` exercises embedded case references, arbitrary author facts, direct strict schemas, native source locators, optional-audit variation, scientific notation, explicit issue reporting and preservation of actual writing. The earlier `test_product-arena-04-4b82ad21.py` tests the optional legacy strict validator; its publication gates are not the v3.1 default flow. Engineering test passes do not establish that a paragraph is convincing or a gap scientifically novel. v3.0's official 53.6667, below v2.5's 62.6667, demonstrates why local checks alone cannot substantiate improvement.
 
 A small authoring evaluation can compare the old and new instructions on the same synthetic source packet. Record exact prompts, artifacts, criteria and measured results. Use the skill-creator review viewer for human inspection where available. Do not generalize a local sample to official platform performance, and do not invent token costs or timing unavailable from actual traces.
 

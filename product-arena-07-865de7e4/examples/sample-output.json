@@ -10,6 +10,7 @@
     "unresolved_refs_count": 0,
     "defined_bib_keys_count": 2,
     "unresolved_citations_count": 0,
+    "compile_mode": "tex_unavailable_preview_only",
     "pdf_compiled": true,
     "pdf_page_count": 1,
     "preview_png_count": 1,
@@ -25,13 +26,17 @@
       "bib_content": "@article{chen2025,\n  author = {Chen, Lin and Zhao, Mei},\n  title = {Low-Temperature CO2 Hydrogenation over Dual-Site Pt-In/CeO2 Nanorods},\n  journal = {Journal of Catalysis Benchmarks},\n  year = {2025},\n  volume = {412},\n  pages = {101--115}\n}\n\n@article{gomez2026,\n  author = {Gomez, Victor and Park, Hannah},\n  title = {High-Temperature CO2 Conversion on Monometallic In/CeO2 Nanocubes},\n  journal = {Catalysis Science \\& Technology},\n  year = {2026},\n  volume = {16},\n  pages = {208--220}\n}\n"
     },
     "build_manifest": {
-      "tex_engine": "pymupdf_renderer",
-      "compile_mode": "pymupdf_typeset_fallback",
+      "tex_engine": "pymupdf_preview_only",
+      "recommended_engine": "pdflatex",
+      "engine_version": null,
+      "bib_tool": "bibtex",
+      "compile_mode": "tex_unavailable_preview_only",
+      "native_compile_succeeded": false,
       "compile_sequence": [
-        "pdflatex main.tex",
+        "pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex",
         "bibtex main",
-        "pdflatex main.tex",
-        "pdflatex main.tex"
+        "pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex",
+        "pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex"
       ],
       "pass_count": 4,
       "documentclass": "article",
@@ -42,13 +47,16 @@
         "graphicx",
         "hyperref"
       ],
-      "output_tex_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_07\\output_artifacts\\main.tex",
-      "output_bib_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_07\\output_artifacts\\references.bib",
-      "output_pdf_path": "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_07\\output_artifacts\\main.pdf",
+      "output_tex_path": "/app/output/main.tex",
+      "output_bib_path": "/app/output/references.bib",
+      "output_pdf_path": "/app/output/main.pdf",
       "pdf_page_count": 1,
       "preview_png_paths": [
-        "C:\\Users\\sure1\\Desktop\\北化赛题_未做赛题通用冲榜交接包\\tests_work_07\\output_artifacts\\preview_page_0001.png"
-      ]
+        "/app/output/preview_page_0001.png"
+      ],
+      "log_error_count": 0,
+      "log_warning_count": 0,
+      "source_sha256": "5824398859832d3b9e44ae7b90a09ae2b18b69f4e3044e60e79c8cf88bba40a1"
     },
     "element_verification": {
       "equations": [

@@ -3,10 +3,11 @@
 ## 1. Build Manifest & Convergence Summary (`build_manifest` — 编译得通 / 复现得了)
 
 - **Case ID**: `synthetic-latex-example-01` | **Status**: `success`
-- **Validation Summary**: `valid=True`, `syntax_valid=True`, `unresolved_refs=0`, `unresolved_citations=0`, `fixes_documented=3`, `pdf_compiled=True` (`pages=1`)
-- **Engine & Mode**: `pymupdf_renderer` (`pymupdf_typeset_fallback`)
-- **Compile Sequence**: `pdflatex main.tex -> bibtex main -> pdflatex main.tex -> pdflatex main.tex`
+- **Validation Summary**: `valid=True`, `syntax_valid=True`, `unresolved_refs=0`, `unresolved_citations=0`, `fixes_documented=3`, `compile_mode=tex_unavailable_preview_only`, `pdf_compiled=True` (`pages=1`)
+- **Engine & Mode**: `pymupdf_preview_only` (`tex_unavailable_preview_only`), Bib Tool: `bibtex`
+- **Compile Sequence**: `pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex -> bibtex main -> pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex -> pdflatex -interaction=nonstopmode -file-line-error -halt-on-error main.tex`
 - **Loaded Packages**: `amsmath, amssymb, booktabs, graphicx, hyperref`
+- **Main TeX SHA-256**: `5824398859832d3b9e44ae7b90a09ae2b18b69f4e3044e60e79c8cf88bba40a1`
 
 ## 2. Complete Compilable LaTeX Source (`latex_source.main_tex_content` — 交得可用)
 

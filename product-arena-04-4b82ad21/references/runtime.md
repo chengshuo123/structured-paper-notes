@@ -1,46 +1,29 @@
-# Runtime Adaptation, Output Contract Compiler & Fallback Guide
+# Runtime and recovery — v3.0
 
-## 1. Platform Paths & Budget
+The installed Skill root is normally `/skills/weekly-skill`. Inputs are `/input/case.json`, task instructions and nested scientific materials. Work under `/app/work`; final actual manuscript and audit artifacts belong under `/app/output`.
 
-- **Skill installation root**: `/skills/weekly-skill` (resolve `scripts/parse_pdf.py`, `scripts/write_intro_related.py`, and `templates/intro-related-template.json` relative to `SKILL.md`).
-- **Input root**: `/input/case.json`, `/input/task.md`, and all literature/manuscript files under `/input`.
-- **Workspace**: `/app/work` (`scaffold.json`, `sections_full.md`, `intro_related.json`).
-- **Deliverable root**: `/app/output/result.json` plus companion artifacts (`introduction_and_related_work.md`, `citation_coverage.csv`, `related_work_taxonomy.csv`, `validation_report.json`).
-- **Execution budget**: Up to 64 model requests and 900 seconds total wall time. Always run `write_intro_related.py init-partial --case /input/case.json --out /app/output/result.json` immediately after reading `/input/case.json`.
+1. Read the actual case identity, audience/language/style/length and output contract. Run `init-partial` early. The checkpoint may be incomplete with respect to minItems/minLength; do not claim final schema success for empty evidence.
+2. Run `scaffold /input` directly. It discovers supported files recursively, namespaces anchors, invokes the PDF parser for original PDFs, and indexes structured metadata separately from text. Read warnings and make source-derived metadata corrections only where actual front matter/bibliography supports them.
+3. Export the entire reading pack with `dump-sections --out-md`, then read it in bounded windows. Never truncate the source pack to a top-N summary. Search is supplementary retrieval, not a substitute for reading the relevant sources.
+4. Save the editable manuscript early. Build the sentence-level audit and fill `contract_result` directly when the contract uses unfamiliar fields. Read `writing-playbook.md` for scientific comparison and inference rules.
+5. Run `finish --scaffold S --draft D --case C --auto-repair --out /app/output/result.json`. An invalid candidate is saved separately, with errors; it does not replace the last checkpoint. Fix the content or contract mapping and rerun. `validate` checks without publishing, `compile` publishes without companion export.
 
-## 2. Adapting to `output_contract` via `init-partial` and `compile`
+## Partial cases
 
-1. **Immediate Partial Checkpoint (`init-partial`)**:
-   ```sh
-   python /skills/weekly-skill/scripts/write_intro_related.py init-partial --case /input/case.json --out /app/output/result.json
-   ```
-2. **Full Literature Reading, Drafting & Validation (`dump-sections` + `validate --auto-repair`)**:
-   ```sh
-   python /skills/weekly-skill/scripts/write_intro_related.py dump-sections /app/work/scaffold.json --out-md /app/work/sections_full.md
-   python /skills/weekly-skill/scripts/write_intro_related.py validate \
-     --scaffold /app/work/scaffold.json \
-     --draft /app/work/intro_related.json \
-     --case /input/case.json \
-     --auto-repair \
-     --out-md /app/output/introduction_and_related_work.md \
-     --out-citations-csv /app/output/citation_coverage.csv \
-     --out-taxonomy-csv /app/output/related_work_taxonomy.csv \
-     --report /app/output/validation_report.json
-   ```
-3. **Contract Projection (`compile --scaffold`)**:
-   ```sh
-   python /skills/weekly-skill/scripts/write_intro_related.py compile \
-     --scaffold /app/work/scaffold.json \
-     --draft /app/work/intro_related.json \
-     --case /input/case.json \
-     --out /app/output/result.json
-   ```
-   `compile` maps the validated layers (`manuscript_text`/`introduction`/`related_work`/`full_text`, `research_background`/`background`, `related_work_taxonomy`/`taxonomy`, `research_gaps`/`gaps`, `contributions`, `citation_registry`/`citations`/`references`, `evidence`/`evidence_anchors`) onto `/input/case.json`'s exact `output_contract`.
+- Missing full text: abstract-only claims must remain within the abstract, and bibliographic-only records cannot support a scientific finding.
+- Empty library: deliver an evidence-limited outline and missing-material record. Do not invent references.
+- Missing current-study results: describe the objective/proposal; leave demonstrated contributions pending.
+- Conflicting sources: cite both and preserve the incompatible conditions or values.
+- Unreadable PDFs: continue with other readable sources, mark the loss, and report a partial output if it affects the requested scope.
+- Unknown format: choose a conventional consistent style and record the choice; obey any later explicit target style.
+- Missing rendering software for requested Office/LaTeX: preserve editable source and report the absent preview. Never create a fake success record.
 
-## 3. Handling Edge & Failure Modes Honestly
+## Budget
 
-| Scenario | Required Action | Status / State |
-|---|---|---|
-| Input literature package lacks a full bibliography for a mentioned subtopic | Cite only the references actually present in `/input`, and log the missing subtopic coverage in `uncertainty_and_gaps` (`kind: "missing_material"`). Never invent a fake citation. | `status: "success"` or `"partial"` |
-| Two cited papers report conflicting findings | Cite both `ref_id`s in `related_work_taxonomy` and `research_gaps` with `claim_type: "conflicting_literature_evidence"`, using their conflict as an explicit research gap motivation. | `claim_type: "conflicting_literature_evidence"` |
-| Current paper's experimental summary omits a baseline or condition | Bound `contributions[].scope_and_non_overclaim_boundary` strictly to the reported results and log the untested condition in `uncertainty_and_gaps` (`kind: "not_reported"`). | `kind: "not_reported"` |
+64 model requests, 900 seconds, 16384 tokens per response including reasoning. Aim for 25–35 calls total. Keep source reads and file writes bounded, save useful prose by half the budget, and reserve time for source-reading review and actual contract validation. The parser shares a 180-second PDF extraction budget across the literature package. No helper calls a model endpoint or requests a secret.
+
+## Contract semantics
+
+`contract_io.py` uses jsonschema when installed; validation without it reports its limitations and cannot certify unsupported constraints. Remote schema references are not fetched. Unknown required fields cause errors instead of silent empty values. Dict-to-JSON-string coercion, arbitrary enum substitution and success upgrades are prohibited. The case identity comes from the original case.
+
+`contract_result` must express the same final claims and status as the manuscript/audit. Mechanical schema validity cannot establish scientific correctness. Reopen result and manuscript after publication and inspect their consistency. Only platform-run evaluation establishes actual quality gain.

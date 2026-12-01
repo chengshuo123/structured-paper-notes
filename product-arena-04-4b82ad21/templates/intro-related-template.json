@@ -1,114 +1,16 @@
 {
-  "case_id": "<copy_exact_case_id_from_input_case_json>",
-  "status": "success",
-  "manuscript_text": {
-    "introduction_markdown": "<complete publication-ready Introduction section integrating Research Background, Related Work synthesis, Research Gaps, and Paper Contributions with inline citations [ref-01]>",
-    "related_work_markdown": "<complete publication-ready Related Work section organized by comparative technical-route subsections (2.1 ..., 2.2 ...) rather than chronological abstract concatenation>",
-    "combined_full_text": "<complete merged Introduction and Related Work text>"
-  },
-  "research_background": {
-    "domain_context": "<specific scientific domain and practical application context>",
-    "concrete_technical_bottleneck": "<exact physical, chemical, algorithmic, or clinical bottleneck limiting existing approaches>",
-    "why_timely_and_important": "<why resolving this bottleneck under the stated constraints matters now>",
-    "avoided_boilerplate_check": true,
-    "evidence_anchors": [
-      {
-        "anchor_id": "<exact_anchor_id_from_scaffold>",
-        "page": null,
-        "quote": "<verbatim_quote_from_supplied_source>"
-      }
-    ]
-  },
-  "related_work_taxonomy": [
-    {
-      "group_id": "route-01",
-      "route_name": "<Technical Route A Name>",
-      "comparison_dimension": "<Problem setting / Mechanism / Operating regime / Evaluation metric>",
-      "included_ref_ids": [
-        "ref-01",
-        "ref-02"
-      ],
-      "comparative_synthesis": "<cross-paper comparison of how works in this route approach the problem and trade off performance vs. constraints>",
-      "shared_strengths": "<what this technical route achieves under its applicable conditions>",
-      "shared_limitations": "<common bottleneck, operating ceiling, or untested regime leaving a research gap>",
-      "evidence_anchors": [
-        {
-          "anchor_id": "<exact_anchor_id_from_scaffold>",
-          "page": null,
-          "quote": "<verbatim_quote_from_supplied_source>"
-        }
-      ]
-    }
-  ],
-  "research_gaps": [
-    {
-      "gap_id": "gap-01",
-      "gap_statement": "<precise statement of the unresolved research gap derived from cited works>",
-      "derived_from_ref_ids": [
-        "ref-01",
-        "ref-02"
-      ],
-      "limitation_premise": "<the specific limitation or conflict in ref-01/ref-02 that entails this gap>",
-      "how_this_work_addresses": "<concrete mechanism/method introduced in the current paper to fill this gap>",
-      "claim_type": "evidence_derived_fact | author_analytical_judgment",
-      "evidence_anchors": [
-        {
-          "anchor_id": "<exact_anchor_id_from_scaffold>",
-          "page": null,
-          "quote": "<verbatim_quote_from_supplied_source>"
-        }
-      ]
-    }
-  ],
-  "contributions": [
-    {
-      "contrib_id": "contrib-01",
-      "contribution_statement": "<verifiable contribution statement free of unsupported hyperbole>",
-      "target_gap_id": "gap-01",
-      "corresponding_method_or_section": "<exact method module or section in the current paper>",
-      "corresponding_figure_table_or_metric": "<exact Table/Figure ID and quantitative result from the current paper's evidence>",
-      "scope_and_non_overclaim_boundary": "<explicit operating regime, sample denominator N, and untested limits>",
-      "evidence_anchors": [
-        {
-          "anchor_id": "<exact_anchor_id_from_scaffold>",
-          "page": null,
-          "quote": "<verbatim_quote_from_supplied_source>"
-        }
-      ]
-    }
-  ],
-  "citation_registry": [
-    {
-      "ref_id": "ref-01",
-      "citation_key": "[1] Author et al. (Year)",
-      "title": "<exact_title_from_supplied_material>",
-      "authors": [
-        "<Author Name>"
-      ],
-      "year": 2024,
-      "venue_or_source": "<journal_or_conference_from_supplied_material>",
-      "doi_or_url": "<doi_from_supplied_material>",
-      "cited_in_sections": [
-        "Introduction",
-        "Related Work Route 1"
-      ],
-      "core_finding_and_condition": "<accurate summary of the paper's finding and its exact operating condition>",
-      "documented_limitation": "<the specific limitation or boundary reported in the source>",
-      "evidence_anchors": [
-        {
-          "anchor_id": "<exact_anchor_id_from_scaffold>",
-          "page": null,
-          "quote": "<verbatim_quote_from_supplied_source>"
-        }
-      ]
-    }
-  ],
-  "uncertainty_and_gaps": [
-    {
-      "kind": "not_reported | missing_material | conflicting_literature_evidence",
-      "target": "<topic_or_parameter>",
-      "detail": "<explanation of any unprovided reference metadata or untested boundary in the current paper>",
-      "human_action": "<recommended author verification step>"
-    }
-  ]
+  "case_id": null,
+  "status": "partial",
+  "manuscript_text": {"introduction_markdown": "", "related_work_markdown": ""},
+  "source_roles": {},
+  "literature_matrix": [],
+  "research_background": {},
+  "related_work_taxonomy": [],
+  "research_gaps": [],
+  "contributions": [],
+  "citation_registry": [],
+  "claim_evidence": [],
+  "uncertainty_and_gaps": [],
+  "changes": [],
+  "artifacts": []
 }

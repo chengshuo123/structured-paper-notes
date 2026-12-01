@@ -1,0 +1,32 @@
+{
+  "synthetic_example_only": true,
+  "note": "Entirely fictional interface data. Not a real study, bibliography or official case.",
+  "references": [
+    {
+      "ref_id": "R1",
+      "title": "Synthetic single-site predictor study",
+      "authors": ["Example A"],
+      "year": 2022,
+      "abstract": "A supervised predictor was evaluated on 80 samples from one site, with an absolute error of 0.21 units. Transfer to another site was not evaluated."
+    },
+    {
+      "ref_id": "R2",
+      "title": "Synthetic multi-site calibration study",
+      "authors": ["Example B"],
+      "year": 2024,
+      "abstract": "A calibration method was tested at two sites, with an absolute error of 0.28 units. Calibration required labeled samples at each target site."
+    }
+  ],
+  "paragraphs": [
+    {
+      "paragraph_id": "current-method",
+      "section": "Current study methods",
+      "text": "The current study applies an unlabeled target-site calibration procedure. Section 2 describes the calibration algorithm."
+    },
+    {
+      "paragraph_id": "current-result",
+      "section": "Current study results",
+      "text": "In the held-out-site experiment, the current procedure had an absolute error of 0.25 units on 40 target samples, without using target-site labels. Table 1 reports these results. The experiment covers two sites and does not establish performance at additional sites."
+    }
+  ]
+}

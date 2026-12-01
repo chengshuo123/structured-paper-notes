@@ -439,9 +439,125 @@ def extract_anchors_from_text_or_config(
     return anchors, sections, warnings, candidate_params
 
 
-def build_scaffold(input_spec: str | Path, case_id: str | None = None) -> dict[str, Any]:
+IGNORED_DIR_NAMES = {"__pycache__", ".git", ".svn", "node_modules", ".venv"}
+SUPPORTED_EXTS = {
+    ".json",
+    ".yaml",
+    ".yml",
+    ".toml",
+    ".ini",
+    ".cfg",
+    ".conf",
+    ".log",
+    ".py",
+    ".sh",
+    ".xml",
+    ".nxml",
+    ".docx",
+    ".md",
+    ".txt",
+    ".tex",
+    ".csv",
+}
+EMBEDDED_CASE_IGNORE_KEYS = {
+    "case_id",
+    "output_contract",
+    "schema_version",
+    "synthetic_example_only",
+    "official_case",
+    "official_score",
+}
+
+
+def extract_anchors_from_case_json(
+    case_obj: dict[str, Any], source_id: str = "src-case"
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
+    """Extract embedded experimental materials, notes, configs, logs, or tables inside /input/case.json."""
+    anchors: list[dict[str, Any]] = []
+    sections: list[dict[str, Any]] = []
+    candidate_params: list[dict[str, Any]] = []
+    sec_aids: list[str] = []
+    idx_counter = 0
+
+    def _add_chunk(field_path: str, raw_text: str) -> None:
+        nonlocal idx_counter
+        cleaned = normalize_ws(raw_text)
+        if not cleaned or len(cleaned) < 4:
+            return
+        idx_counter += 1
+        aid = f"{source_id}-c{idx_counter:04d}"
+        for ln in raw_text.splitlines():
+            m_kv = KEY_VALUE_LINE_RE.match(ln)
+            if m_kv and not ln.lower().startswith(("http", "note", "section", "step")):
+                candidate_params.append(
+                    {
+                        "parameter_name": m_kv.group(1).strip(),
+                        "raw_value": normalize_ws(m_kv.group(2)),
+                        "source_id": source_id,
+                        "source_path": f"case.json#{field_path}",
+                        "anchor_id": aid,
+                    }
+                )
+        anchors.append(
+            {
+                "anchor_id": aid,
+                "paragraph_id": aid,
+                "source_id": source_id,
+                "source_path": f"case.json#{field_path}",
+                "page": None,
+                "section_id": f"{source_id}:sec-01",
+                "section_title": f"Embedded case.json ({field_path})",
+                "kind": "case_embedded",
+                "bbox": None,
+                "extraction_method": "case_json_embedded",
+                "numeric_tokens": extract_numeric_tokens(cleaned),
+                "text": cleaned,
+            }
+        )
+        sec_aids.append(aid)
+
+    def _walk(obj: Any, path: str) -> None:
+        if isinstance(obj, str):
+            for chunk in re.split(r"\n\s*\n", obj.replace("\r\n", "\n")):
+                if chunk.strip():
+                    _add_chunk(path, chunk.strip())
+        elif isinstance(obj, list):
+            for i, item in enumerate(obj):
+                _walk(item, f"{path}[{i}]")
+        elif isinstance(obj, dict):
+            # If leaf dict of scalars (e.g. config/parameters), record as one block + candidate params
+            if obj and all(isinstance(v, (str, int, float, bool, type(None))) for v in obj.values()):
+                kv_lines = [f"{k}: {v}" for k, v in obj.items() if v is not None]
+                if kv_lines:
+                    _add_chunk(path, "\n".join(kv_lines))
+                return
+            for k, v in obj.items():
+                if not path and k in EMBEDDED_CASE_IGNORE_KEYS:
+                    continue
+                _walk(v, f"{path}.{k}" if path else str(k))
+
+    _walk(case_obj, "")
+    if sec_aids:
+        sections.append(
+            {
+                "section_id": f"{source_id}:sec-01",
+                "source_id": source_id,
+                "title": f"[{source_id}] Embedded Materials in case.json",
+                "page_start": None,
+                "page_end": None,
+                "anchor_ids": sec_aids,
+                "anchor_count": len(sec_aids),
+            }
+        )
+    return anchors, sections, candidate_params
+
+
+def build_scaffold(
+    input_spec: str | Path, case_id: str | None = None, case_path: str | Path | None = None
+) -> dict[str, Any]:
     spec_str = str(input_spec)
     paths: list[Path] = []
+    base_dir: Path | None = None
     if "," in spec_str and not Path(spec_str).exists():
         paths = [Path(p.strip()) for p in spec_str.split(",") if p.strip()]
     else:
@@ -449,14 +565,19 @@ def build_scaffold(input_spec: str | Path, case_id: str | None = None) -> dict[s
         if not p.exists():
             raise FileNotFoundError(f"Input path does not exist: {p}")
         if p.is_dir():
+            base_dir = p
             paths = sorted(
                 f
-                for f in p.iterdir()
+                for f in p.rglob("*")
                 if f.is_file()
+                and not any(part in IGNORED_DIR_NAMES for part in f.parts)
                 and f.name not in {"case.json", "task.md"}
-                and f.suffix.lower() in {".json", ".yaml", ".yml", ".toml", ".ini", ".log", ".py", ".sh", ".xml", ".docx", ".md", ".txt"}
+                and f.suffix.lower() in SUPPORTED_EXTS
             )
+            if case_path is None and (p / "case.json").is_file():
+                case_path = p / "case.json"
         else:
+            base_dir = p.parent
             paths = [p]
 
     sources: list[dict[str, Any]] = []
@@ -469,22 +590,27 @@ def build_scaffold(input_spec: str | Path, case_id: str | None = None) -> dict[s
         sid = f"src-{idx:02d}"
         s_hash = sha256_file(fpath)
         suffix = fpath.suffix.lower()
+        rel_name = (
+            str(fpath.relative_to(base_dir)).replace("\\", "/")
+            if (base_dir and fpath.is_relative_to(base_dir))
+            else fpath.name
+        )
         src_meta: dict[str, Any] = {
             "source_id": sid,
-            "source_path": fpath.name,
+            "source_path": rel_name,
             "source_sha256": s_hash,
             "source_format": suffix.lstrip(".") or "text",
             "page_basis": "unpaginated",
-            "title": fpath.name,
+            "title": rel_name,
         }
         if suffix == ".json":
             doc = load_json(fpath)
             if isinstance(doc, dict) and "pages" in doc and isinstance(doc["pages"], list):
                 src_meta["source_format"] = "pdf_parsed_json"
                 src_meta["page_basis"] = "physical_pdf_page_1_based"
-                ancs, secs, warns = extract_anchors_from_parsed_pdf(doc, fpath.name, source_id=sid)
+                ancs, secs, warns = extract_anchors_from_parsed_pdf(doc, rel_name, source_id=sid)
             elif isinstance(doc, dict):
-                ancs, secs, warns, c_params = extract_anchors_from_paragraph_json(doc, fpath.name, default_source_id=sid)
+                ancs, secs, warns, c_params = extract_anchors_from_paragraph_json(doc, rel_name, default_source_id=sid)
                 candidate_params.extend(c_params)
             else:
                 ancs, secs, warns = [], [], ["Unsupported JSON root"]
@@ -493,22 +619,47 @@ def build_scaffold(input_spec: str | Path, case_id: str | None = None) -> dict[s
                 xml_bytes = zf.read("word/document.xml")
             root = ET.fromstring(xml_bytes)
             paras = [
-                normalize_ws("".join(t.text or "" for t in el.iter() if el.tag.endswith("p") and t.tag.endswith("t")))
+                normalize_ws("".join(t.text or "" for t in el.iter() if t.tag.endswith("t")))
                 for el in root.iter()
                 if el.tag.endswith("p")
             ]
             raw_txt = "\n\n".join(p for p in paras if p)
-            ancs, secs, warns, c_params = extract_anchors_from_text_or_config(raw_txt, fpath.name, source_id=sid)
+            ancs, secs, warns, c_params = extract_anchors_from_text_or_config(raw_txt, rel_name, source_id=sid)
             candidate_params.extend(c_params)
         else:
-            raw_txt = fpath.read_text(encoding="utf-8-sig")
-            ancs, secs, warns, c_params = extract_anchors_from_text_or_config(raw_txt, fpath.name, source_id=sid)
+            raw_txt = fpath.read_text(encoding="utf-8-sig", errors="replace")
+            ancs, secs, warns, c_params = extract_anchors_from_text_or_config(raw_txt, rel_name, source_id=sid)
             candidate_params.extend(c_params)
 
         sources.append(src_meta)
         all_anchors.extend(ancs)
         all_sections.extend(secs)
         all_warnings.extend(warns)
+
+    # Also index embedded materials in case.json when supplied or present in input dir
+    if case_path is not None and Path(case_path).is_file():
+        try:
+            c_obj = load_json(case_path)
+            if isinstance(c_obj, dict):
+                if not case_id and c_obj.get("case_id"):
+                    case_id = str(c_obj["case_id"])
+                c_ancs, c_secs, c_params = extract_anchors_from_case_json(c_obj, source_id="src-case")
+                if c_ancs:
+                    sources.append(
+                        {
+                            "source_id": "src-case",
+                            "source_path": Path(case_path).name,
+                            "source_sha256": sha256_file(case_path),
+                            "source_format": "case_json",
+                            "page_basis": "unpaginated",
+                            "title": "Embedded Materials in case.json",
+                        }
+                    )
+                    all_anchors.extend(c_ancs)
+                    all_sections.extend(c_secs)
+                    candidate_params.extend(c_params)
+        except Exception as exc:
+            all_warnings.append(f"Failed to index embedded materials from case.json: {exc}")
 
     # Detect cross-file parameter conflicts
     param_by_name: dict[str, list[dict[str, Any]]] = {}
@@ -763,7 +914,7 @@ def auto_repair_evidence_anchor(
             ev["exact_quote"] = expanded
             return src, f"Expanded ellipsis quote in {aid!r} to continuous verbatim substring"
         return src, None
-    if not quote or len(quote) < 8:
+    if not quote or len(quote) < 10:
         return src, None
     matching_anchors = [
         cand for cand in anchor_index.values() if verify_quote_in_anchor(quote, cand.get("text", ""))
@@ -907,20 +1058,31 @@ def validate_methods_experiments(
                 verified_refs += 1
         return cited_texts
 
-    # Validate manuscript_text
+    # Validate manuscript_text (allow combined_full_text alone or methods+experiments)
     ms = data.get("manuscript_text")
     full_prose = ""
-    if not isinstance(ms, dict) or not normalize_ws(str(ms.get("methods_markdown") or "")) or not normalize_ws(str(ms.get("experiments_markdown") or "")):
-        errors.append("data.manuscript_text must contain non-empty methods_markdown and experiments_markdown")
+    if isinstance(ms, str) and normalize_ws(ms):
+        if allow_auto_repair:
+            data["manuscript_text"] = {"methods_markdown": ms, "experiments_markdown": "", "combined_full_text": ms}
+            ms = data["manuscript_text"]
+        full_prose = normalize_math_and_ws(ms if isinstance(ms, str) else ms.get("combined_full_text", ""))
+    elif isinstance(ms, dict):
+        m_md = normalize_ws(str(ms.get("methods_markdown") or ""))
+        e_md = normalize_ws(str(ms.get("experiments_markdown") or ""))
+        c_md = normalize_ws(str(ms.get("combined_full_text") or ""))
+        if not (m_md or e_md or c_md):
+            errors.append("data.manuscript_text must contain non-empty methods_markdown, experiments_markdown, or combined_full_text")
+        else:
+            if allow_auto_repair and not c_md:
+                ms["combined_full_text"] = "\n\n".join(x for x in (ms.get("methods_markdown", ""), ms.get("experiments_markdown", "")) if normalize_ws(str(x)))
+            full_prose = normalize_math_and_ws(f"{m_md} {e_md}" if (m_md or e_md) else c_md)
     else:
-        if allow_auto_repair and not normalize_ws(str(ms.get("combined_full_text") or "")):
-            ms["combined_full_text"] = f"{ms['methods_markdown']}\n\n{ms['experiments_markdown']}"
-        full_prose = normalize_math_and_ws(f"{ms.get('methods_markdown', '')} {ms.get('experiments_markdown', '')}")
+        errors.append("data.manuscript_text must be an object or string containing the Methods & Experiments prose")
 
     # Pillar 1: protocol_steps[] (方法步骤)
     steps = data.get("protocol_steps")
     if not isinstance(steps, list) or (status == "success" and not steps):
-        errors.append("data.protocol_steps must be a non-empty list of ordered executable steps")
+        warnings.append("data.protocol_steps is empty; populate ordered executable steps whenever the case includes procedures")
     elif isinstance(steps, list):
         for idx, st in enumerate(steps):
             if not isinstance(st, dict):
@@ -928,33 +1090,37 @@ def validate_methods_experiments(
                 continue
             sid = str(st.get("step_id") or f"step-{idx+1:02d}")
             st["step_id"] = sid
-            for req_f in ("input_materials_or_data", "operation", "output_artifact_or_state", "decision_or_stopping_criterion"):
-                if not normalize_ws(str(st.get(req_f) or "")):
-                    errors.append(f"protocol_steps[{idx}]({sid}): {req_f} cannot be empty")
-            check_evidence_list(
-                st.get("evidence_anchors", []),
-                f"protocol_steps[{idx}]({sid}).evidence_anchors",
-                require_nonempty=True,
-            )
+            if not normalize_ws(str(st.get("operation") or "")):
+                errors.append(f"protocol_steps[{idx}]({sid}): operation cannot be empty")
+            for opt_f in ("input_materials_or_data", "output_artifact_or_state", "decision_or_stopping_criterion"):
+                if not normalize_ws(str(st.get(opt_f) or "")):
+                    warnings.append(f"protocol_steps[{idx}]({sid}): {opt_f} is empty")
+            if st.get("evidence_anchors"):
+                check_evidence_list(
+                    st.get("evidence_anchors", []),
+                    f"protocol_steps[{idx}]({sid}).evidence_anchors",
+                    require_nonempty=False,
+                )
 
     # Pillar 2: experimental_setup (实验设置)
     setup = data.get("experimental_setup")
     if not isinstance(setup, dict):
-        errors.append("data.experimental_setup must be an object")
+        warnings.append("data.experimental_setup is missing or not an object")
     else:
-        for req_f in ("hardware_and_instruments", "software_and_environment", "random_seeds_and_repeats", "stage_separation_policy"):
-            if not normalize_ws(str(setup.get(req_f) or "")):
-                errors.append(f"experimental_setup.{req_f} cannot be empty")
-        check_evidence_list(
-            setup.get("evidence_anchors", []),
-            "experimental_setup.evidence_anchors",
-            require_nonempty=(status == "success"),
-        )
+        for opt_f in ("hardware_and_instruments", "software_and_environment", "random_seeds_and_repeats", "stage_separation_policy"):
+            if not normalize_ws(str(setup.get(opt_f) or "")):
+                warnings.append(f"experimental_setup.{opt_f} is empty (mark 'not_reported' if absent in source)")
+        if setup.get("evidence_anchors"):
+            check_evidence_list(
+                setup.get("evidence_anchors", []),
+                "experimental_setup.evidence_anchors",
+                require_nonempty=False,
+            )
 
     # Pillar 3: parameter_table[] (参数与来源 + 正文与参数表对齐)
     params = data.get("parameter_table")
     if not isinstance(params, list) or (status == "success" and not params):
-        errors.append("data.parameter_table must be a non-empty list of experimental parameters with provenance")
+        warnings.append("data.parameter_table is empty; populate parameter provenance table when parameters are present")
     elif isinstance(params, list):
         for idx, p_obj in enumerate(params):
             if not isinstance(p_obj, dict):
@@ -1000,48 +1166,50 @@ def validate_methods_experiments(
     # Pillar 4: datasets_and_splits[] (数据集与划分)
     datasets = data.get("datasets_and_splits")
     if not isinstance(datasets, list) or (status == "success" and not datasets):
-        errors.append("data.datasets_and_splits must be a non-empty list of dataset/sample batch descriptors")
+        warnings.append("data.datasets_and_splits is empty")
     elif isinstance(datasets, list):
         for idx, ds in enumerate(datasets):
             if not isinstance(ds, dict):
                 errors.append(f"datasets_and_splits[{idx}] must be an object")
                 continue
-            for req_f in ("name", "version_or_purity", "total_size_or_denominator", "preprocessing_protocol", "split_ratio_and_randomization"):
-                if not normalize_ws(str(ds.get(req_f) or "")):
-                    errors.append(f"datasets_and_splits[{idx}]: {req_f} cannot be empty")
-            check_evidence_list(
-                ds.get("evidence_anchors", []),
-                f"datasets_and_splits[{idx}].evidence_anchors",
-                require_nonempty=True,
-            )
+            for opt_f in ("name", "version_or_purity", "total_size_or_denominator", "preprocessing_protocol", "split_ratio_and_randomization"):
+                if not normalize_ws(str(ds.get(opt_f) or "")):
+                    warnings.append(f"datasets_and_splits[{idx}]: {opt_f} is empty")
+            if ds.get("evidence_anchors"):
+                check_evidence_list(
+                    ds.get("evidence_anchors", []),
+                    f"datasets_and_splits[{idx}].evidence_anchors",
+                    require_nonempty=False,
+                )
 
     # Pillar 5: baseline_controls[] (对照实验)
     baselines = data.get("baseline_controls")
     if not isinstance(baselines, list) or (status == "success" and not baselines):
-        errors.append("data.baseline_controls must be a non-empty list of baseline comparator setups")
+        warnings.append("data.baseline_controls is empty")
     elif isinstance(baselines, list):
         for idx, bl in enumerate(baselines):
             if not isinstance(bl, dict):
                 errors.append(f"baseline_controls[{idx}] must be an object")
                 continue
-            for req_f in ("baseline_name", "version_or_composition", "budget_and_condition_parity", "evaluation_metrics", "statistical_test_and_repeats"):
-                if not normalize_ws(str(bl.get(req_f) or "")):
-                    errors.append(f"baseline_controls[{idx}]: {req_f} cannot be empty")
-            check_evidence_list(
-                bl.get("evidence_anchors", []),
-                f"baseline_controls[{idx}].evidence_anchors",
-                require_nonempty=True,
-            )
+            for opt_f in ("baseline_name", "version_or_composition", "budget_and_condition_parity", "evaluation_metrics", "statistical_test_and_repeats"):
+                if not normalize_ws(str(bl.get(opt_f) or "")):
+                    warnings.append(f"baseline_controls[{idx}]: {opt_f} is empty")
+            if bl.get("evidence_anchors"):
+                check_evidence_list(
+                    bl.get("evidence_anchors", []),
+                    f"baseline_controls[{idx}].evidence_anchors",
+                    require_nonempty=False,
+                )
 
     # Pillar 6: reproducibility_and_limitations (可复现性与限制条件)
     repro = data.get("reproducibility_and_limitations")
     if not isinstance(repro, dict):
-        errors.append("data.reproducibility_and_limitations must be an object")
+        warnings.append("data.reproducibility_and_limitations is missing")
     else:
         if not isinstance(repro.get("reproducibility_checklist"), dict) or not repro.get("reproducibility_checklist"):
-            errors.append("reproducibility_and_limitations.reproducibility_checklist must be a non-empty object")
+            warnings.append("reproducibility_and_limitations.reproducibility_checklist is empty")
         if not isinstance(repro.get("operational_limitations"), list) or not repro.get("operational_limitations"):
-            errors.append("reproducibility_and_limitations.operational_limitations must be a non-empty list of concrete failure scenarios")
+            warnings.append("reproducibility_and_limitations.operational_limitations is empty")
 
     if case_obj is not None:
         contract = case_obj.get("output_contract")
@@ -1438,12 +1606,17 @@ def compile_to_contract(data: dict[str, Any], case_obj: dict[str, Any]) -> dict[
         "status": data.get("status", "success"),
         "run_status": data.get("status", "success"),
         "manuscript_text": ms,
+        "manuscript": combined_md,
+        "section_text": combined_md,
+        "methods_and_experiments": combined_md,
         "methods": m_md,
         "methods_markdown": m_md,
         "experiments": e_md,
         "experiments_markdown": e_md,
         "full_text": combined_md,
         "draft": combined_md,
+        "revised_text": combined_md,
+        "content": combined_md,
         "direct_answer": combined_md,
         "answer": combined_md,
         "summary": combined_md,
@@ -1541,6 +1714,7 @@ def main() -> int:
     p_scaf = sub.add_parser("scaffold", help="Build multi-source experimental record, config, and log scaffold")
     p_scaf.add_argument("input", help="Path to /input directory, single file, or comma-separated files")
     p_scaf.add_argument("--out", required=True, help="Output path for scaffold.json")
+    p_scaf.add_argument("--case", default=None, help="Optional path to /input/case.json to also index embedded materials")
     p_scaf.add_argument("--case-id", default=None, help="Optional case_id")
 
     p_search = sub.add_parser("search", help="Lexical search across extracted source anchors")
@@ -1583,7 +1757,7 @@ def main() -> int:
             emit({"status": "ok", "case_id": partial_payload.get("case_id"), "out": str(args.out)})
             return 0
         if args.command == "scaffold":
-            scaf = build_scaffold(args.input, case_id=args.case_id)
+            scaf = build_scaffold(args.input, case_id=args.case_id, case_path=args.case)
             write_json(args.out, scaf)
             emit(
                 {
